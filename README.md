@@ -31,6 +31,6 @@ The demo creates a fictional career, selects a club's starting XI, simulates a r
 
 ## Status
 
-The first technical phase is defined. The headless proof of concept is implemented; the playable graphical career loop, persistent disk/IndexedDB integration, richer simulation and GitHub CI verification remain future work.
+The first technical phase is defined. The headless proof of concept is implemented; the first GitHub CI run passed. The playable graphical career loop, persistent disk/IndexedDB integration and richer simulation remain future work.
 
 No brand, club or player rights are implied. The demo clubs and players are fictional.

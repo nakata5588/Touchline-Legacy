@@ -12,26 +12,26 @@ The first competition uses six fictional clubs, an original match engine and a d
 
 | ID | Deliverable | Initial status |
 |---|---|---|
-| P01.1 | Repository structure, decisions, provenance policy | Repository created; foundation prepared for publication |
+| P01.1 | Repository structure, decisions, provenance policy | Foundation published to GitHub |
 | P01.2 | Data model with stable player/club IDs and test database | Headless baseline |
 | P01.3 | Fixture generator and deterministic result simulator | Headless baseline |
 | P01.4 | Squad selection, roster validation, derived standings | Headless baseline |
 | P01.5 | Versioned career serialization and save/load round trip | Headless baseline; persistent storage pending |
-| P01.6 | Automated tests and CI workflow | Local tests passed; GitHub workflow queued for remote verification |
+| P01.6 | Automated tests and CI workflow | Local tests and initial GitHub CI passed |
 | P01.7 | Graphical vertical slice, keyboard navigation and original visual language | Planned |
 | P01.8 | Performance baseline and one-season soak test | Headless season test; UI and larger-world benchmarks pending |
 
 ## Acceptance criteria for completing Phase 01
 
 - [x] Development repository created; foundation committed. Repository visibility is currently public.
-- [ ] GitHub CI passes on every push; no original game files or proprietary databases in the repository.
+- [x] Initial GitHub CI passes; workflow is configured for push and pull request. No original game files or proprietary databases in the repository.
 - [ ] User can create a career in an actual interface and choose any test club.
 - [ ] User can view the squad, select a legal XI, see the next opponent and start the match.
 - [ ] A match produces a result, basic statistics and a readable summary; the league table updates exactly once.
-- [ ] The user can advance through all ten rounds of the test season without crashes or duplicate fixtures.
+- [ ] The user can advance through all ten rounds in the graphical interface without crashes or duplicate fixtures (headless full-season test already passes).
 - [ ] A save can be closed and reopened without losing selected club, date/round, lineup, results or table.
-- [ ] Identical initial state and seed produce identical results; regression tests capture this.
-- [ ] All features work with a wholly synthetic dataset; external data is not required for testing.
+- [x] Identical initial state and seed produce identical results; regression tests capture this.
+- [x] Current headless features work with a wholly synthetic dataset; external data is not required for testing.
 - [ ] UI has original branding, layout and assets. Usability and performance are measured and documented.
 - [ ] A release candidate is tagged 0.1.0 only after the above are verified.
 
