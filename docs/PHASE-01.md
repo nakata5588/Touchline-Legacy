@@ -16,10 +16,10 @@ The first competition uses six fictional clubs, an original match engine and a d
 | P01.2 | Data model with stable player/club IDs and test database | Headless baseline |
 | P01.3 | Fixture generator and deterministic result simulator | Headless baseline |
 | P01.4 | Squad selection, roster validation, derived standings | Headless baseline |
-| P01.5 | Versioned career serialization and save/load round trip | Headless baseline; persistent storage pending |
-| P01.6 | Automated tests and CI workflow | Local tests and initial GitHub CI passed |
-| P01.7 | Graphical vertical slice, keyboard navigation and original visual language | Planned |
-| P01.8 | Performance baseline and one-season soak test | Headless season test; UI and larger-world benchmarks pending |
+| P01.5 | Versioned career serialization and save/load round trip | Browser storage and recovery implemented; adapter and UI event tests pass |
+| P01.6 | Automated tests and CI workflow | Local engine/storage/UI regression tests pass; initial GitHub CI passed |
+| P01.7 | Graphical vertical slice, keyboard navigation and original visual language | Browser interface implemented; visual smoke test pending |
+| P01.8 | Performance baseline and one-season soak test | Headless season and built UI event tests pass; real-browser and larger-world benchmarks pending |
 
 ## Acceptance criteria for completing Phase 01
 
@@ -34,6 +34,14 @@ The first competition uses six fictional clubs, an original match engine and a d
 - [x] Current headless features work with a wholly synthetic dataset; external data is not required for testing.
 - [ ] UI has original branding, layout and assets. Usability and performance are measured and documented.
 - [ ] A release candidate is tagged 0.1.0 only after the above are verified.
+
+## Latest implementation and verification
+
+- Portuguese (Portugal) browser interface: career selection, dashboard, squad/4-3-3 selection, match results, calendar, standings.
+- Single-career localStorage autosave, explicit save, JSON export/import, validated recovery from a previous snapshot.
+- Local tests: 10 engine/storage tests and 1 built-UI event/render test. The latter exercises club selection, XI changes, all 10 rounds and 30 results, menu/resume, import, standings/calendar and recovery with a lightweight DOM harness. It is not a real browser rendering test.
+- Local HTTP server responded successfully. A Chromium/Playwright smoke test was attempted, but the Chromium binary is absent in this execution environment. Therefore the graphical, reload, keyboard and visual acceptance boxes remain unchecked.
+- No release tag or hosted web version yet. Development uses Node.js 24 and `npm start`.
 
 ## Out of scope in this phase
 
