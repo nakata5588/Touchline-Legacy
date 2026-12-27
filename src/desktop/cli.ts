@@ -1,9 +1,12 @@
 import { once } from 'node:events';
+import { readFile } from 'node:fs/promises';
+import { inspectSave, readClubSquad } from '../companion/save-inspect.ts';
+import { validateHistoryPack, dueEvents } from '../companion/history.ts';
 import { inventorySaveFolder, launchExistingGame, saveFolder } from './bosman.ts';
 
 async function main() {
   const [command, argument, ...rest] = process.argv.slice(2);
-  if (rest.length) throw new Error('Paths containing spaces must be quoted.');
+  if (!['timeline','squad'].includes(command??'') && rest.length) throw new Error('Paths containing spaces must be quoted.');
   if (command === 'launch') {
     if (!argument) throw new Error('Specify the executable path of your existing installation.');
     const game = await launchExistingGame(argument);
@@ -18,10 +21,28 @@ async function main() {
     const files = await inventorySaveFolder(folder);
     console.table(files);
     console.log('Inventory only: file types and career data have not been decoded.');
+  } else if (command === 'inspect') {
+    if(!argument) throw new Error('Specify a .sav file.');
+    console.log(JSON.stringify(await inspectSave(argument),null,2));
+    console.log('Read-only metadata; squad, matches and finances are not decoded.');
+  } else if (command === 'squad') {
+    if(!argument || rest.length!==1) throw new Error('Specify the save and exact club name in quotes.');
+    const result=await readClubSquad(argument,rest[0]);
+    console.log(result.club+' — '+result.players.length+' resolved roster names');
+    console.table(result.players);
+    for(const warning of result.warnings) console.warn(warning+' ('+result.unresolvedReferences+' references)');
+  } else if (command === 'timeline') {
+    if(!argument || rest.length!==2) throw new Error('Pass the timeline JSON path, previous date and snapshot date (YYYY-MM-DD).');
+    const pack=validateHistoryPack(JSON.parse(await readFile(argument,'utf8')));
+    console.table(dueEvents(pack,rest[0],rest[1]).map(e=>({date:e.effectiveDate,kind:e.kind,title:e.title,source:e.provenance.type})));
+    console.log('Planning notices only; no changes were made to the game.');
   } else if (!command || command === 'help' || command === '--help') {
     console.log('Touchline Legacy — external game companion\n\n' +
       'npm run bosman -- launch "<path to installed Bosman executable>"\n' +
-      'npm run bosman -- files "<optional save folder>"');
+      'npm run bosman -- files "<optional save folder>"\n' +
+      'npm run bosman -- inspect "<career.sav>"\n' +
+      'npm run bosman -- squad "<career.sav>" "<full club name>"\n' +
+      'npm run bosman -- timeline "<timeline.json>" YYYY-MM-DD YYYY-MM-DD');
   } else {
     throw new Error('Unknown command. Run npm run bosman -- help.');
   }

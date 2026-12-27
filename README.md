@@ -13,16 +13,20 @@ npm test
 npm run bosman -- help
 npm run bosman -- launch "<path to installed Bosman executable>"
 npm run bosman -- files "<optional save folder>"
+npm run bosman -- inspect "<career.sav>"
+npm run bosman -- squad "<career.sav>" "<full club name>"
+npm run bosman -- timeline examples/timeline-fictional.json 2001-07-29 2003-07-01
 ```
 
 The launch command starts the executable explicitly selected by the user. The files command lists names, timestamps and sizes in the local folder, using Bosman's documented default save location when no path is supplied. It does not open or modify game files and does not send data anywhere.
 
-**Verified runtime:** the user-supplied Bosman Edition 0.9.0 Linux AppImage (official release SHA-256 verified) was run in an isolated Linux test session through the AppImage's extraction-and-run mode. A Portugal-only 2001/02 career was created at Benfica, saved from the actual game UI, and detected by the companion inventory command. The direct launcher was previously tested with a synthetic process; the AppImage session required special display setup. No save decoder, live data integration or engine modification exists yet. The generated test save is retained privately, not in this repository.
+**Verified runtime:** the user-supplied Bosman Edition 0.9.0 Linux AppImage (official release SHA-256 verified) was run in an isolated Linux test session through the AppImage's extraction-and-run mode. A Portugal-only 2001/02 career was created at Benfica, saved from the actual game UI, and detected by the companion inventory command. The direct launcher was previously tested with a synthetic process; the AppImage session required special display setup. The companion now reads the save container, Bosman/starting-season metadata and an explicitly selected club roster. Verified 107 container members, year 2001, changing rules enabled, Bosman 0.9.0; 25 roster names resolved for the test club, 18 references unresolved and explicitly omitted. Squad attributes, current game date, fixtures, results, detailed finances, live sync and write-back are not implemented. Compressed metadata/roster support is tested on synthetic fixtures only. The generated test save is retained privately, not in this repository.
 
 ## Architecture and project history
 
 - [Current integration plan](docs/BOSMAN-INTEGRATION.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Historical careers and event plan](docs/HISTORICAL-CAREERS.md)
 - [Provenance](docs/PROVENANCE.md)
 - [Paused independent simulation prototype](docs/PROTOTYPE-01.md)
 

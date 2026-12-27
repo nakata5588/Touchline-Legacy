@@ -21,3 +21,7 @@ No Bosman source code has been copied into this initial repository. Before reusi
 4. Keep data and assets separate; accept only original, public-domain or properly licensed content with provenance.
 
 This is a technical project guardrail, not a legal opinion. Do not upload proprietary executable files, database packs, images or credentials to the repository.
+
+## Read-only format references
+
+The independently implemented TypeScript metadata and selected-roster readers use structural file-format facts documented by Bosman in [the save-container utility](https://github.com/maxevans60/cm0102-bosman-edition/blob/main/tools/save/savfile.py), [the name-table utility](https://github.com/maxevans60/cm0102-bosman-edition/blob/main/tools/save/edit_names.py), and the documented season marker in [season.c](https://github.com/maxevans60/cm0102-bosman-edition/blob/main/src/recomp_rt/win/season.c). No source code or game database content was copied into our repository. The 0.9.0 version marker was checked empirically against the user-provided save. Actual roster data stays in the user-controlled save and is read on demand. Tests use synthetic records. Historical event example data is intentionally fictional.

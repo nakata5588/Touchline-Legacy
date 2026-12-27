@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "id": "fictional-example",
+  "events": [
+    {"id":"p-1","kind":"player-entry","effectiveDate":"2002-07-01","subjectId":"fictional.player.001","title":"Fictional new youth player becomes eligible","provenance":{"type":"fictional","reference":"Original demonstration only"}},
+    {"id":"c-1","kind":"club-founded","effectiveDate":"2003-07-01","subjectId":"fictional.club.001","title":"Fictional new club is founded","provenance":{"type":"fictional","reference":"Original demonstration only"}},
+    {"id":"s-1","kind":"staff-entry","effectiveDate":"2003-08-01","subjectId":"fictional.staff.001","title":"Fictional new staff member enters the market","provenance":{"type":"fictional","reference":"Original demonstration only"}},
+    {"id":"sp-1","kind":"sponsor-start","effectiveDate":"2004-07-01","subjectId":"fictional.sponsor.001","title":"Fictional brand enters the sponsorship market","provenance":{"type":"fictional","reference":"Original demonstration only"}}
+  ]
+}

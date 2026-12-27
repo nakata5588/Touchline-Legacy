@@ -1,0 +1,206 @@
+import { open, type FileHandle } from 'node:fs/promises';
+
+// Structural format reference: Bosman tools/save/savfile.py (container documentation).
+// Implemented independently in TypeScript. No member contents are exported or written.
+const DIRECTORY_BYTES = 268012;
+const ENTRY_BYTES = 268;
+const MAX_ENTRIES = 1000;
+const MAX_METADATA = 1024 * 1024;
+type Member = { name: string; offset: number; size: number; storedSize: number };
+export type SaveInspection = {
+  containerVersion: number; compression: 'stored' | 'compressed'; bytes: number;
+  members: number; season: { startYear: number; changingRules: boolean } | null;
+  bosmanVersion: string | null; presentData: string[]; warnings: string[];
+};
+
+async function readExact(file: FileHandle, offset: number, length: number): Promise<Buffer> {
+  const output = Buffer.alloc(length);
+  let progress = 0;
+  while (progress < length) {
+    const { bytesRead } = await file.read(output, progress, length - progress, offset + progress);
+    if (!bytesRead) throw new Error('Save ended unexpectedly.');
+    progress += bytesRead;
+  }
+  return output;
+}
+function memberName(bytes: Buffer): string {
+  const zero = bytes.indexOf(0);
+  if (zero <= 0) throw new Error('Invalid member name.');
+  // The actual 0.9.0 sample uses UTF-8 names. Fall back to byte-preserving legacy names.
+  const text = bytes.subarray(0, zero);
+  let label: string;
+  try { label = new TextDecoder('utf-8', { fatal: true }).decode(text); }
+  catch { label = text.toString('latin1'); }
+  if (/[\x00-\x1f\x7f]/.test(label)) throw new Error('Invalid member name.');
+  return label;
+}
+function directory(header: Buffer, fileSize: number): {version:number; compressed:boolean; rows:Member[]} {
+  const version = header.readUInt32LE(0);
+  const count = header.readUInt32LE(8);
+  if (![1,2,3,4].includes(version) || count < 1 || count > MAX_ENTRIES)
+    throw new Error('Unsupported or invalid CM save container.');
+  const compressed = version === 2 || version === 4;
+  const names = new Set<string>();
+  const entries = Array.from({length:count}, (_, index) => {
+    const row = 12 + index * ENTRY_BYTES;
+    const offset = header.readUInt32LE(row);
+    const size = header.readUInt32LE(row+4);
+    const name = memberName(header.subarray(row+8, row+ENTRY_BYTES));
+    const key = name.toLowerCase();
+    if (names.has(key) || offset < DIRECTORY_BYTES || offset > fileSize)
+      throw new Error('Invalid or duplicate save member.');
+    names.add(key);
+    return {name,offset,size,storedSize:0};
+  }).sort((a,b)=>a.offset-b.offset);
+  for (let i=0;i<entries.length;i++) {
+    const row=entries[i], end=entries[i+1]?.offset ?? fileSize;
+    row.storedSize=end-row.offset;
+    if (row.storedSize<0 || (row.size>0 && row.storedSize===0) ||
+        (!compressed && row.size>row.storedSize)) throw new Error('Overlapping or truncated save member.');
+  }
+  return {version,compressed,rows:entries};
+}
+// Bounded run decoding; callers define strict limits for each selected data record.
+function decodeRuns(input: Buffer, length: number): Buffer {
+  const result = Buffer.alloc(length);
+  let source=0, target=0;
+  while(target<length) {
+    if(source>=input.length) throw new Error('Truncated compressed metadata.');
+    const prefix=input[source++];
+    if(prefix<=0x80) result[target++]=prefix;
+    else {
+      const run=prefix-0x80;
+      if(source>=input.length || run>length-target) throw new Error('Invalid metadata run.');
+      result.fill(input[source++],target,target+run);
+      target+=run;
+    }
+  }
+  return result;
+}
+async function metadata(file: FileHandle, entry: Member, compressed: boolean): Promise<Buffer> {
+  if(entry.size>MAX_METADATA || entry.storedSize>MAX_METADATA*2) throw new Error('Metadata exceeds safe read limit.');
+  const data = await readExact(file,entry.offset,compressed?entry.storedSize:entry.size);
+  return compressed?decodeRuns(data,entry.size):data;
+}
+function seasonMetadata(data: Buffer): SaveInspection['season'] {
+  if(data.length<16 || ![1,2].includes(data.readUInt32LE(0)) || data.readUInt32LE(4)!==data.length)
+    throw new Error('Unrecognized season metadata version or length.');
+  const startYear=data.readUInt32LE(8), rules=data.readUInt32LE(12);
+  if(startYear<1900||startYear>2200||rules>1) throw new Error('Invalid season metadata.');
+  return {startYear,changingRules:rules===1};
+}
+function releaseMetadata(data: Buffer): string {
+  // Observed metadata marker in the actual 0.9.0 test save; fail closed if the record changes.
+  if(data.length!==44 || data.readUInt32LE(0)!==1 || data.readUInt32LE(4)!==44)
+    throw new Error('Unrecognized release metadata.');
+  const version=data.subarray(12).toString('ascii').split('\0',1)[0];
+  if(!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Unrecognized release version.');
+  return version;
+}
+
+export async function inspectSave(path: string): Promise<SaveInspection> {
+  const file=await open(path,'r');
+  try {
+    const before=await file.stat();
+    if(!before.isFile() || before.size<DIRECTORY_BYTES) throw new Error('Not a complete save container.');
+    const {version,compressed,rows}=directory(await readExact(file,0,DIRECTORY_BYTES),before.size);
+    const lookup=new Map(rows.map(row=>[row.name.toLowerCase(),row]));
+    const out:SaveInspection={containerVersion:version,compression:compressed?'compressed':'stored',bytes:before.size,
+      members:rows.length,season:null,bosmanVersion:null,presentData:[],warnings:[]};
+    for(const [name,label] of [['staff.dat','staff'],['player.dat','players'],['club.dat','clubs'],['club_comp.dat','competitions'],
+      ['human_manager.dat','manager'],['fixtures_#.tmp.parts','fixtures (merged)'],['player stats history.tmp','player history']]) {
+      if(lookup.has(name)) out.presentData.push(label);
+    }
+    const season=lookup.get('bosman_season.dat');
+    if(season) {
+      try { out.season=seasonMetadata(await metadata(file,season,compressed)); }
+      catch(e) { out.warnings.push(String(e instanceof Error?e.message:e)); }
+    } else out.warnings.push('No Bosman season metadata; start year not inferred.');
+    const schema=lookup.get('bosman_schema.dat');
+    if(schema) {
+      try { out.bosmanVersion=releaseMetadata(await metadata(file,schema,compressed)); }
+      catch(e) { out.warnings.push(String(e instanceof Error?e.message:e)); }
+    } else out.warnings.push('No Bosman release metadata.');
+    const after=await file.stat();
+    if(before.size!==after.size || before.mtimeMs!==after.mtimeMs) throw new Error('Save changed during inspection; retry after saving finishes.');
+    return out;
+  } finally { await file.close(); }
+}
+
+export type SquadSnapshot = {
+  club: string; clubRow: number; players: { staffRow: number; fullName: string; commonName: string|null }[];
+  unresolvedReferences: number; warnings: string[];
+};
+const CLUB_WIDTH=581, STAFF_WIDTH=110, NAME_WIDTH=60;
+const TABLE_LIMIT=32*1024*1024;
+const cp1252=new TextDecoder('windows-1252');
+const nameText=(data:Buffer)=>cp1252.decode(data.subarray(0,data.indexOf(0)>=0?data.indexOf(0):data.length)).trim();
+const normalized=(name:string)=>name.trim().toLocaleLowerCase('en');
+async function selectedTable(file:FileHandle, lookup:Map<string,Member>, name:string, compressed:boolean, limit=TABLE_LIMIT):Promise<Buffer> {
+  const part=lookup.get(name);
+  if(!part)throw new Error('Required save table is missing: '+name);
+  if(part.size>limit || (compressed&&part.storedSize>2*limit))throw new Error('Save table exceeds read limit: '+name);
+  const bytes=await readExact(file,part.offset,compressed?part.storedSize:part.size);
+  return compressed?decodeRuns(bytes,part.size):bytes;
+}
+/** Read a single club roster from a supplied save. Format facts from Bosman's documented
+ * save-name utility; original API and validation. No game files or records are written. */
+export async function readClubSquad(path:string,clubName:string):Promise<SquadSnapshot> {
+  if(!clubName.trim()||clubName.length>150)throw new Error('Specify an exact full club name.');
+  const file=await open(path,'r');
+  try {
+    const start=await file.stat();
+    if(!start.isFile()||start.size<DIRECTORY_BYTES)throw new Error('Not a complete save container.');
+    const {compressed,rows}=directory(await readExact(file,0,DIRECTORY_BYTES),start.size);
+    const lookup=new Map(rows.map(row=>[row.name.toLowerCase(),row]));
+    const get=(name:string,limit?:number)=>selectedTable(file,lookup,name,compressed,limit);
+    const clubs=await get('club.dat'), staff=await get('staff.dat'), index=await get('index.dat',MAX_METADATA);
+    if(clubs.length%CLUB_WIDTH!==0||staff.length%STAFF_WIDTH!==0||index.length<8+22*67)
+      throw new Error('Unsupported roster table layout.');
+    const tables:Buffer[]=[];
+    for(const [name,id] of [['first_names.dat',13],['second_names.dat',14],['common_names.dat',15]] as const) {
+      let count:number|null=null;
+      for(let i=0;i<22;i++) {
+        const row=8+i*67;
+        if(index[row]&&index.readInt32LE(row+51)===id) {
+          if(count!==null||index.readInt32LE(row+63)!==1)throw new Error('Unsupported name index.');
+          count=index.readInt32LE(row+55);
+        }
+      }
+      const data=await get(name);
+      if(count===null||count<0||count*NAME_WIDTH!==data.length)throw new Error('Name index length mismatch.');
+      tables.push(data);
+    }
+    const matches:number[]=[];
+    for(let i=0;i<clubs.length/CLUB_WIDTH;i++) {
+      const row=i*CLUB_WIDTH;
+      if(normalized(nameText(clubs.subarray(row+4,row+55)))===normalized(clubName))matches.push(i);
+    }
+    if(matches.length!==1)throw new Error(matches.length?'Ambiguous club name.':'Club not found; supply its full in-game name.');
+    const clubRow=matches[0], row=clubRow*CLUB_WIDTH;
+    const result:SquadSnapshot={club:nameText(clubs.subarray(row+4,row+55)),clubRow,players:[],unresolvedReferences:0,warnings:[]};
+    const seen=new Set<number>();
+    for(let i=0;i<50;i++) {
+      const ref=clubs.readInt32LE(row+215+i*4);
+      if(ref<0)continue;
+      if(seen.has(ref)||ref>=staff.length/STAFF_WIDTH||staff.readInt32LE(ref*STAFF_WIDTH)!==ref) {
+        result.unresolvedReferences++;continue;
+      }
+      seen.add(ref);
+      const parts=tables.map((table,j)=>{
+        const id=staff.readInt32LE(ref*STAFF_WIDTH+4+j*4);
+        if(id===-1)return '';
+        if(id<0||id>=table.length/NAME_WIDTH)return null;
+        const pos=id*NAME_WIDTH;
+        if(table.readInt32LE(pos+51)!==id)return null;
+        return nameText(table.subarray(pos,pos+51));
+      });
+      if(parts.includes(null)||!parts.some(Boolean)) {result.unresolvedReferences++;continue;}
+      result.players.push({staffRow:ref,fullName:[parts[0],parts[1]].filter(Boolean).join(' '),commonName:parts[2]||null});
+    }
+    if(result.unresolvedReferences) result.warnings.push('Some squad references could not be resolved in the save staff table; omitted, not guessed.');
+    const end=await file.stat();
+    if(start.size!==end.size||start.mtimeMs!==end.mtimeMs)throw new Error('Save changed during inspection.');
+    return result;
+  } finally {await file.close();}
+}
