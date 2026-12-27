@@ -17,7 +17,7 @@ npm run bosman -- files "<optional save folder>"
 
 The launch command starts the executable explicitly selected by the user. The files command lists names, timestamps and sizes in the local folder, using Bosman's documented default save location when no path is supplied. It does not open or modify game files and does not send data anywhere.
 
-**Current limitation:** the launcher and inventory have been tested with synthetic files and a test executable, not against a real Bosman installation. No save decoder, live data integration or game modification has been implemented. A user-provided test save or documented export/interface is needed for the next milestone.
+**Verified runtime:** the user-supplied Bosman Edition 0.9.0 Linux AppImage (official release SHA-256 verified) was run in an isolated Linux test session through the AppImage's extraction-and-run mode. A Portugal-only 2001/02 career was created at Benfica, saved from the actual game UI, and detected by the companion inventory command. The direct launcher was previously tested with a synthetic process; the AppImage session required special display setup. No save decoder, live data integration or engine modification exists yet. The generated test save is retained privately, not in this repository.
 
 ## Architecture and project history
 

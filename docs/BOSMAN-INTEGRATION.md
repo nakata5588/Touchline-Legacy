@@ -20,14 +20,22 @@ The user prioritises the gameplay and simulation of the original CM 01/02 availa
 - [x] Update repository direction without deleting previous work.
 - [x] Command for launching an explicitly selected local executable, tested with a synthetic process.
 - [x] Read-only file inventory in the documented save directory; synthetic tests.
-- [ ] Verify on the user's actual Bosman Edition installation with a known version.
-- [ ] Confirm an accessible documented export/interface or obtain a user-provided sample save and establish a read-only parsing plan.
+- [x] Verify user-supplied Bosman Edition 0.9.0 Linux AppImage in an isolated local test session; new career and save created normally.
+- [x] Generated an actual test save in the installed game and validated inventory discovery; retain privately.
+- [ ] Establish a read-only data adapter using a documented interface or applicable save format.
 - [ ] Demonstrate the companion showing verified information from that actual career.
+
+## Runtime smoke test — 2026-12-27
+
+- Official version: 0.9.0 Linux x86_64 AppImage, supplied by the user; SHA-256 matched the published release digest.
+- Isolated Linux test display, AppImage extraction-and-run mode, software rendering and standalone X display setup. Existing executable unmodified.
+- Career: Portugal, 2001/02 (3.9.60 database), Benfica, 29 July 2001. Reached manager news, saved through the game UI.
+- The local CLI inventory listed the actual 74,813,843-byte save. Save content and bundled game files are not included in the repository. No decoder or restore test yet.
 
 ## Next inputs
 
-1. Installed Bosman version and operating system.
-2. Actual save or documented/available export from a minimal test career provided by the user; keep private data out of the public repository.
-3. Compare one manually verified squad, fixture and result against any parsed data.
+1. Use the private test save created by our isolated 0.9.0 session; keep it out of the public repository.
+2. Identify an applicable documented export/interface or save format.
+3. Compare one manually verified squad, fixture and result against any read-only adapter output.
 
 Do not claim live integration, write-back, new engine features or compatibility until observed. The publicly documented paths are in the [Bosman README](https://github.com/maxevans60/cm0102-bosman-edition#install).
