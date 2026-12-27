@@ -1,0 +1,23 @@
+# Provenance and third-party material
+
+## Technical reference
+
+CM 01/02: Bosman Edition:
+https://github.com/maxevans60/cm0102-bosman-edition
+
+Its README describes a C static-recompilation toolchain, an SDL2 runtime, checked integration points, and automated regression tests. The published code is version 0.8.16; the additional 0.9.0 code is not published. It also explicitly distinguishes that project's GPL-3.0 code from the original commercial game's executable, data, trademarks and third-party databases.
+
+## Boundary
+
+This is an independently developed football-management simulator. We will not include, reconstruct or derive the engine from that original game's executable or generated translations of its proprietary functions, nor copy proprietary presentation, assets, text or databases. Its general design goals and engineering practices are references, not source material for the game.
+
+## Reuse review
+
+No Bosman source code has been copied into this initial repository. Before reusing *any* standalone open-source utility:
+
+1. Verify the precise source file, revision, authorship, licence and whether it is genuinely independent of proprietary code/data.
+2. Document the source URL, commit and relevant notices in a third-party manifest.
+3. Review GPL-3.0 obligations and compatibility if distributing a derivative; retain required notices and source availability. Source release terms for this project are not chosen yet.
+4. Keep data and assets separate; accept only original, public-domain or properly licensed content with provenance.
+
+This is a technical project guardrail, not a legal opinion. Do not upload proprietary executable files, database packs, images or credentials to the repository.
