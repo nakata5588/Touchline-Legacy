@@ -1,42 +1,29 @@
 # Touchline Legacy
 
-**Working title · 0.1.0-alpha · Phase 01 playable prototype**
+**Current direction · Bosman Edition companion · external original game engine**
 
-An original football-management simulator with a fast, accessible career loop and room for modern recruitment, analysis, tactics and player development. The design prioritises football decisions over repetitive screens.
+The project now prioritises the existing CM 01/02 experience. An independently installed Bosman Edition runs the football career; Touchline Legacy is a separate companion for modern workflow, analysis and recruitment features. It must not simulate substitute match results or alter the installed game engine.
 
-## Project direction
+## First integration milestone
 
-- A rapid retro-style management experience with an original interface, simulation and data.
-- A modular, deterministic engine that can be tested without a graphical interface.
-- Desktop-friendly operation, initially through a browser; a standalone desktop package can be evaluated later.
-- Modern scouting, contracts, finances, training, analytics and competition rules will be introduced in measured increments.
-
-The public [Bosman Edition](https://github.com/maxevans60/cm0102-bosman-edition) is a technical reference for portability, modular feature switches and regression testing. This repository does **not** contain the original Championship Manager executable, its recompiled functions, its database, visual assets or unpublished Bosman functionality. Any eventual reuse of independent open-source utilities requires a provenance and licence review; see [PROVENANCE](docs/PROVENANCE.md).
-
-## Start here
-
-Requires Node.js 24 LTS (no external npm packages for this initial prototype).
+Requires Node.js 24 and a separately installed Bosman Edition. No external npm packages.
 
 ```sh
 npm test
-npm run demo
-npm run test:ui
-npm start
+npm run bosman -- help
+npm run bosman -- launch "<path to installed Bosman executable>"
+npm run bosman -- files "<optional save folder>"
 ```
 
-Open **http://127.0.0.1:4173/** after running `npm start`. This builds the browser version into `dist/` and starts a local HTTP server; use the same address and browser profile to resume a save. No external server or npm dependencies are required. The interface is currently in Portuguese (Portugal).
+The launch command starts the executable explicitly selected by the user. The files command lists names, timestamps and sizes in the local folder, using Bosman's documented default save location when no path is supplied. It does not open or modify game files and does not send data anywhere.
 
-The demo creates a fictional career, selects a club's starting XI, simulates a round, prints a table and checks a save/load round trip. It is an engineering proof of concept, not a finished game.
+**Current limitation:** the launcher and inventory have been tested with synthetic files and a test executable, not against a real Bosman installation. No save decoder, live data integration or game modification has been implemented. A user-provided test save or documented export/interface is needed for the next milestone.
 
-- [Phase 01 scope and acceptance criteria](docs/PHASE-01.md)
-- [Technical architecture](docs/ARCHITECTURE.md)
+## Architecture and project history
+
+- [Current integration plan](docs/BOSMAN-INTEGRATION.md)
 - [Roadmap](docs/ROADMAP.md)
-- [Source and asset provenance](docs/PROVENANCE.md)
+- [Provenance](docs/PROVENANCE.md)
+- [Paused independent simulation prototype](docs/PROTOTYPE-01.md)
 
-## Status
-
-The browser prototype includes career creation, a dashboard, squad selection (fixed 4-3-3), results with goals and shots, calendar, standings and local autosaves. An explicit JSON save export/import is available; a valid previous save can be recovered if the current save is damaged. Storage is single-career, per browser profile and origin, and intended for one active tab. Export a file before clearing browser data or switching devices.
-
-The headless simulator, storage adapter and built UI event/render regression tests pass. A real-browser visual smoke test remains pending; the current execution environment lacks a Chromium binary. No packaged Windows executable or hosted deployment has been released. See [Phase 01](docs/PHASE-01.md) for acceptance status.
-
-No brand, club or player rights are implied. The demo clubs and players are fictional.
+The earlier TypeScript simulation and browser UI remain available for experimental work (`npm start`), but are not the engine or production career interface for the companion. Its six fictional clubs and saves are not connected to the Bosman installation.

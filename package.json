@@ -11,6 +11,7 @@
     "demo": "node src/cli/demo.ts",
     "build": "node scripts/build.mjs",
     "start": "npm run build && node scripts/serve.mjs",
-    "test:ui": "npm run build && node --test tests/ui.test.mjs"
+    "test:ui": "npm run build && node --test tests/ui.test.mjs",
+    "bosman": "node src/desktop/cli.ts"
   }
 }

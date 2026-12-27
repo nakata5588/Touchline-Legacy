@@ -1,5 +1,8 @@
 # Phase 01 — Foundation and vertical slice
 
+> Historical, paused independent simulation prototype. The current direction is defined in [BOSMAN-INTEGRATION.md](BOSMAN-INTEGRATION.md).
+
+
 ## Objective
 
 Establish a repeatable, testable project before investing in graphics, databases or complex simulation. We want a complete, small loop rather than dozens of unfinished screens:

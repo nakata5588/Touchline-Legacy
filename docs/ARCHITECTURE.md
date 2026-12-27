@@ -1,5 +1,8 @@
 # Architecture / decision record 001
 
+> Historical, paused independent simulation prototype. The current direction is defined in [BOSMAN-INTEGRATION.md](BOSMAN-INTEGRATION.md).
+
+
 Status: proposed baseline, subject to confirmation before the graphical production app.
 
 ## Technical direction

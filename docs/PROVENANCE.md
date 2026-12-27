@@ -9,7 +9,7 @@ Its README describes a C static-recompilation toolchain, an SDL2 runtime, checke
 
 ## Boundary
 
-This is an independently developed football-management simulator. We will not include, reconstruct or derive the engine from that original game's executable or generated translations of its proprietary functions, nor copy proprietary presentation, assets, text or databases. Its general design goals and engineering practices are references, not source material for the game.
+This is an independently developed companion for an existing installation of a football-management game, with a retained experimental simulator. We will not include, reconstruct or derive the engine from that original game's executable or generated translations of its proprietary functions, nor copy proprietary presentation, assets, text or databases. The companion may launch a game already installed by the user and consume documented interfaces or user-provided data without copying the original game.
 
 ## Reuse review
 
