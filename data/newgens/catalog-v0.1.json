@@ -1,0 +1,1263 @@
+{
+  "schemaVersion": 1,
+  "id": "touchline-newgens-v0.1",
+  "asOf": "2026-12-28",
+  "purpose": "Independent factual research and editorial candidates; no game write-back",
+  "comparisonReference": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+  "players": [
+    {
+      "id": "player.tiago-targino.1986-06-06",
+      "name": "Tiago Targino",
+      "aliases": [],
+      "dateOfBirth": "1986-06-06",
+      "nationalities": [
+        "POR",
+        "BRA"
+      ],
+      "positions": [
+        "AML",
+        "ST"
+      ],
+      "referenceClub": "Vitória SC",
+      "sourceAnchor": "Joined Vitória in 2002 from Desportivo de Beja",
+      "seniorDebut": "2004/05 (Vitória SC)",
+      "proposedSeason": "2002/03",
+      "proposedDate": "2002-07-01",
+      "ratings": {
+        "ca": 52,
+        "pa": 151,
+        "realisedPeakEstimate": 117,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Targino"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.zerozero.pt/jogador/tiago-targino/11767?search=1",
+        "https://www.guimaraesdigital.pt/index.php/informacao/desporto/61228-tiago-targino-regressa-a-guimaraes-para-jogar-no-taipas",
+        "https://www.guimaraesdigital.pt/index.php/informacao/desporto/6795-28821"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "POR"
+    },
+    {
+      "id": "player.fabio-paim.1988-02-15",
+      "name": "Fábio Paim",
+      "aliases": [
+        "Fábio Miguel Malheiro Paim"
+      ],
+      "dateOfBirth": "1988-02-15",
+      "nationalities": [
+        "POR"
+      ],
+      "positions": [
+        "AMR",
+        "AML"
+      ],
+      "referenceClub": "Sporting CP",
+      "sourceAnchor": "Sporting U17 in 2003/04",
+      "seniorDebut": "2006/07 (Ol. Moscavide)",
+      "proposedSeason": "2003/04",
+      "proposedDate": "2003-07-01",
+      "ratings": {
+        "ca": 52,
+        "pa": 179,
+        "realisedPeakEstimate": 93,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": {
+        "edition": "CM4",
+        "source": "https://sportowefakty.wp.pl/pilka-nozna/894565/fabio-paim-i-lzs-starowice-iv-liga-zamiast-szafy-trofeow",
+        "scope": "reported presence; earlier editions not ruled out"
+      },
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Paim"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.zerozero.pt/jogador/fabio-paim/27431",
+        "https://www.zerozero.pt/person_timeline.php?grp_hist=0&id=427713&menu=crono&view=1"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "POR"
+    },
+    {
+      "id": "player.freddy-adu.1989-06-02",
+      "name": "Freddy Adu",
+      "aliases": [
+        "Fredua Koranteng Adu"
+      ],
+      "dateOfBirth": "1989-06-02",
+      "nationalities": [
+        "USA"
+      ],
+      "positions": [
+        "AMC",
+        "ST"
+      ],
+      "referenceClub": "D.C. United",
+      "sourceAnchor": "MLS professional debut 2004-04-03",
+      "seniorDebut": "2004-04-03 (D.C. United)",
+      "proposedSeason": "2004/05",
+      "proposedDate": "2004-07-01",
+      "ratings": {
+        "ca": 82,
+        "pa": 179,
+        "realisedPeakEstimate": 122,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": {
+        "edition": "CM03/04",
+        "source": "https://cm0304.co.uk/player/979166/freddy-adu",
+        "scope": "reported presence; earlier editions not ruled out"
+      },
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Freddy Adu",
+          "Fredua"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.mlssoccer.com/players/freddy-adu/",
+        "https://www.teamusa.com/profiles/freddy-adu-913132",
+        "https://www.oursportscentral.com/services/releases/freddy-adu-signs-with-mls/n-2981029"
+      ],
+      "notes": "MLS runs by calendar year; summer 2004 anchor follows his earlier April debut.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "USA"
+    },
+    {
+      "id": "player.ukra.1988-03-16",
+      "name": "Ukra",
+      "aliases": [
+        "André Filipe Alves Monteiro"
+      ],
+      "dateOfBirth": "1988-03-16",
+      "nationalities": [
+        "POR"
+      ],
+      "positions": [
+        "AMR",
+        "AML"
+      ],
+      "referenceClub": "FC Porto",
+      "sourceAnchor": "FC Porto U17 in 2004/05 after Padroense in 2003/04",
+      "seniorDebut": "2007/08 (Varzim)",
+      "proposedSeason": "2004/05",
+      "proposedDate": "2004-07-01",
+      "ratings": {
+        "ca": 49,
+        "pa": 145,
+        "realisedPeakEstimate": 128,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Ukra"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.zerozero.pt/jogador/ukra/37091/epocas",
+        "https://www.zerozero.pt/noticias/ep-16-ukra-ganhei-ao-hulk-a-jogar-ao-braco-de-ferro/645190",
+        "https://www.zerozero.pt/worker.php?id=34"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "POR"
+    },
+    {
+      "id": "player.diogo-viana.1990-02-22",
+      "name": "Diogo Viana",
+      "aliases": [
+        "Diogo Filipe Guerreiro Viana"
+      ],
+      "dateOfBirth": "1990-02-22",
+      "nationalities": [
+        "POR"
+      ],
+      "positions": [
+        "DR",
+        "AMR"
+      ],
+      "referenceClub": "Sporting CP",
+      "sourceAnchor": "Sporting U17 2005/06 and 2006/07",
+      "seniorDebut": "2008/09 (FC Porto)",
+      "proposedSeason": "2005/06",
+      "proposedDate": "2005-07-01",
+      "ratings": {
+        "ca": 47,
+        "pa": 143,
+        "realisedPeakEstimate": 122,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Diogo Viana"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.zerozero.pt/jogador/diogo-viana/42655?epoca_id=156",
+        "https://www.zerozero.pt/jogador/diogo-viana/42655/historia"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "POR"
+    },
+    {
+      "id": "player.hugo-ventura.1988-02-14",
+      "name": "Hugo Ventura",
+      "aliases": [],
+      "dateOfBirth": "1988-02-14",
+      "nationalities": [
+        "POR"
+      ],
+      "positions": [
+        "GK"
+      ],
+      "referenceClub": "FC Porto",
+      "sourceAnchor": "Professional contract at FC Porto announced October 2005",
+      "seniorDebut": null,
+      "proposedSeason": "2005/06",
+      "proposedDate": "2005-07-01",
+      "ratings": {
+        "ca": 45,
+        "pa": 144,
+        "realisedPeakEstimate": 122,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Hugo Ventura",
+          "Ventura"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.zerozero.pt/jogador/hugo-ventura/41188?edicao_id=59613",
+        "https://www.record.pt/futebol/futebol-nacional/liga-betclic/fc-porto/detalhe/hugo-ventura-assina-contrato-profissional"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "POR"
+    },
+    {
+      "id": "player.kerlon.1988-01-27",
+      "name": "Kerlon",
+      "aliases": [
+        "Kerlon Moura Souza"
+      ],
+      "dateOfBirth": "1988-01-27",
+      "nationalities": [
+        "BRA"
+      ],
+      "positions": [
+        "AMC",
+        "ST"
+      ],
+      "referenceClub": "Cruzeiro",
+      "sourceAnchor": "Brazil U17 tournament and Cruzeiro professional start in 2005",
+      "seniorDebut": "2005 (Cruzeiro)",
+      "proposedSeason": "2005/06",
+      "proposedDate": "2005-07-01",
+      "ratings": {
+        "ca": 65,
+        "pa": 176,
+        "realisedPeakEstimate": 112,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": {
+        "edition": "FM2006",
+        "source": "https://beta.fm-base.co.uk/articles/whatever-happened-to-kerlon",
+        "scope": "reported presence; earlier editions not ruled out"
+      },
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Kerlon"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://terceirotempo.uol.com.br/que-fim-levou/kerlon-o-foquinha-6209",
+        "https://www.transfermarkt.co.uk/kerlon/profil/spieler/37758"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "BRA"
+    },
+    {
+      "id": "player.miguel-vitor.1989-06-30",
+      "name": "Miguel Vítor",
+      "aliases": [
+        "Miguel Ângelo Leonardo Vítor"
+      ],
+      "dateOfBirth": "1989-06-30",
+      "nationalities": [
+        "POR",
+        "ISR"
+      ],
+      "positions": [
+        "DC"
+      ],
+      "referenceClub": "Benfica",
+      "sourceAnchor": "Youth pathway documented by Benfica career timeline",
+      "seniorDebut": null,
+      "proposedSeason": "2005/06",
+      "proposedDate": "2005-07-01",
+      "ratings": {
+        "ca": 50,
+        "pa": 154,
+        "realisedPeakEstimate": 143,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Miguel Vítor",
+          "Miguel Vitor"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.zerozero.pt/jogador/miguel-vitor/43666",
+        "https://www.zerozero.pt/jogador/miguel-vitor/43666/historia"
+      ],
+      "notes": "Portugal was his youth affiliation; later Israel affiliation is not a nationality assignment at entry.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "POR"
+    },
+    {
+      "id": "player.rabiola.1989-07-25",
+      "name": "Rabiola",
+      "aliases": [
+        "Tiago André Coelho Lopes"
+      ],
+      "dateOfBirth": "1989-07-25",
+      "nationalities": [
+        "POR"
+      ],
+      "positions": [
+        "ST"
+      ],
+      "referenceClub": "Vitória SC",
+      "sourceAnchor": "Joined Vitória in 2002/03; moved to Porto in 2007/08",
+      "seniorDebut": null,
+      "proposedSeason": "2005/06",
+      "proposedDate": "2005-07-01",
+      "ratings": {
+        "ca": 49,
+        "pa": 149,
+        "realisedPeakEstimate": 112,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Rabiola"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.zerozero.pt/jogador/rabiola/33146",
+        "https://www.zerozero.pt/jogador/rabiola/33146?epoca_id=140",
+        "https://www.guimaraesdigital.pt/index.php/informacao/desporto/12029-34235"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "POR"
+    },
+    {
+      "id": "player.rui-fonte.1990-04-23",
+      "name": "Rui Fonte",
+      "aliases": [
+        "Rui Pedro da Rocha Fonte"
+      ],
+      "dateOfBirth": "1990-04-23",
+      "nationalities": [
+        "POR"
+      ],
+      "positions": [
+        "ST"
+      ],
+      "referenceClub": "Sporting CP",
+      "sourceAnchor": "Sporting U16 in 2005/06; Arsenal youth in 2006/07",
+      "seniorDebut": "2008/09 (Arsenal)",
+      "proposedSeason": "2005/06",
+      "proposedDate": "2005-07-01",
+      "ratings": {
+        "ca": 50,
+        "pa": 155,
+        "realisedPeakEstimate": 134,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Rui Fonte"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.zerozero.pt/jogador/rui-fonte/10657/historia",
+        "https://en.wikipedia.org/wiki/Rui_Fonte"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "POR"
+    },
+    {
+      "id": "player.sherman-cardenas.1989-08-07",
+      "name": "Sherman Cárdenas",
+      "aliases": [
+        "Sherman Andrés Cárdenas Estupiñán"
+      ],
+      "dateOfBirth": "1989-08-07",
+      "nationalities": [
+        "COL"
+      ],
+      "positions": [
+        "AMC",
+        "MC"
+      ],
+      "referenceClub": "Atlético Bucaramanga",
+      "sourceAnchor": "Atlético Bucaramanga 2005–2008",
+      "seniorDebut": "2005 (Atlético Bucaramanga; year only)",
+      "proposedSeason": "2005/06",
+      "proposedDate": "2005-07-01",
+      "ratings": {
+        "ca": 63,
+        "pa": 172,
+        "realisedPeakEstimate": 140,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": {
+        "edition": "FM2006",
+        "source": "https://www.fmscout.com/a-sherman_cardenas.html",
+        "scope": "reported presence; earlier editions not ruled out"
+      },
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Cárdenas",
+          "Cardenas"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.galodigital.com.br/enciclopedia/Sherman_Andr%C3%A9s_C%C3%A1rdenas_Estupi%C3%B1%C3%A1n"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "COL"
+    },
+    {
+      "id": "player.david-simao.1990-05-15",
+      "name": "David Simão",
+      "aliases": [],
+      "dateOfBirth": "1990-05-15",
+      "nationalities": [
+        "POR"
+      ],
+      "positions": [
+        "MC",
+        "DM"
+      ],
+      "referenceClub": "Benfica",
+      "sourceAnchor": "Benfica academy from age 10; senior call-ups in 2008",
+      "seniorDebut": "2009/10 (Fátima)",
+      "proposedSeason": "2006/07",
+      "proposedDate": "2006-07-01",
+      "ratings": {
+        "ca": 48,
+        "pa": 151,
+        "realisedPeakEstimate": 137,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "David Simão",
+          "David Simao"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/David_Sim%C3%A3o",
+        "https://www.zerozero.pt/noticias/marcel-regressa-ao-benfica/14077"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "POR"
+    },
+    {
+      "id": "player.nuno-reis.1991-01-31",
+      "name": "Nuno Reis",
+      "aliases": [
+        "Nuno Miguel Pereira Reis"
+      ],
+      "dateOfBirth": "1991-01-31",
+      "nationalities": [
+        "POR"
+      ],
+      "positions": [
+        "DC",
+        "DM"
+      ],
+      "referenceClub": "Sporting CP",
+      "sourceAnchor": "Joined Sporting youth in 2003 aged 12",
+      "seniorDebut": "2010/11 (Cercle Brugge)",
+      "proposedSeason": "2006/07",
+      "proposedDate": "2006-07-01",
+      "ratings": {
+        "ca": 47,
+        "pa": 144,
+        "realisedPeakEstimate": 126,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Nuno Reis"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.zerozero.pt/noticias/nuno-reis-na-australia-vir-para-o-outro-lado-do-mundo-nao-e-uma-decisao-facil-mas-acho-que-foi-o-passo-certo/348671",
+        "https://www.zerozero.pt/jogador/nuno-reis/43618?edicao_id=201254",
+        "https://fbref.com/en/players/f454723f/matchlogs/2010-2011/Nuno-Reis-Match-Logs"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "POR"
+    },
+    {
+      "id": "player.nicolas-millan.1991-11-17",
+      "name": "Nicolás Millán",
+      "aliases": [
+        "Nicolás Ignacio Millán Carrasco"
+      ],
+      "dateOfBirth": "1991-11-17",
+      "nationalities": [
+        "CHI"
+      ],
+      "positions": [
+        "AML",
+        "ST"
+      ],
+      "referenceClub": "Colo-Colo",
+      "sourceAnchor": "Senior debut with Colo-Colo 2006-09-10 at age 14",
+      "seniorDebut": "2006-09-10 (Colo-Colo)",
+      "proposedSeason": "2006/07",
+      "proposedDate": "2006-09-10",
+      "ratings": {
+        "ca": 48,
+        "pa": 164,
+        "realisedPeakEstimate": 101,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": {
+        "edition": "FM2007",
+        "source": "https://2026.manutd.nl/nicolas-millan/",
+        "scope": "reported presence; earlier editions not ruled out"
+      },
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Millán",
+          "Millan"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.transfermarkt.es/nicolas-millan/profil/spieler/62765",
+        "https://www.biobiochile.cl/noticias/2010/07/21/joven-delantero-nicolas-millan-regresa-a-colo-colo-y-se-acerca-javier-campora.shtml"
+      ],
+      "notes": "Exception to the age-15 guideline: competitive senior debut in the proposed season before age 15.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "CHI"
+    },
+    {
+      "id": "player.andre-carvalhas.1989-03-07",
+      "name": "André Carvalhas",
+      "aliases": [
+        "André Filipe da Silva Carvalhas"
+      ],
+      "dateOfBirth": "1989-03-07",
+      "nationalities": [
+        "POR"
+      ],
+      "positions": [
+        "AMC"
+      ],
+      "referenceClub": "Benfica",
+      "sourceAnchor": "Benfica youth in 2007/08; loans beginning 2008",
+      "seniorDebut": "2008/09 (senior loans)",
+      "proposedSeason": "2007/08",
+      "proposedDate": "2007-07-01",
+      "ratings": {
+        "ca": 56,
+        "pa": 154,
+        "realisedPeakEstimate": 116,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Carvalhas"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.zerozero.pt/jogador/andre-carvalhas/56138?epoca_id=137",
+        "https://www.dn.pt/arquivo/diario-de-noticias/medio-portugues-andre-carvalhas-reforca-uniao-da-madeira-9045429.html"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "POR"
+    },
+    {
+      "id": "player.daniel-candeias.1988-02-25",
+      "name": "Daniel Candeias",
+      "aliases": [
+        "Daniel João Santos Candeias"
+      ],
+      "dateOfBirth": "1988-02-25",
+      "nationalities": [
+        "POR"
+      ],
+      "positions": [
+        "AMR",
+        "AML"
+      ],
+      "referenceClub": "Varzim",
+      "sourceAnchor": "Varzim senior debut in League Cup 2007/08; previously FC Porto youth",
+      "seniorDebut": "2007/08 (Varzim)",
+      "proposedSeason": "2007/08",
+      "proposedDate": "2007-07-01",
+      "ratings": {
+        "ca": 64,
+        "pa": 158,
+        "realisedPeakEstimate": 143,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Candeias"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.zerozero.pt/jogador/daniel-candeias/37092",
+        "https://www.zerozero.pt/noticias/daniel-candeias-foi-o-irmao-do-cristiano-que-me-falou-do-interesse-do-benfica-/1216857?nchapter=2"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "POR"
+    },
+    {
+      "id": "player.federico-macheda.1991-08-22",
+      "name": "Federico Macheda",
+      "aliases": [],
+      "dateOfBirth": "1991-08-22",
+      "nationalities": [
+        "ITA"
+      ],
+      "positions": [
+        "ST"
+      ],
+      "referenceClub": "Lazio",
+      "sourceAnchor": "Lazio before joining Manchester United youth September 2007",
+      "seniorDebut": "2009-04-05 (Manchester United)",
+      "proposedSeason": "2007/08",
+      "proposedDate": "2007-07-01",
+      "ratings": {
+        "ca": 54,
+        "pa": 168,
+        "realisedPeakEstimate": 132,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Macheda"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://datencenter.dfb.de/en/data-center/people/federico-macheda/player",
+        "https://www.manutd.com/en/academy/youth-team-debutants",
+        "https://www.federicomacheda.info/macheda-man-united-career-in-summary/"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "ITA"
+    },
+    {
+      "id": "player.ibrahim-rabiu.1991-03-15",
+      "name": "Ibrahim Rabiu",
+      "aliases": [
+        "Rabiu Ibrahim",
+        "Ibrahim Danda Rabiu"
+      ],
+      "dateOfBirth": "1991-03-15",
+      "nationalities": [
+        "NGA"
+      ],
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "referenceClub": "Sporting CP",
+      "sourceAnchor": "Gateway FC youth 2004–2007; Sporting 2007–2009; U17 World Cup 2007",
+      "seniorDebut": "2009/10 (Real Massamá)",
+      "proposedSeason": "2007/08",
+      "proposedDate": "2007-07-01",
+      "ratings": {
+        "ca": 60,
+        "pa": 166,
+        "realisedPeakEstimate": 135,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Rabiu"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.transfermarkt.pt/ibrahim-rabiu/profil/spieler/62337",
+        "https://en.wikipedia.org/wiki/Ibrahim_Rabiu"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "NGA"
+    },
+    {
+      "id": "player.john-bostock.1992-01-15",
+      "name": "John Bostock",
+      "aliases": [],
+      "dateOfBirth": "1992-01-15",
+      "nationalities": [
+        "ENG"
+      ],
+      "positions": [
+        "MC",
+        "AMC"
+      ],
+      "referenceClub": "Crystal Palace",
+      "sourceAnchor": "Crystal Palace academy and first-team debut October 2007",
+      "seniorDebut": "2007-10 (Crystal Palace)",
+      "proposedSeason": "2007/08",
+      "proposedDate": "2007-07-01",
+      "ratings": {
+        "ca": 60,
+        "pa": 170,
+        "realisedPeakEstimate": 134,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": {
+        "edition": "FM2008",
+        "source": "https://forums.neoseeker.com/37534/t1158576-john-bostock/",
+        "scope": "reported presence; earlier editions not ruled out"
+      },
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Bostock"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.mlssoccer.com/players/john-bostock/",
+        "https://www.tottenhamhotspur.com/news/1049163/bostock-to-join-club"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "ENG"
+    },
+    {
+      "id": "player.ryo-miyaichi.1992-12-14",
+      "name": "Ryō Miyaichi",
+      "aliases": [],
+      "dateOfBirth": "1992-12-14",
+      "nationalities": [
+        "JPN"
+      ],
+      "positions": [
+        "AML",
+        "AMR"
+      ],
+      "referenceClub": "Chukyo University Chukyo High School",
+      "sourceAnchor": "Japan U17 World Cup 2009; high-school football before Arsenal",
+      "seniorDebut": "2011 (Feyenoord)",
+      "proposedSeason": "2009/10",
+      "proposedDate": "2009-07-01",
+      "ratings": {
+        "ca": 47,
+        "pa": 160,
+        "realisedPeakEstimate": 132,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Miyaichi"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.uefa.com/uefachampionsleague/news/01ec-0ea1d5796e88-03e8dd6b984a-1000--arsenal-sign-young-striker-miyaichi/",
+        "https://en.wikipedia.org/wiki/Ry%C5%8D_Miyaichi"
+      ],
+      "notes": "School club may not map to a Bosman club ID; no substitute assigned.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "JPN"
+    },
+    {
+      "id": "player.rafael-veloso.1993-11-03",
+      "name": "Rafael Veloso",
+      "aliases": [],
+      "dateOfBirth": "1993-11-03",
+      "nationalities": [
+        "POR"
+      ],
+      "positions": [
+        "GK"
+      ],
+      "referenceClub": "Sporting CP",
+      "sourceAnchor": "Sporting youth documented before 2012 transfer to Belenenses",
+      "seniorDebut": null,
+      "proposedSeason": "2010/11",
+      "proposedDate": "2010-07-01",
+      "ratings": {
+        "ca": 40,
+        "pa": 130,
+        "realisedPeakEstimate": 103,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Rafael Veloso"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.fpf.pt/Portals/0/Documentos/Noticias/Sele%C3%A7%C3%B5es/Sub-20/MediaGuide-Sub20_final.pdf#page=31",
+        "https://www.zerozero.pt/jogador/rafael-veloso/48136",
+        "https://www.mundodosguardaredes.pt/rafael-veloso-emprestado-ao-orienta/",
+        "https://www.forumscp.com/t/rafael-veloso/13769"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "POR"
+    },
+    {
+      "id": "player.carlos-fierro.1994-07-24",
+      "name": "Carlos Fierro",
+      "aliases": [],
+      "dateOfBirth": "1994-07-24",
+      "nationalities": [
+        "MEX"
+      ],
+      "positions": [
+        "ST",
+        "AMR"
+      ],
+      "referenceClub": "Guadalajara",
+      "sourceAnchor": "Mexico U17 World Cup champion; Guadalajara debut August 2011",
+      "seniorDebut": "2011-08-20 (Guadalajara)",
+      "proposedSeason": "2011/12",
+      "proposedDate": "2011-07-01",
+      "ratings": {
+        "ca": 62,
+        "pa": 165,
+        "realisedPeakEstimate": 136,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": {
+        "edition": "FM2012",
+        "source": "https://beta.fm-base.co.uk/articles/whatever-happened-to-carlos-fierro",
+        "scope": "reported presence; earlier editions not ruled out"
+      },
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Carlos Fierro"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.chivasdecorazon.com.mx/es/noticias/25758/Carlos-Fierro-4-aos-en-Primera-Divisin",
+        "https://www.mlssoccer.com/players/carlos-fierro/"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "MEX"
+    },
+    {
+      "id": "player.islam-feruz.1995-09-10",
+      "name": "Islam Feruz",
+      "aliases": [
+        "Islam Salieh Feruz"
+      ],
+      "dateOfBirth": "1995-09-10",
+      "nationalities": [
+        "SCO",
+        "SOM"
+      ],
+      "positions": [
+        "ST"
+      ],
+      "referenceClub": "Celtic",
+      "sourceAnchor": "Celtic academy until 2011; Chelsea youth from September 2011",
+      "seniorDebut": "2014/15 (OFI)",
+      "proposedSeason": "2011/12",
+      "proposedDate": "2011-07-01",
+      "ratings": {
+        "ca": 52,
+        "pa": 157,
+        "realisedPeakEstimate": 99,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Feruz"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.transfermarkt.com/islam-feruz/profil/spieler/130427",
+        "https://en.wikipedia.org/wiki/Islam_Feruz",
+        "https://www.11v11.com/players/islam-feruz-239320/"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "SCO"
+    },
+    {
+      "id": "player.alen-halilovic.1996-06-18",
+      "name": "Alen Halilović",
+      "aliases": [],
+      "dateOfBirth": "1996-06-18",
+      "nationalities": [
+        "CRO"
+      ],
+      "positions": [
+        "AMC"
+      ],
+      "referenceClub": "Dinamo Zagreb",
+      "sourceAnchor": "Dinamo academy; first team debut during 2012/13",
+      "seniorDebut": "2012/13 (Dinamo Zagreb)",
+      "proposedSeason": "2012/13",
+      "proposedDate": "2012-07-01",
+      "ratings": {
+        "ca": 73,
+        "pa": 175,
+        "realisedPeakEstimate": 142,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": {
+        "edition": "FM2013",
+        "source": "https://footballmanagerstory.com/fm-2013-player-profile-alen-halilovic/",
+        "scope": "reported presence; earlier editions not ruled out"
+      },
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Halilovic",
+          "Halilović"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.fcbarcelona.com/en/news/1127044/agreement-with-dinamo-zagreb-for-alen-halilovic-transfer/amp"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "CRO"
+    },
+    {
+      "id": "player.hachim-mastour.1998-06-15",
+      "name": "Hachim Mastour",
+      "aliases": [],
+      "dateOfBirth": "1998-06-15",
+      "nationalities": [
+        "MAR",
+        "ITA"
+      ],
+      "positions": [
+        "AMC",
+        "AML"
+      ],
+      "referenceClub": "AC Milan",
+      "sourceAnchor": "Joined Milan July 2012; Primavera appearances 2013/14",
+      "seniorDebut": "2015/16 (Málaga)",
+      "proposedSeason": "2013/14",
+      "proposedDate": "2013-07-01",
+      "ratings": {
+        "ca": 52,
+        "pa": 169,
+        "realisedPeakEstimate": 112,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": {
+        "edition": "FM2015",
+        "source": "https://footballmanagerstory.com/fm-2015-player-profile-hachim-mastour/",
+        "scope": "reported presence; earlier editions not ruled out"
+      },
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Mastour"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.uefa.com/news-media/news/0253-0d04283a65a3-218ae2dc8573-1000--uefa-com-s-weekly-wonderkid-hachim-mastour/",
+        "https://hachimmastour.com/en/home-it-english/"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "MAR"
+    },
+    {
+      "id": "player.karamoko-dembele.2003-02-22",
+      "name": "Karamoko Dembélé",
+      "aliases": [
+        "Karamoko Kader Dembélé"
+      ],
+      "dateOfBirth": "2003-02-22",
+      "nationalities": [
+        "ENG",
+        "SCO"
+      ],
+      "positions": [
+        "AMC",
+        "AMR"
+      ],
+      "referenceClub": "Celtic",
+      "sourceAnchor": "Celtic academy from 2013; U20 appearance in 2016; pro contract December 2018",
+      "seniorDebut": "2019-05 (Celtic)",
+      "proposedSeason": "2018/19",
+      "proposedDate": "2018-07-01",
+      "ratings": {
+        "ca": 57,
+        "pa": 163,
+        "realisedPeakEstimate": null,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Karamoko"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.celticfc.com/news/11401",
+        "https://www.qpr.co.uk/teams/first-team/karamokodembele",
+        "https://theanalyst.com/players/1117/karamoko-dembele"
+      ],
+      "notes": "England and Scotland youth affiliations; do not infer international eligibility or future selection from this.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "ENG"
+    },
+    {
+      "id": "player.emre-demir.2004-01-15",
+      "name": "Emre Demir",
+      "aliases": [],
+      "dateOfBirth": "2004-01-15",
+      "nationalities": [
+        "TUR"
+      ],
+      "positions": [
+        "AMC",
+        "AMR"
+      ],
+      "referenceClub": "Kayserispor",
+      "sourceAnchor": "Joined Kayserispor youth 2014; senior football in 2019",
+      "seniorDebut": "2019 (Kayserispor)",
+      "proposedSeason": "2019/20",
+      "proposedDate": "2019-07-01",
+      "ratings": {
+        "ca": 58,
+        "pa": 160,
+        "realisedPeakEstimate": null,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Emre Demir"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.fcbarcelona.com/en/news/2265831/",
+        "https://www.tff.org/Default.aspx?kisiId=1707117&pageId=526"
+      ],
+      "notes": "Entry date is a proposal, not a confirmed transfer or engine action.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "TUR"
+    },
+    {
+      "id": "player.luka-romero.2004-11-18",
+      "name": "Luka Romero",
+      "aliases": [],
+      "dateOfBirth": "2004-11-18",
+      "nationalities": [
+        "ARG",
+        "MEX",
+        "ESP"
+      ],
+      "positions": [
+        "AMC",
+        "AMR"
+      ],
+      "referenceClub": "Mallorca",
+      "sourceAnchor": "Mallorca youth; senior debut June 2020 aged 15",
+      "seniorDebut": "2020-06-24 (Mallorca)",
+      "proposedSeason": "2019/20",
+      "proposedDate": "2020-06-24",
+      "ratings": {
+        "ca": 55,
+        "pa": 169,
+        "realisedPeakEstimate": null,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Luka Romero"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.fifa.com/es/articles/quien-es-luka-romero-delantero-de-la-seleccion-argentina-que-juega-en-lazio",
+        "https://www.guinnessworldrecords.com/world-records/622158-youngest-person-to-play-in-la-liga"
+      ],
+      "notes": "Exception: age 14 in July 2019; documented senior debut before the following July. Additional nationality eligibility needs review.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "ARG"
+    },
+    {
+      "id": "player.francesco-camarda.2008-03-10",
+      "name": "Francesco Camarda",
+      "aliases": [],
+      "dateOfBirth": "2008-03-10",
+      "nationalities": [
+        "ITA"
+      ],
+      "positions": [
+        "ST"
+      ],
+      "referenceClub": "AC Milan",
+      "sourceAnchor": "Milan Primavera in 2023/24; senior debut November 2023",
+      "seniorDebut": "2023-11-25 (AC Milan)",
+      "proposedSeason": "2023/24",
+      "proposedDate": "2023-07-01",
+      "ratings": {
+        "ca": 58,
+        "pa": 175,
+        "realisedPeakEstimate": null,
+        "method": "editorial hypothetical potential; realised peak is a separate retrospective estimate"
+      },
+      "earliestEditionEvidence": null,
+      "bosmanComparison": {
+        "status": "no_nominal_match",
+        "searchTerms": [
+          "Francesco Camarda"
+        ],
+        "source": "https://maxevans60.github.io/cm0102-bosman-edition/real-new-players.html",
+        "scope": "public schedule only; alias and initial database reconciliation pending"
+      },
+      "sources": [
+        "https://www.acmilan.com/en/teams/men-first-team/players/francesco-camarda",
+        "https://www.acmilan.com/en/news/articles/media/2024-07-20/francesco-camarda-a-rossonero-until-2027"
+      ],
+      "notes": "Career still developing; no realised peak estimate.",
+      "nationalitiesStatus": "reference affiliations; eligibility at entry not validated",
+      "entryNationality": "ITA"
+    }
+  ],
+  "alreadyScheduledExamples": [
+    "Lulinha",
+    "Bojan Krkic",
+    "Sergio Canales",
+    "Zakaria Bakkali",
+    "Martin Ødegaard",
+    "Youssoufa Moukoko",
+    "Endrick",
+    "Estêvão",
+    "Mikey Moore",
+    "Cavan Sullivan",
+    "Max Dowman"
+  ]
+}

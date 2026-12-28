@@ -1,0 +1,325 @@
+{
+  "version": 1,
+  "id": "touchline-newgens-v0.1",
+  "events": [
+    {
+      "id": "entry.player.tiago-targino.1986-06-06",
+      "kind": "player-entry",
+      "effectiveDate": "2002-07-01",
+      "subjectId": "player.tiago-targino.1986-06-06",
+      "title": "Proposed eligibility: Tiago Targino (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.zerozero.pt/jogador/tiago-targino/11767?search=1"
+      }
+    },
+    {
+      "id": "entry.player.fabio-paim.1988-02-15",
+      "kind": "player-entry",
+      "effectiveDate": "2003-07-01",
+      "subjectId": "player.fabio-paim.1988-02-15",
+      "title": "Proposed eligibility: Fábio Paim (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.zerozero.pt/jogador/fabio-paim/27431"
+      }
+    },
+    {
+      "id": "entry.player.freddy-adu.1989-06-02",
+      "kind": "player-entry",
+      "effectiveDate": "2004-07-01",
+      "subjectId": "player.freddy-adu.1989-06-02",
+      "title": "Proposed eligibility: Freddy Adu (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.mlssoccer.com/players/freddy-adu/"
+      }
+    },
+    {
+      "id": "entry.player.ukra.1988-03-16",
+      "kind": "player-entry",
+      "effectiveDate": "2004-07-01",
+      "subjectId": "player.ukra.1988-03-16",
+      "title": "Proposed eligibility: Ukra (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.zerozero.pt/jogador/ukra/37091/epocas"
+      }
+    },
+    {
+      "id": "entry.player.diogo-viana.1990-02-22",
+      "kind": "player-entry",
+      "effectiveDate": "2005-07-01",
+      "subjectId": "player.diogo-viana.1990-02-22",
+      "title": "Proposed eligibility: Diogo Viana (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.zerozero.pt/jogador/diogo-viana/42655?epoca_id=156"
+      }
+    },
+    {
+      "id": "entry.player.hugo-ventura.1988-02-14",
+      "kind": "player-entry",
+      "effectiveDate": "2005-07-01",
+      "subjectId": "player.hugo-ventura.1988-02-14",
+      "title": "Proposed eligibility: Hugo Ventura (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.zerozero.pt/jogador/hugo-ventura/41188?edicao_id=59613"
+      }
+    },
+    {
+      "id": "entry.player.kerlon.1988-01-27",
+      "kind": "player-entry",
+      "effectiveDate": "2005-07-01",
+      "subjectId": "player.kerlon.1988-01-27",
+      "title": "Proposed eligibility: Kerlon (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://terceirotempo.uol.com.br/que-fim-levou/kerlon-o-foquinha-6209"
+      }
+    },
+    {
+      "id": "entry.player.miguel-vitor.1989-06-30",
+      "kind": "player-entry",
+      "effectiveDate": "2005-07-01",
+      "subjectId": "player.miguel-vitor.1989-06-30",
+      "title": "Proposed eligibility: Miguel Vítor (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.zerozero.pt/jogador/miguel-vitor/43666"
+      }
+    },
+    {
+      "id": "entry.player.rabiola.1989-07-25",
+      "kind": "player-entry",
+      "effectiveDate": "2005-07-01",
+      "subjectId": "player.rabiola.1989-07-25",
+      "title": "Proposed eligibility: Rabiola (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.zerozero.pt/jogador/rabiola/33146"
+      }
+    },
+    {
+      "id": "entry.player.rui-fonte.1990-04-23",
+      "kind": "player-entry",
+      "effectiveDate": "2005-07-01",
+      "subjectId": "player.rui-fonte.1990-04-23",
+      "title": "Proposed eligibility: Rui Fonte (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.zerozero.pt/jogador/rui-fonte/10657/historia"
+      }
+    },
+    {
+      "id": "entry.player.sherman-cardenas.1989-08-07",
+      "kind": "player-entry",
+      "effectiveDate": "2005-07-01",
+      "subjectId": "player.sherman-cardenas.1989-08-07",
+      "title": "Proposed eligibility: Sherman Cárdenas (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.galodigital.com.br/enciclopedia/Sherman_Andr%C3%A9s_C%C3%A1rdenas_Estupi%C3%B1%C3%A1n"
+      }
+    },
+    {
+      "id": "entry.player.david-simao.1990-05-15",
+      "kind": "player-entry",
+      "effectiveDate": "2006-07-01",
+      "subjectId": "player.david-simao.1990-05-15",
+      "title": "Proposed eligibility: David Simão (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://en.wikipedia.org/wiki/David_Sim%C3%A3o"
+      }
+    },
+    {
+      "id": "entry.player.nuno-reis.1991-01-31",
+      "kind": "player-entry",
+      "effectiveDate": "2006-07-01",
+      "subjectId": "player.nuno-reis.1991-01-31",
+      "title": "Proposed eligibility: Nuno Reis (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.zerozero.pt/noticias/nuno-reis-na-australia-vir-para-o-outro-lado-do-mundo-nao-e-uma-decisao-facil-mas-acho-que-foi-o-passo-certo/348671"
+      }
+    },
+    {
+      "id": "entry.player.nicolas-millan.1991-11-17",
+      "kind": "player-entry",
+      "effectiveDate": "2006-09-10",
+      "subjectId": "player.nicolas-millan.1991-11-17",
+      "title": "Proposed eligibility: Nicolás Millán (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.transfermarkt.es/nicolas-millan/profil/spieler/62765"
+      }
+    },
+    {
+      "id": "entry.player.andre-carvalhas.1989-03-07",
+      "kind": "player-entry",
+      "effectiveDate": "2007-07-01",
+      "subjectId": "player.andre-carvalhas.1989-03-07",
+      "title": "Proposed eligibility: André Carvalhas (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.zerozero.pt/jogador/andre-carvalhas/56138?epoca_id=137"
+      }
+    },
+    {
+      "id": "entry.player.daniel-candeias.1988-02-25",
+      "kind": "player-entry",
+      "effectiveDate": "2007-07-01",
+      "subjectId": "player.daniel-candeias.1988-02-25",
+      "title": "Proposed eligibility: Daniel Candeias (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.zerozero.pt/jogador/daniel-candeias/37092"
+      }
+    },
+    {
+      "id": "entry.player.federico-macheda.1991-08-22",
+      "kind": "player-entry",
+      "effectiveDate": "2007-07-01",
+      "subjectId": "player.federico-macheda.1991-08-22",
+      "title": "Proposed eligibility: Federico Macheda (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://datencenter.dfb.de/en/data-center/people/federico-macheda/player"
+      }
+    },
+    {
+      "id": "entry.player.ibrahim-rabiu.1991-03-15",
+      "kind": "player-entry",
+      "effectiveDate": "2007-07-01",
+      "subjectId": "player.ibrahim-rabiu.1991-03-15",
+      "title": "Proposed eligibility: Ibrahim Rabiu (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.transfermarkt.pt/ibrahim-rabiu/profil/spieler/62337"
+      }
+    },
+    {
+      "id": "entry.player.john-bostock.1992-01-15",
+      "kind": "player-entry",
+      "effectiveDate": "2007-07-01",
+      "subjectId": "player.john-bostock.1992-01-15",
+      "title": "Proposed eligibility: John Bostock (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.mlssoccer.com/players/john-bostock/"
+      }
+    },
+    {
+      "id": "entry.player.ryo-miyaichi.1992-12-14",
+      "kind": "player-entry",
+      "effectiveDate": "2009-07-01",
+      "subjectId": "player.ryo-miyaichi.1992-12-14",
+      "title": "Proposed eligibility: Ryō Miyaichi (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.uefa.com/uefachampionsleague/news/01ec-0ea1d5796e88-03e8dd6b984a-1000--arsenal-sign-young-striker-miyaichi/"
+      }
+    },
+    {
+      "id": "entry.player.rafael-veloso.1993-11-03",
+      "kind": "player-entry",
+      "effectiveDate": "2010-07-01",
+      "subjectId": "player.rafael-veloso.1993-11-03",
+      "title": "Proposed eligibility: Rafael Veloso (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.fpf.pt/Portals/0/Documentos/Noticias/Sele%C3%A7%C3%B5es/Sub-20/MediaGuide-Sub20_final.pdf#page=31"
+      }
+    },
+    {
+      "id": "entry.player.carlos-fierro.1994-07-24",
+      "kind": "player-entry",
+      "effectiveDate": "2011-07-01",
+      "subjectId": "player.carlos-fierro.1994-07-24",
+      "title": "Proposed eligibility: Carlos Fierro (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.chivasdecorazon.com.mx/es/noticias/25758/Carlos-Fierro-4-aos-en-Primera-Divisin"
+      }
+    },
+    {
+      "id": "entry.player.islam-feruz.1995-09-10",
+      "kind": "player-entry",
+      "effectiveDate": "2011-07-01",
+      "subjectId": "player.islam-feruz.1995-09-10",
+      "title": "Proposed eligibility: Islam Feruz (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.transfermarkt.com/islam-feruz/profil/spieler/130427"
+      }
+    },
+    {
+      "id": "entry.player.alen-halilovic.1996-06-18",
+      "kind": "player-entry",
+      "effectiveDate": "2012-07-01",
+      "subjectId": "player.alen-halilovic.1996-06-18",
+      "title": "Proposed eligibility: Alen Halilović (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.fcbarcelona.com/en/news/1127044/agreement-with-dinamo-zagreb-for-alen-halilovic-transfer/amp"
+      }
+    },
+    {
+      "id": "entry.player.hachim-mastour.1998-06-15",
+      "kind": "player-entry",
+      "effectiveDate": "2013-07-01",
+      "subjectId": "player.hachim-mastour.1998-06-15",
+      "title": "Proposed eligibility: Hachim Mastour (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.uefa.com/news-media/news/0253-0d04283a65a3-218ae2dc8573-1000--uefa-com-s-weekly-wonderkid-hachim-mastour/"
+      }
+    },
+    {
+      "id": "entry.player.karamoko-dembele.2003-02-22",
+      "kind": "player-entry",
+      "effectiveDate": "2018-07-01",
+      "subjectId": "player.karamoko-dembele.2003-02-22",
+      "title": "Proposed eligibility: Karamoko Dembélé (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.celticfc.com/news/11401"
+      }
+    },
+    {
+      "id": "entry.player.emre-demir.2004-01-15",
+      "kind": "player-entry",
+      "effectiveDate": "2019-07-01",
+      "subjectId": "player.emre-demir.2004-01-15",
+      "title": "Proposed eligibility: Emre Demir (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.fcbarcelona.com/en/news/2265831/"
+      }
+    },
+    {
+      "id": "entry.player.luka-romero.2004-11-18",
+      "kind": "player-entry",
+      "effectiveDate": "2020-06-24",
+      "subjectId": "player.luka-romero.2004-11-18",
+      "title": "Proposed eligibility: Luka Romero (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.fifa.com/es/articles/quien-es-luka-romero-delantero-de-la-seleccion-argentina-que-juega-en-lazio"
+      }
+    },
+    {
+      "id": "entry.player.francesco-camarda.2008-03-10",
+      "kind": "player-entry",
+      "effectiveDate": "2023-07-01",
+      "subjectId": "player.francesco-camarda.2008-03-10",
+      "title": "Proposed eligibility: Francesco Camarda (review before insertion)",
+      "provenance": {
+        "type": "historical",
+        "reference": "https://www.acmilan.com/en/teams/men-first-team/players/francesco-camarda"
+      }
+    }
+  ]
+}

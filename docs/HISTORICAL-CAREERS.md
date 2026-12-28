@@ -36,7 +36,7 @@ The current date comes from a user-confirmed snapshot interval: the save inspect
 | H02 | Versioned chronological event plan with validation and synthetic tests | Implemented; notices only |
 | H03 | Confirm actual Real Regens behavior across at least one season and compare against expected entry records | Pending |
 | H04 | Decode current date and match/competition data; snapshot and identity matching | Pending |
-| H05 | Establish provenance-backed historical staff, club and sponsorship datasets | Pending; no proprietary database copied |
+| H05 | Establish provenance-backed historical player, staff, club and sponsorship datasets | First 29 independently researched player candidates in [newgens v0.1](../data/newgens/README.md); other categories pending |
 | H06 | Investigate earlier start (1992/93) via supported compatible custom database/calendar | Research target; not playable |
 | H07 | Integration of historically timed data via supported game features or interfaces | Pending; ability varies by event type |
 
