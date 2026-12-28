@@ -5,7 +5,7 @@
 CM 01/02: Bosman Edition:
 https://github.com/maxevans60/cm0102-bosman-edition
 
-Its README describes a C static-recompilation toolchain, an SDL2 runtime, checked integration points, and automated regression tests. The published code is version 0.8.16; the additional 0.9.0 code is not published. It also explicitly distinguishes that project's GPL-3.0 code from the original commercial game's executable, data, trademarks and third-party databases.
+Its README describes a C static-recompilation toolchain, an SDL2 runtime, checked integration points, and automated regression tests. The published code is version 0.8.16; the additional 0.9.0 code is not published. The upstream [licence](https://github.com/maxevans60/cm0102-bosman-edition/blob/main/LICENSE) states that its repository code and Bosman releases from 0.9.0 are licensed under PolyForm Noncommercial 1.0.0 from 27 December 2026. Certain third-party contributions remain GPL-3.0. The licence does not cover the original game, data, logo or Update Team databases. No upstream code or game files are bundled here.
 
 ## Boundary
 
@@ -17,7 +17,7 @@ No Bosman source code has been copied into this initial repository. Before reusi
 
 1. Verify the precise source file, revision, authorship, licence and whether it is genuinely independent of proprietary code/data.
 2. Document the source URL, commit and relevant notices in a third-party manifest.
-3. Review GPL-3.0 obligations and compatibility if distributing a derivative; retain required notices and source availability. Source release terms for this project are not chosen yet.
+3. Review the exact revision and applicable licence (including noncommercial use and required notices for PolyForm, and applicable GPL requirements for GPL components). A separate permission review is required for proprietary material; no commercial distribution of Bosman is assumed. Source release terms for this project are not chosen yet.
 4. Keep data and assets separate; accept only original, public-domain or properly licensed content with provenance.
 
 This is a technical project guardrail, not a legal opinion. Do not upload proprietary executable files, database packs, images or credentials to the repository.

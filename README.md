@@ -6,7 +6,7 @@ O jogo gere os resultados, as transferências e a progressão. O primeiro teste 
 
 ## Carreira de teste em 2001/02
 
-Com o Bosman já instalado no Codespace, guarda o jogo e sai pelo menu. No mesmo terminal usa Node 24 e corre `npm run historico`. Volta à porta privada **6080**, em `/vnc.html`. Escolhe 2001/02 e confirma **Changing rules** e **Real regens** antes de iniciar a nova carreira. O comando prepara opções existentes e uma pasta de gravações própria. Não adiciona menus. O arranque com o jogo real e a passagem de época ainda precisam de validação.
+Com o Bosman já instalado no Codespace, guarda o jogo e sai pelo menu. No mesmo terminal usa Node 24 e corre `npm run historico`. Volta à porta privada **6080**, em `/vnc.html`. Escolhe 2001/02 e confirma **Changing rules** e **Real regens** antes de iniciar a nova carreira. O comando prepara opções existentes e uma pasta de gravações própria. Não adiciona menus. O utilizador confirmou que abriu a sessão Bosman no browser; o perfil histórico, a gravação, o recarregamento e a passagem de época ainda precisam de validação. O comando `npm run historico:verificar` lê as opções e os saves sem os alterar.
 
 Para voltar ao perfil habitual usa `npm start`. Consulta o [guia de teste](docs/CODESPACES.md#carreira-histórica).
 
