@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Touchline Legacy · Carreira</title>
+  <link rel="stylesheet" href="/styles.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><path fill="#caf46c" d="M1 3h38v23L20 38 1 26Z"/><path fill="#102b29" d="M7 9h26v5H22v15h-5V14H7Z"/></svg>Touchline <b>Legacy</b></div>
+  <nav><button data-tab="squad" aria-pressed="true">Plantel</button><button data-tab="watch">Observação <span id="count">0</span></button><button data-tab="timeline">Cronologia</button></nav>
+  <a id="game" target="_blank" rel="noreferrer">Abrir jogo</a>
+</div></header>
+<main class="wrap">
+  <div id="error" role="alert" hidden></div>
+  <form id="login" class="box intro" hidden><small>ACESSO PRIVADO</small><h1>Ligar ao painel</h1>
+    <p>Cola o código de sessão que aparece no terminal onde executaste <strong>npm run painel</strong>.</p>
+    <input id="code" aria-label="Código de sessão" placeholder="Código de sessão" autocomplete="off" type="password" required> <button class="primary">Ligar</button>
+  </form>
+  <section id="controls" hidden>
+    <div class="controls">
+      <label>Carreira<select id="files"><option value="">Escolher save…</option></select></label>
+      <div class="lookup"><label>Clube<input id="club" placeholder="Pesquisar clube…" autocomplete="off" disabled></label><div id="results" hidden></div></div>
+      <button id="refresh">↻ Atualizar</button>
+      <div id="status" role="status"></div>
+    </div>
+    <div id="info"></div><p id="fresh" role="status" hidden></p>
+  </section>
+  <section id="intro" hidden class="box intro"></section>
+  <section id="squad" hidden>
+    <div class="heading"><div><small>PLANEAMENTO DO PLANTEL</small><h1 id="title"></h1></div><div id="numbers"></div></div>
+    <p id="unresolved"></p>
+    <div class="grid">
+      <section class="box roster">
+        <div class="row"><input id="filter" type="search" aria-label="Procurar jogador" placeholder="Procurar jogador…"><select id="group" aria-label="Filtrar plantel"><option>Todos</option><option>Onze</option><option>Disponíveis</option><option>Em observação</option></select></div>
+        <div id="list"></div>
+      </section>
+      <section class="box board">
+        <div class="row"><h2>Onze inicial</h2><select id="shape" aria-label="Formação"></select></div>
+        <div id="pitch"></div>
+        <p id="hint"></p><button id="clear">Limpar onze</button>
+      </section>
+    </div>
+    <section class="box comparison"><div class="row"><h2>Evolução do plantel</h2><button id="record">Guardar referência</button></div><div id="diff"></div></section>
+  </section>
+  <section id="watch" hidden><div class="heading"><div><small>RECRUTAMENTO</small><h1>Lista de observação</h1></div></div>
+    <section class="box"><div class="row"><input placeholder="Jogador ou clube…" aria-label="Filtrar observação" id="watchFilter" type="search"><select id="priority" aria-label="Prioridade"><option>Todas</option><option>Alta</option><option>Média</option><option>Baixa</option></select></div><div id="targets"></div></section>
+  </section>
+  <section id="timeline" hidden><div class="heading"><div><small>PLANEAMENTO HISTÓRICO</small><h1>Cronologia</h1></div></div>
+    <section class="box">
+      <h2>Agenda do treinador</h2>
+      <form class="controls" id="reminder"><label>Data no jogo<input id="when" type="date" required></label>
+        <label class="note">Lembrete<input id="what" maxlength="160" placeholder="Rever contratos, observar jogador…" required></label>
+        <button class="primary">Adicionar</button>
+      </form>
+      <div id="agenda"></div>
+    </section>
+    <section class="box comparison"><h2>Eventos da carreira</h2><p>Importa um plano JSON e indica as datas que confirmaste no jogo. O painel mostra os eventos após a primeira data e até à segunda, inclusive. São avisos e não alteram a simulação.</p>
+    <div class="controls"><label>Plano JSON<input type="file" id="pack" accept=".json"></label><label>Depois de<input type="date" id="from"></label><label>Até<input type="date" id="to"></label><label><input id="all" type="checkbox"> Mostrar revistos</label></div>
+    <div id="events"></div></section>
+  </section>
+  <footer>Touchline Legacy &nbsp; / &nbsp; Leitura do último save · Planeamento guardado neste navegador</footer>
+</main>
+</body></html>

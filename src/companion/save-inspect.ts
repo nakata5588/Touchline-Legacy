@@ -204,3 +204,23 @@ export async function readClubSquad(path:string,clubName:string):Promise<SquadSn
     return result;
   } finally {await file.close();}
 }
+
+/** Club labels only. The squad reader still checks that a chosen label is unique. */
+export async function clubLabels(path:string):Promise<string[]> {
+  const file=await open(path,'r');
+  try {
+    const start=await file.stat();
+    if(!start.isFile()||start.size<DIRECTORY_BYTES)throw new Error('Incomplete save.');
+    const {compressed,rows}=directory(await readExact(file,0,DIRECTORY_BYTES),start.size);
+    const table=await selectedTable(file,new Map(rows.map(r=>[r.name.toLowerCase(),r])),'club.dat',compressed);
+    if(table.length%CLUB_WIDTH!==0)throw new Error('Unsupported club table.');
+    const names:string[]=[];
+    for(let i=0;i<table.length;i+=CLUB_WIDTH) {
+      const label=nameText(table.subarray(i+4,i+55));
+      if(label)names.push(label);
+    }
+    const end=await file.stat();
+    if(start.size!==end.size||start.mtimeMs!==end.mtimeMs)throw new Error('Save changed during search.');
+    return names;
+  } finally {await file.close();}
+}

@@ -12,6 +12,7 @@
     "build": "node scripts/build.mjs",
     "start": "bash scripts/bosman-codespace.sh",
     "test:ui": "npm run build && node --test tests/ui.test.mjs",
+    "painel": "node src/desktop/panel.ts",
     "bosman": "node src/desktop/cli.ts",
     "demo:web": "npm run build && node scripts/serve.mjs",
     "bosman:setup": "bash scripts/bosman-setup.sh",

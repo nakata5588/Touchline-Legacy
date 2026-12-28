@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { inspectSave, readClubSquad } from '../src/companion/save-inspect.ts';
+import { inspectSave, readClubSquad, clubLabels } from '../src/companion/save-inspect.ts';
 
 const headerSize=268012, entrySize=268;
 function season(year=2001,rules=1) {
@@ -92,6 +92,7 @@ test('resolves a club subset locally, explicitly reports absent staff and preser
   for(const version of [3,4]){
     const blob=squadFixture(version);
     await withSave(blob,async file=>{
+      assert.deepEqual(await clubLabels(file),['Fictional Athletic']);
       const squad=await readClubSquad(file,'fictional athletic');
       assert.equal(squad.club,'Fictional Athletic');
       assert.deepEqual(squad.players,[{staffRow:0,fullName:'Nilo Serrin',commonName:'Nilo'}]);

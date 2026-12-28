@@ -1,0 +1,60 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp, writeFile, rm, symlink, readFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {once} from 'node:events';
+import {panel} from '../src/desktop/panel.ts';
+import {scope, shapes, fold, identity, place, reconcile, changes} from '../src/panel/planner.js';
+
+test('eleven slots per formation, accent tolerant search, no duplicate starters',()=>{
+  for(const rows of Object.values(shapes))assert.equal(rows.flat().length,11);
+  assert.equal(fold('  São Tomé '),'sao tome');
+  const first=place(Array(11).fill(null),0,'A');
+  const both=place(first,1,'B');
+  assert.deepEqual(place(both,1,'A').slice(0,2),['B','A']);
+  assert.deepEqual(place(both,2,'A').slice(0,3),[null,'B','A']);
+  assert.equal(first[1],null);
+});
+test('a recycled row or a namesake does not silently inherit a place',()=>{
+  const p={staffRow:1,fullName:'Fictional A',commonName:null};
+  const q={...p,fullName:'Fictional B'}, r={...p,staffRow:2};
+  const ids=[identity(p),identity(p),identity(q)];
+  assert.deepEqual(reconcile(ids,[p]).slice(0,3),[identity(p),null,null]);
+  assert.ok(reconcile(ids,[r]).every(v=>v===null));
+  assert.deepEqual(changes([p,q],[p,r]),{added:[r],absent:[q]});
+  assert.notEqual(scope('a.sav',2001),scope('b.sav',2001));
+  assert.notEqual(scope('a.sav',2001),scope('a.sav',2002));
+});
+
+test('loopback panel requires a session, restricts files, rejects stale saves and exposes no raw file',async t=>{
+  const dir=await mkdtemp(join(tmpdir(),'panel-'));
+  const server=panel(dir,'test-key');
+  t.after(async()=>{server.close();await rm(dir,{recursive:true,force:true});});
+  server.listen(0,'127.0.0.1');await once(server,'listening');
+  const addr=server.address();
+  if(!addr||typeof addr==='string')throw Error('Missing port');
+  const base='http://127.0.0.1:'+addr.port;
+  const get=(url:string,method='GET')=>fetch(base+url,{method,headers:{'X-Touchline':'test-key'}});
+  assert.equal((await fetch(base+'/saves')).status,401);
+  assert.equal((await get('/saves','POST')).status,405);
+  assert.equal((await get('/app.js')).status,200);
+  assert.equal((await get('/history.js')).status,200);
+  const bytes=Buffer.alloc(268012+581);
+  bytes.writeInt32LE(3,0);bytes.writeInt32LE(1,8);
+  bytes.writeInt32LE(268012,12);bytes.writeInt32LE(581,16);
+  bytes.write('club.dat',20);bytes.write('Test United',268012+4);
+  const path=join(dir,'a #1.SAV');
+  await writeFile(path,bytes);
+  await writeFile(join(dir,'ignored.txt'),'private');
+  if(process.platform!=='win32')await symlink(path,join(dir,'skip.sav'));
+  const files=await (await get('/saves')).json();
+  assert.deepEqual(files.map(f=>f.name),['a #1.SAV']);
+  const url='/career?'+new URLSearchParams({file:files[0].name,revision:files[0].revision});
+  assert.deepEqual((await (await get(url)).json()).clubs,['Test United']);
+  assert.equal((await get('/career?file=..%2Ftest.sav')).status,404);
+  assert.equal((await get('/a%20%231.SAV')).status,404);
+  assert.deepEqual(await readFile(path),bytes);
+  await writeFile(path,Buffer.alloc(1));
+  assert.equal((await get(url)).status,409);
+});

@@ -67,3 +67,9 @@ References: [Bosman v0.9.0](https://github.com/maxevans60/cm0102-bosman-edition/
 [AppImage extract-and-run](https://docs.appimage.org/user-guide/troubleshooting/fuse.html),
 [Private Codespaces forwarding](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace),
 [noVNC](https://novnc.com/noVNC/).
+
+
+## Optional private companion
+
+Keep the existing game terminal running. In a second terminal use Node 24 and run
+`npm run painel`. Forward 6081 privately for the panel. See [instructions in Portuguese](PAINEL.md).

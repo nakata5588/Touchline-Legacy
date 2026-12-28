@@ -8,6 +8,12 @@ The project now prioritises the existing CM 01/02 experience. An independently i
 
 Follow [the private Codespaces setup](docs/CODESPACES.md), then run `npm start`. This launches the verified separately provisioned Bosman AppImage and remote desktop, never the demo. Real browser/career acceptance is pending.
 
+## Painel de carreira · português
+
+Com o jogo aberto, guarda uma carreira e abre um **segundo terminal** no mesmo Codespace. Usa Node 24 e corre `npm run painel`. Mantém a porta **6081 privada** e abre o link de sessão impresso no terminal. [Guia do painel](docs/PAINEL.md).
+
+The optional read-only planner runs alongside the game. It uses saved roster data for manual XIs, scouting notes, a comparison baseline and career reminders. It does not write into the game.
+
 ## First integration milestone
 
 Requires Node.js 24 and a separately installed Bosman Edition. No external npm packages.
