@@ -1,18 +1,20 @@
 # Touchline Legacy
 
-**Current direction · Bosman Edition companion · external original game engine**
+**Objetivo atual · carreira histórica dentro do Bosman Edition**
 
-The project now prioritises the existing CM 01/02 experience. An independently installed Bosman Edition runs the football career; Touchline Legacy is a separate companion for modern workflow, analysis and recruitment features. It must not simulate substitute match results or alter the installed game engine.
+O jogo gere os resultados, as transferências e a progressão. O primeiro teste usa as opções nativas da versão 0.9.0. O desenvolvimento do painel separado está em pausa.
+
+## Carreira de teste em 2001/02
+
+Com o Bosman já instalado no Codespace, guarda o jogo e sai pelo menu. No mesmo terminal usa Node 24 e corre `npm run historico`. Volta à porta privada **6080**, em `/vnc.html`. Escolhe 2001/02 e confirma **Changing rules** e **Real regens** antes de iniciar a nova carreira. O comando prepara opções existentes e uma pasta de gravações própria. Não adiciona menus. O arranque com o jogo real e a passagem de época ainda precisam de validação.
+
+Para voltar ao perfil habitual usa `npm start`. Consulta o [guia de teste](docs/CODESPACES.md#carreira-histórica).
 
 ## Run the real game in Codespaces (trial)
 
 Follow [the private Codespaces setup](docs/CODESPACES.md), then run `npm start`. This launches the verified separately provisioned Bosman AppImage and remote desktop, never the demo. Real browser/career acceptance is pending.
 
-## Painel de carreira · português
-
-Com o jogo aberto, guarda uma carreira e abre um **segundo terminal** no mesmo Codespace. Usa Node 24 e corre `npm run painel`. Mantém a porta **6081 privada** e abre o link de sessão impresso no terminal. [Guia do painel](docs/PAINEL.md).
-
-The optional read-only planner runs alongside the game. It uses saved roster data for manual XIs, scouting notes, a comparison baseline and career reminders. It does not write into the game.
+The [standalone browser experiment](docs/PAINEL.md) is archived as an optional prototype. It is not part of the game workflow.
 
 ## First integration milestone
 

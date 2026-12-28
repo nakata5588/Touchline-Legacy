@@ -10,7 +10,7 @@ type Member = { name: string; offset: number; size: number; storedSize: number }
 export type SaveInspection = {
   containerVersion: number; compression: 'stored' | 'compressed'; bytes: number;
   members: number; season: { startYear: number; changingRules: boolean } | null;
-  bosmanVersion: string | null; presentData: string[]; warnings: string[];
+  bosmanVersion: string | null; realRegens: boolean | null; presentData: string[]; warnings: string[];
 };
 
 async function readExact(file: FileHandle, offset: number, length: number): Promise<Buffer> {
@@ -106,7 +106,7 @@ export async function inspectSave(path: string): Promise<SaveInspection> {
     const {version,compressed,rows}=directory(await readExact(file,0,DIRECTORY_BYTES),before.size);
     const lookup=new Map(rows.map(row=>[row.name.toLowerCase(),row]));
     const out:SaveInspection={containerVersion:version,compression:compressed?'compressed':'stored',bytes:before.size,
-      members:rows.length,season:null,bosmanVersion:null,presentData:[],warnings:[]};
+      members:rows.length,season:null,bosmanVersion:null,realRegens:null,presentData:[],warnings:[]};
     for(const [name,label] of [['staff.dat','staff'],['player.dat','players'],['club.dat','clubs'],['club_comp.dat','competitions'],
       ['human_manager.dat','manager'],['fixtures_#.tmp.parts','fixtures (merged)'],['player stats history.tmp','player history']]) {
       if(lookup.has(name)) out.presentData.push(label);
@@ -121,6 +121,19 @@ export async function inspectSave(path: string): Promise<SaveInspection> {
       try { out.bosmanVersion=releaseMetadata(await metadata(file,schema,compressed)); }
       catch(e) { out.warnings.push(String(e instanceof Error?e.message:e)); }
     } else out.warnings.push('No Bosman release metadata.');
+    // Published v1 rules layout: 8-byte header and 128 rule slots.
+    // 0.9.0 is a candidate for this layout. A missing marker is not a negative result.
+    const rules=lookup.get('bosman_rules.dat');
+    if(rules && ['0.8.16','0.9.0'].includes(out.bosmanVersion??'')) {
+      try {
+        const bytes=await metadata(file,rules,compressed);
+        if(bytes.length===136 && bytes.readUInt32LE(0)===1 && bytes.readUInt32LE(4)===136) {
+          const realPlayers=bytes[8+41];
+          if(realPlayers===0||realPlayers===1)out.realRegens=realPlayers===1;
+        }
+      } catch { /* Leave unrecognised data unknown. */ }
+      if(out.realRegens===null)out.warnings.push('Unrecognised rule settings. Check Real Regens in the game.');
+    }
     const after=await file.stat();
     if(before.size!==after.size || before.mtimeMs!==after.mtimeMs) throw new Error('Save changed during inspection; retry after saving finishes.');
     return out;

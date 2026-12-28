@@ -2,6 +2,10 @@
 
 User direction: begin in 2001/02 (CM 01/02), with a longer-term ambition to support starting in earlier seasons such as 1992/93, and retain a changing football world over a single career.
 
+## In-game priority, 2026-12-28
+
+The first step for H03 is a [separate native profile](CODESPACES.md#carreira-histórica) with Changing rules and Real regens selected for a new career. Check both settings before starting. The game uses retirements to make room for a real player, so exact debut dates are not guaranteed. The standalone planner is paused. It does not drive events in Bosman.
+
 ## Existing game vs companion
 
 The installed Bosman Edition remains the source of truth for simulation, results, promotions, transfers and career time. Its README documents starting seasons 2001/02–2026/27, changing competition rules and a Real Regens option. Investigate these supported options first rather than duplicating behavior. The current real 2001/02 save has changing rules enabled; Real Regens has not been validated in an actual long career. The 1992/93 starting point is a future research target, not a supported starting season in our current integration.

@@ -3,6 +3,9 @@
 set -Eeuo pipefail
 umask 077
 die() { printf 'Bosman: %s\n' "$*" >&2; exit 1; }
+mode="${1:-normal}"
+case "$mode" in normal|historico) ;; *) die 'Use npm start or npm run historico.' ;; esac
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 image="${BOSMAN_APPIMAGE:-$HOME/.local/opt/touchline/CM0102-Bosman-Edition-0.9.0-x86_64.AppImage}"
 passfile="$HOME/.local/share/touchline/vnc.pass"
 digest=7ba3186aba82c26d78e8f29f8a46b08c78fd5ef6a4c81d7049f1469a4c30db2f
@@ -67,7 +70,16 @@ start websockify --web=/usr/share/novnc 127.0.0.1:6080 127.0.0.1:5900
 await_ready "${pids[-1]}" listening 6080
 export SDL_VIDEODRIVER=x11 LIBGL_ALWAYS_SOFTWARE=1 SDL_RENDER_DRIVER=software SDL_AUDIODRIVER=dummy
 cd -- "$(dirname -- "$image")"
-start "$image" --appimage-extract-and-run
+if [[ "$mode" == historico ]]; then
+  # Scope the alternate home to Bosman. VNC, Xauthority and the installation stay in place.
+  helper="$script_dir/../src/desktop/historical.ts"
+  node "$helper" prepare || die 'O perfil histórico requer Node 24 e uma pasta válida.'
+  profile="$state/history-2001"
+  start env HOME="$profile" XDG_DATA_HOME="$profile/.local/share" \
+    RECOMP_USER_DIR="$profile/.local/share/cm0102" "$image" --appimage-extract-and-run
+else
+  start "$image" --appimage-extract-and-run
+fi
 game_pid="${pids[-1]}"
 printf '\nBosman process launched (initial extraction may take a minute).\n'
 printf 'Codespaces: Ports > 6080 > Private > Open in Browser. Add /vnc.html to the URL and connect.\n'
@@ -79,5 +91,8 @@ status=0
 wait -n -p finished "${pids[@]}" || status=$?
 if [[ "${finished:-}" != "$game_pid" ]]; then
   die "A graphical service exited (status $status). See terminal output."
+fi
+if [[ "$mode" == historico && "$status" == 0 ]]; then
+  node "$helper" check || printf 'Não foi possível verificar as gravações.\n' >&2
 fi
 exit "$status"

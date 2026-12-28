@@ -12,6 +12,8 @@
     "build": "node scripts/build.mjs",
     "start": "bash scripts/bosman-codespace.sh",
     "test:ui": "npm run build && node --test tests/ui.test.mjs",
+    "historico": "bash scripts/bosman-codespace.sh historico",
+    "historico:verificar": "node src/desktop/historical.ts check",
     "painel": "node src/desktop/panel.ts",
     "bosman": "node src/desktop/cli.ts",
     "demo:web": "npm run build && node scripts/serve.mjs",

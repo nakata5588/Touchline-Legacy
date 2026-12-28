@@ -103,3 +103,27 @@ test('resolves a club subset locally, explicitly reports absent staff and preser
     });
   }
 });
+
+test('historical rules reader distinguishes enabled, disabled, missing and unknown layouts',async()=>{
+  for(const version of [3,4]) {
+    const rules=Buffer.alloc(136);
+    rules.writeUInt32LE(1);rules.writeUInt32LE(rules.length,4);
+    for(const flag of [0,1,2]) {
+      rules[8+41]=flag;
+      const blob=fixture([['bosman_schema.dat',schema()],['bosman_rules.dat',rules]],version);
+      await withSave(blob,async path=>{
+        assert.equal((await inspectSave(path)).realRegens,flag===2?null:flag===1);
+        assert.deepEqual(await readFile(path),blob);
+      });
+    }
+    rules[8+41]=1;
+    const future=schema();future.write('1.0.0',12);
+    for(const entries of [
+      [['bosman_schema.dat',schema()]],
+      [['bosman_schema.dat',future],['bosman_rules.dat',rules]],
+      [['bosman_schema.dat',schema()],['bosman_rules.dat',rules.subarray(0,120)]],
+    ] as [string,Buffer][][]) {
+      await withSave(fixture(entries,version),async path=>assert.equal((await inspectSave(path)).realRegens,null));
+    }
+  }
+});

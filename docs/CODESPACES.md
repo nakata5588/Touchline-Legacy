@@ -68,8 +68,17 @@ References: [Bosman v0.9.0](https://github.com/maxevans60/cm0102-bosman-edition/
 [Private Codespaces forwarding](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace),
 [noVNC](https://novnc.com/noVNC/).
 
+## Carreira histórica
 
-## Optional private companion
+Usa o mesmo Codespace, a mesma instalação e a mesma porta privada 6080. Não é necessário iniciar outro serviço.
 
-Keep the existing game terminal running. In a second terminal use Node 24 and run
-`npm run painel`. Forward 6081 privately for the panel. See [instructions in Portuguese](PAINEL.md).
+1. Guarda a carreira e sai pelo menu do Bosman. Espera que o terminal fique disponível. A sessão normal e a histórica não correm ao mesmo tempo.
+2. Usa Node 24. No diretório do projeto, corre `npm run historico`. Abre novamente o endereço privado da porta 6080 com `/vnc.html`.
+3. Escolhe uma nova carreira em **2001/02**, base de dados **3.9.60**. Confirma **Changing rules** e, em **Setup Game → Rules → Players and regens**, **Real regens**. Se alguma opção estiver desligada, ativa-a antes de começar. Mantém os resultados e as contratações livres.
+4. Para o teste, escolhe Portugal e o Benfica. Consulta o plantel, joga um jogo, aponta a data e o resultado, guarda e sai normalmente. O terminal tenta ler as opções do save ao sair. A presença de uma opção não prova que entrou um jogador na carreira.
+5. Corre novamente `npm run historico` e abre a mesma gravação. Confirma a data e o resultado. Para verificar a passagem de época, compara o fim de junho com o início de julho e consulta as notícias de alterações às competições. A entrada de jogadores reais depende de reformas. Distingue nomes já presentes de novos jogadores.
+6. Para voltar às gravações anteriores, sai normalmente e usa `npm start`.
+
+No primeiro arranque, o perfil cria `settings.txt` com as opções de 2001/02, Real Regens, regras dinâmicas, vistas de plantel e cópias de segurança. Nos arranques seguintes mantém as opções que alteraste no jogo. A pasta prevista para os saves é `~/.local/share/touchline/history-2001/.local/share/cm0102`. Confirma a pasta em **Load Game → Open folder**. Se vires a pasta habitual, interrompe o teste antes de gravar. Guarda uma cópia privada das gravações antes de reconstruir ou apagar o Codespace.
+
+A leitura opcional `npm run historico:verificar` procura .sav diretamente nessa pasta. Se aparecer “por confirmar”, valida no jogo. A versão publicada do código é anterior à versão 0.9.0. A leitura de Real Regens usa o formato público v1 e é experimental. Nenhum destes comandos edita ficheiros .sav.

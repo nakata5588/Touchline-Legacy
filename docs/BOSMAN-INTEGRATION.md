@@ -1,10 +1,14 @@
 # Decision record 002 — Existing game as simulation engine
 
-Status: accepted project direction; integration under development (2026-12-27).
+Status: updated 2026-12-28. In-game use takes priority.
 
 ## Decision
 
-The user prioritises the gameplay and simulation of the original CM 01/02 available through an existing Bosman Edition installation. The installed game, not the experimental TypeScript engine, will own matches, progression and game decisions. Touchline Legacy will be an independent desktop-oriented companion. No engine reconstruction, binary translation, original assets or bundled game files are required.
+The user prioritises the gameplay and simulation of the original CM 01/02 available through an existing Bosman Edition installation. The installed game, not the experimental TypeScript engine, will own matches, progression and game decisions. The separate planner is paused. The supported game interface is the intended place to play and manage the career. No engine reconstruction, binary translation, original assets or bundled game files are required.
+
+## Native profile
+
+The opt-in historical launch uses documented settings of the existing installation. It gives the game a separate home and data directory. No executable patches, save edits or new menus are included. Public build inputs currently target 0.8.16. Verify any extension route for the actual installed version before implementing new menus. See [the acceptance procedure](CODESPACES.md#carreira-histórica).
 
 ## Architecture
 
