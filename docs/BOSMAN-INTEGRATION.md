@@ -2,6 +2,8 @@
 
 Status: updated 2026-12-28. In-game use takes priority.
 
+Current evidence and supported extension points: [AUDITORIA.md](AUDITORIA.md).
+
 ## Decision
 
 The user prioritises the gameplay and simulation of the original CM 01/02 available through an existing Bosman Edition installation. The installed game, not the experimental TypeScript engine, will own matches, progression and game decisions. The separate planner is paused. The supported game interface is the intended place to play and manage the career. No engine reconstruction, binary translation, original assets or bundled game files are required.

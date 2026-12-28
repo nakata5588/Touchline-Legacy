@@ -38,7 +38,7 @@ The current date comes from a user-confirmed snapshot interval: the save inspect
 |---|---|---|
 | H01 | Read real save season metadata and extract one named club roster | Implemented and checked on our 2001/02 career |
 | H02 | Versioned chronological event plan with validation and synthetic tests | Implemented; notices only |
-| H03 | Confirm actual Real Regens behavior across at least one season and compare against expected entry records | Pending |
+| H03 | Confirm actual Real Regens behavior across at least one season and compare against expected entry records | One transition checked in the 0.9.0 game log: 146 entries in 2002/03, see [audit](AUDITORIA.md). Comparison with expected records and longer runs pending |
 | H04 | Decode current date and match/competition data; snapshot and identity matching | Pending |
 | H05 | Establish provenance-backed historical staff, club and sponsorship datasets | Pending; no proprietary database copied |
 | H06 | Investigate earlier start (1992/93) via supported compatible custom database/calendar | Research target; not playable |

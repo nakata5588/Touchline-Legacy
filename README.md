@@ -40,6 +40,8 @@ The launch command starts the executable explicitly selected by the user. The fi
 
 ## Architecture and project history
 
+- [Auditoria técnica](docs/AUDITORIA.md)
+- [Matriz de funcionalidades](docs/MATRIZ-FUNCIONALIDADES.md)
 - [Current integration plan](docs/BOSMAN-INTEGRATION.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Historical careers and event plan](docs/HISTORICAL-CAREERS.md)

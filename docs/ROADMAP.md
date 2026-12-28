@@ -1,27 +1,43 @@
-# Roadmap — in-game historical careers
+# Roadmap
 
-The active milestone is a real 2001/02 game, save, reload and first season transition using the installed Bosman UI. Keep the separate planner paused. New features should be available in the game itself.
+Revisto em 28 de dezembro de 2026, depois da [auditoria](AUDITORIA.md). Prioridades por função na [matriz](MATRIZ-FUNCIONALIDADES.md). O jogo instalado continua a ser o motor e a interface.
 
-| Phase | Theme | Player-visible outcome |
+## Feito
+
+| ID | Entrega | Prova |
 |---|---|---|
-| H03a | [Native test profile](CODESPACES.md#carreira-histórica) | First-run settings and synthetic rule reader tested. Explicit native save-folder default for new profiles; existing settings preserved; read-only diagnostic tested. Live 0.9.0 save/reload and real player intake pending. |
-| B01 | Local integration | Launch and identify the installed game; discover local career files; validate a real installation |
-| R1 | Private Codespaces runtime (priority gate) | Launch actual Bosman, play/save/reload in the browser; browser opened per user, save/reload pending. See [setup](CODESPACES.md) |
-| R1-W | [Native Windows test](DESKTOP.md) | Same branch and historical settings; synthetic profile and isolation tests passed, live Windows save/reload pending. |
-| B02 | Read-only career data | Season and named roster read verified; current date, attributes, fixtures/results pending |
-| H01–H07 | Historical careers | Chronological planner implemented; real cohorts and earlier start research pending (see [historical careers](HISTORICAL-CAREERS.md)) |
-| B03 | Standalone UI (paused) | [First panel](PAINEL.md) implemented for club and player search, manual XIs, scouting priorities and notes. Real Codespaces data check pending |
-| B04 | Analysis | One local roster comparison baseline implemented. Opponent reports, match statistics and development/financial analysis pending |
-| B05 | Desktop experience | Use native game features. New menus need a supported extension mechanism or compatible build inputs. |
+| T1 | Perfil 2001/02 isolado, com regras dinâmicas e Real Regens | Jogo 0.9.0 |
+| T2 | Criar, jogar, gravar, reabrir | Jogo 0.9.0 em Linux |
+| T3 | Passagem para 2002/03 com entrada de jogadores reais | Jogo 0.9.0, uma época |
+| T4 | Vistas modernas nativas no perfil | Jogo 0.9.0 e testes automáticos |
 
-The installed game remains the engine and source of truth. No write-back or gameplay integrations are assumed: investigate documented interfaces, compatibility and tests first. The independent simulator roadmap is paused; code remains in the same repository for experiments.
+## A seguir, sem alterar o motor
 
+| Ordem | Entrega | Depende de | Pronto quando |
+|---|---|---|---|
+| 1 | Aceitação no teu Codespace e no Windows | Ti | Abres a tua carreira com as vistas modernas |
+| 2 | Regras de carreira longa: inflação, regens, forma, lugares anuais | Escolha tua das regras | Comparação de várias épocas com e sem as regras |
+| 3 | Importação de dados autorizados para uma base de dados própria, com o Bosman Editor | Ficheiros da outra frente; base de dados de partida autorizada | Um jogador de teste entra, sem duplicados, numa carreira nova |
+| 4 | Correções de competições com `formats.tsv` | 3 | Verificador nativo sem falhas e uma época completa jogada |
+| 5 | Teste longo de 10 épocas | 2 | Sem erros; reformas, entradas e plantéis dentro do esperado |
 
-## Sequencing after the first real save
+## Depende do autor da Bosman
 
-- Confirm the native save directory, season, rules, one match and reload before any new feature.
-- Verify one season transition (competition change news, league format, new players); hand roster/regen investigation to the separate historical-player workstream. No duplicated player dataset.
-- Inventory native 0.9.0 features before proposing replacements. Team views, saved teams, staff attributes, finances visibility, graphics and positional fit are already documented options, not new Touchline implementations. Enable additional rules only after a deliberate choice.
-- Evaluate supported custom database and editor interfaces with private test copies. Distinguish an editor field from an in-game management mechanic. A ticket-price decision, sponsorship negotiation, facilities construction or new native menu needs a documented integration route or author cooperation; do not promise it based on save editing.
-- The upstream source is 0.8.16 and additional 0.9.0 source is unpublished. Do not copy or recreate proprietary engine/UI code, patch the binary, or distribute protected game assets. A supported extension path or author-provided permissions would be evaluated before native custom menu work.
+Sem um sistema de plugins, estas entregas precisam de código na Bosman. Ordem do pedido, da mais pequena para a maior:
 
+1. Lista de jogadores reais do utilizador, com época de entrada, numa pasta da carreira. Desbloqueia os jovens da outra frente.
+2. Relatório pré-jogo e histórico de atributos: ecrãs novos sobre dados que o jogo já tem ou pode guardar.
+3. Preços de bilhetes, patrocínios e obras: decisões ligadas às receitas que o motor já calcula.
+4. Níveis Treinador, Manager e Manager Plus.
+5. Épocas anteriores a 2001/02.
+
+As regras de contribuição da Bosman não aceitam alterações aos resultados nem às decisões do jogo. Os pontos 3 e 4 podem por isso exigir uma versão própria, não comercial, com acordo do autor. Contacto: página de issues do projeto. Nada foi enviado.
+
+## Em pausa
+
+- Painel web externo e simulador próprio: ficam no repositório para testes, sem novas funções.
+- xG, mapas e redes de passes: só com eventos reais da simulação.
+
+## Regras de trabalho
+
+Cada entrega precisa de testes automáticos, prova no jogo real, documentação e um commit próprio. Um campo editado num save não conta como mecânica nova. Saves, ficheiros do jogo e imagens nunca entram no repositório.
