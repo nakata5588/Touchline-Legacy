@@ -7,6 +7,7 @@ The active milestone is a real 2001/02 game, save, reload and first season trans
 | H03a | [Native test profile](CODESPACES.md#carreira-histórica) | First-run settings and synthetic rule reader tested. Explicit native save-folder default for new profiles; existing settings preserved; read-only diagnostic tested. Live 0.9.0 save/reload and real player intake pending. |
 | B01 | Local integration | Launch and identify the installed game; discover local career files; validate a real installation |
 | R1 | Private Codespaces runtime (priority gate) | Launch actual Bosman, play/save/reload in the browser; browser opened per user, save/reload pending. See [setup](CODESPACES.md) |
+| R1-W | [Native Windows test](DESKTOP.md) | Same branch and historical settings; synthetic profile and isolation tests passed, live Windows save/reload pending. |
 | B02 | Read-only career data | Season and named roster read verified; current date, attributes, fixtures/results pending |
 | H01–H07 | Historical careers | Chronological planner implemented; real cohorts and earlier start research pending (see [historical careers](HISTORICAL-CAREERS.md)) |
 | B03 | Standalone UI (paused) | [First panel](PAINEL.md) implemented for club and player search, manual XIs, scouting priorities and notes. Real Codespaces data check pending |

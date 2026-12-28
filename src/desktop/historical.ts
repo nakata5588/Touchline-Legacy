@@ -13,25 +13,26 @@ export const defaults = {
 export function profileHome(home=homedir()) {
   return join(home,'.local','share','touchline','history-2001');
 }
-export function gameFolder(root:string) {
-  return join(root,'.local','share','cm0102');
+export type ProfileLayout = 'codespace' | 'desktop';
+export function gameFolder(root:string, layout:ProfileLayout='codespace') {
+  return layout==='desktop'?root:join(root,'.local','share','cm0102');
 }
-export function expectedSettings(root:string):Record<string,string> {
-  const folder=gameFolder(root);
+export function expectedSettings(root:string,layout:ProfileLayout='codespace'):Record<string,string> {
+  const folder=gameFolder(root,layout);
   // A new installation may otherwise choose Documents. Avoid ambiguous settings syntax.
   if(/[\r\n#]/.test(folder))throw Error('O caminho do perfil contém caracteres incompatíveis.');
-  return {...defaults,save_folder:folder};
+  return {...defaults,save_folder:process.platform==='win32'?folder.replaceAll('\\','/'):folder};
 }
-export async function prepareProfile(root:string) {
+export async function prepareProfile(root:string,layout:ProfileLayout='codespace') {
   let dir=root;
-  for (const component of ['', '.local', 'share', 'cm0102']) {
+  for (const component of layout==='desktop'?['']:['', '.local', 'share', 'cm0102']) {
     dir=join(dir,component);
     await mkdir(dir,{mode:0o700}).catch(e=>{ if(e.code!=='EEXIST')throw e; });
     if(!(await lstat(dir)).isDirectory())throw Error('Pasta do perfil inválida.');
   }
   const path=join(dir,'settings.txt');
   const temp=join(dir,'.profile-'+randomUUID());
-  const body=Object.entries(expectedSettings(root)).map(([k,v])=>k+' = '+v+'\n').join('');
+  const body=Object.entries(expectedSettings(root,layout)).map(([k,v])=>k+' = '+v+'\n').join('');
   // Publish only a complete file. Never overwrite the settings saved in-game.
   await writeFile(temp,body,{mode:0o600,flag:'wx'});
   let created=true;
@@ -40,14 +41,14 @@ export async function prepareProfile(root:string) {
     if((e as NodeJS.ErrnoException).code!=='EEXIST')throw e;
     created=false;
   } finally {await unlink(temp);}
-  const changed=await checkSettings(root);
+  const changed=await checkSettings(root,layout);
   return {created,changed};
 }
 
 /** Read the persisted settings without creating or changing files. */
-export async function checkSettings(root:string) {
-  const path=join(gameFolder(root),'settings.txt');
-  const expected=expectedSettings(root);
+export async function checkSettings(root:string,layout:ProfileLayout='codespace') {
+  const path=join(gameFolder(root,layout),'settings.txt');
+  const expected=expectedSettings(root,layout);
   const info=await lstat(path).catch(e=>{if(e.code==='ENOENT')return null;throw e;});
   if(!info)return Object.keys(expected);
   if(!info.isFile()||info.size>1024*1024)throw Error('Ficheiro de opções inválido.');
@@ -56,11 +57,15 @@ export async function checkSettings(root:string) {
     const row=line.match(/^\s*([a-z0-9_]+)\s*=\s*([^#]*?)\s*(?:#.*)?$/i);
     if(row)current.set(row[1].toLowerCase(),row[2]);
   }
-  return Object.entries(expected).filter(([k,v])=>current.get(k)!==v).map(([k])=>k);
+  return Object.entries(expected).filter(([k,v])=>{
+    const actual=current.get(k);
+    if(k==='save_folder'&&process.platform==='win32')return actual?.replaceAll('\\','/')!==v;
+    return actual!==v;
+  }).map(([k])=>k);
 }
 
-export async function checkCareers(root:string) {
-  const dir=gameFolder(root);
+export async function checkCareers(root:string,layout:ProfileLayout='codespace') {
+  const dir=gameFolder(root,layout);
   const files=await readdir(dir,{withFileTypes:true}).catch(e=>{
     if(e.code!=='ENOENT')throw e;
     return [];

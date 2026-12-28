@@ -18,6 +18,8 @@
     "bosman": "node src/desktop/cli.ts",
     "demo:web": "npm run build && node scripts/serve.mjs",
     "bosman:setup": "bash scripts/bosman-setup.sh",
-    "bosman:provision": "bash scripts/bosman-provision.sh"
+    "bosman:provision": "bash scripts/bosman-provision.sh",
+    "historico:desktop": "node src/desktop/windows.ts launch",
+    "historico:desktop:verificar": "node src/desktop/windows.ts check"
   }
 }

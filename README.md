@@ -10,6 +10,10 @@ Com o Bosman já instalado no Codespace, guarda o jogo e sai pelo menu. No mesmo
 
 Para voltar ao perfil habitual usa `npm start`. Consulta o [guia de teste](docs/CODESPACES.md#carreira-histórica).
 
+## Testar o mesmo ramo no Windows Desktop (experimental)
+
+Segue o [guia Desktop](docs/DESKTOP.md): clona o mesmo ramo, usa Node 24 e corre `npm run historico:desktop -- "<executável .exe instalado>"`. Usa os mesmos defaults históricos e verificação do Codespaces, sem VNC e sem painel externo. A execução real em Windows ainda precisa de validação.
+
 ## Run the real game in Codespaces (trial)
 
 Follow [the private Codespaces setup](docs/CODESPACES.md), then run `npm start`. This launches the verified separately provisioned Bosman AppImage and remote desktop, never the demo. Real browser/career acceptance is pending.
