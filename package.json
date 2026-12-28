@@ -13,6 +13,7 @@
     "start": "bash scripts/bosman-codespace.sh",
     "test:ui": "npm run build && node --test tests/ui.test.mjs",
     "historico": "bash scripts/bosman-codespace.sh historico",
+    "historico:modernizar": "node src/desktop/historical.ts modernize",
     "historico:verificar": "node src/desktop/historical.ts check",
     "painel": "node src/desktop/panel.ts",
     "bosman": "node src/desktop/cli.ts",
@@ -20,6 +21,7 @@
     "bosman:setup": "bash scripts/bosman-setup.sh",
     "bosman:provision": "bash scripts/bosman-provision.sh",
     "historico:desktop": "node src/desktop/windows.ts launch",
+    "historico:desktop:modernizar": "node src/desktop/windows.ts modernize",
     "historico:desktop:verificar": "node src/desktop/windows.ts check"
   }
 }

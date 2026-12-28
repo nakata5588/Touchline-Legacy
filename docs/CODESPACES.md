@@ -79,6 +79,10 @@ Usa o mesmo Codespace, a mesma instalação e a mesma porta privada 6080. Não �
 5. Corre novamente `npm run historico` e abre a mesma gravação. Confirma a data e o resultado. Para verificar a passagem de época, compara o fim de junho com o início de julho e consulta as notícias de alterações às competições. A entrada de jogadores reais depende de reformas. Distingue nomes já presentes de novos jogadores.
 6. Para voltar às gravações anteriores, sai normalmente e usa `npm start`.
 
+Para ligar as vistas modernas num perfil que já existe, fecha o jogo e corre `npm run historico:modernizar`. Perfis novos já as trazem. Ver [a lista](AUDITORIA.md#5-primeira-implementação-vistas-modernas-nativas).
+
+Os ecrãs de gravar e carregar mostram a pasta de instalação em **Directory**, mas o ficheiro fica na pasta do perfil. Confirma com **Open folder**.
+
 No primeiro arranque, o perfil cria `settings.txt` com as opções de 2001/02, Real Regens, regras dinâmicas, vistas de plantel e cópias de segurança. Nos arranques seguintes mantém as opções que alteraste no jogo. Nos perfis novos, o campo nativo `save_folder` é definido explicitamente; perfis existentes não são reescritos. A pasta prevista para os saves é `~/.local/share/touchline/history-2001/.local/share/cm0102`. Confirma a pasta em **Load Game → Open folder**. Se vires a pasta habitual (ou outra pasta), interrompe o teste antes de gravar, define **Game → Save folder** para a pasta histórica em Bosman Edition Options e reinicia o jogo. Não movas nem apagues gravações existentes. Guarda uma cópia privada das gravações antes de reconstruir ou apagar o Codespace.
 
 A leitura opcional `npm run historico:verificar` mostra as opções diferentes do perfil e procura .sav diretamente nessa pasta, sem escrever ficheiros. As opções só são defaults para uma carreira nova; verifica as regras dentro da própria carreira. Se aparecer “por confirmar”, valida no jogo. A versão publicada do código é anterior à versão 0.9.0. A leitura de Real Regens usa o formato público v1 e é experimental. Nenhum destes comandos edita ficheiros .sav.

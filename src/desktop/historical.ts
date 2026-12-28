@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { inspectSave } from '../companion/save-inspect.ts';
+import { applyModern, describe, modernizeProfile } from './modern.ts';
 
 // These are the game's existing new-career defaults, not a save editor.
 export const defaults = {
@@ -32,7 +33,8 @@ export async function prepareProfile(root:string,layout:ProfileLayout='codespace
   }
   const path=join(dir,'settings.txt');
   const temp=join(dir,'.profile-'+randomUUID());
-  const body=Object.entries(expectedSettings(root,layout)).map(([k,v])=>k+' = '+v+'\n').join('');
+  // A new profile starts with the modern native views. Existing profiles opt in with historico:modernizar.
+  const body=applyModern(Object.entries(expectedSettings(root,layout)).map(([k,v])=>k+' = '+v+'\n').join('')).text;
   // Publish only a complete file. Never overwrite the settings saved in-game.
   await writeFile(temp,body,{mode:0o600,flag:'wx'});
   let created=true;
@@ -102,5 +104,8 @@ if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
     if(changed.includes('save_folder'))console.warn('Confirma a pasta de gravações nas opções do jogo; não grava na pasta habitual.');
     const reports=await checkCareers(root);
     console.log(reports.length?reports.join('\n'):'Sem ficheiros .sav na pasta do perfil histórico.');
-  } else throw Error('Usa prepare ou check.');
+  } else if(process.argv[2]==='modernize') {
+    try {console.log(describe(await modernizeProfile(root,gameFolder(root))));}
+    catch(e){console.error(e instanceof Error?e.message:String(e));process.exitCode=1;}
+  } else throw Error('Usa prepare, check ou modernize.');
 }

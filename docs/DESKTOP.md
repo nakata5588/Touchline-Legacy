@@ -59,6 +59,9 @@ npm.cmd run historico:desktop:verificar
 The check is read-only. It reports settings differences and available save metadata;
 Real Regens reading is experimental and must be corroborated inside the actual game.
 
+To turn on the modern native views in an existing test profile, close the game and run
+`npm.cmd run historico:desktop:modernizar`. New profiles already include them.
+
 ## Future updates
 
 ```powershell

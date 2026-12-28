@@ -4,6 +4,7 @@ import { dirname, extname, isAbsolute, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { launchExistingGame, resolveGameExecutable } from './bosman.ts';
 import { checkCareers, checkSettings, prepareProfile } from './historical.ts';
+import { describe, modernizeProfile } from './modern.ts';
 
 /** Use local user storage, never the default Bosman user directory or the repo. */
 export function desktopProfile(localAppData=process.env.LOCALAPPDATA) {
@@ -40,6 +41,11 @@ async function main() {
   if(command==='check') {
     if(path)throw Error('O comando de verificação não recebe argumentos.');
     await verify(root);
+    return;
+  }
+  if(command==='modernize') {
+    if(path)throw Error('Este comando não recebe argumentos.');
+    console.log(describe(await modernizeProfile(root,root,'desktop')));
     return;
   }
   if(command!=='launch'||!path||extname(path).toLowerCase()!=='.exe')throw Error('Indica o executável .exe da Bosman instalada (não o Setup.exe).');
