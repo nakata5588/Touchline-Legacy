@@ -37,6 +37,10 @@ The user prioritises the gameplay and simulation of the original CM 01/02 availa
 
 The stored save was recovered from the private checkpoint and inspected without modification. Container v3, 107 members; Bosman 0.9.0, season start 2001, changing rules true. Club roster selection for the confirmed in-game club returned 25 names, matching the earlier UI squad listing; 18 nonnegative roster references could not be resolved against the available staff table and were omitted. Compressed format tested only with synthetic fixtures. SHA-256 unchanged. No real data rows are committed.
 
+## Codespaces trial (R1)
+
+See [private Codespaces setup and acceptance](CODESPACES.md). The default start command now attempts the actual external installation; the legacy browser demo is explicit. The new shell runner uses virtual X, password-protected loopback VNC and noVNC, plus the pinned 0.9.0 digest. Actual Codespaces browser smoke testing is pending.
+
 ## Next inputs
 
 1. Use the private test save created by our isolated 0.9.0 session; keep it out of the public repository.

@@ -4,6 +4,10 @@
 
 The project now prioritises the existing CM 01/02 experience. An independently installed Bosman Edition runs the football career; Touchline Legacy is a separate companion for modern workflow, analysis and recruitment features. It must not simulate substitute match results or alter the installed game engine.
 
+## Run the real game in Codespaces (trial)
+
+Follow [the private Codespaces setup](docs/CODESPACES.md), then run `npm start`. This launches the verified separately provisioned Bosman AppImage and remote desktop, never the demo. Real browser/career acceptance is pending.
+
 ## First integration milestone
 
 Requires Node.js 24 and a separately installed Bosman Edition. No external npm packages.
@@ -30,4 +34,4 @@ The launch command starts the executable explicitly selected by the user. The fi
 - [Provenance](docs/PROVENANCE.md)
 - [Paused independent simulation prototype](docs/PROTOTYPE-01.md)
 
-The earlier TypeScript simulation and browser UI remain available for experimental work (`npm start`), but are not the engine or production career interface for the companion. Its six fictional clubs and saves are not connected to the Bosman installation.
+The earlier TypeScript simulation and browser UI remain available for experimental work (`npm run demo:web`), but are not the engine or production career interface for the companion. Its six fictional clubs and saves are not connected to the Bosman installation.

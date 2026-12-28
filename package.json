@@ -10,8 +10,11 @@
     "test": "node --test tests/*.test.ts",
     "demo": "node src/cli/demo.ts",
     "build": "node scripts/build.mjs",
-    "start": "npm run build && node scripts/serve.mjs",
+    "start": "bash scripts/bosman-codespace.sh",
     "test:ui": "npm run build && node --test tests/ui.test.mjs",
-    "bosman": "node src/desktop/cli.ts"
+    "bosman": "node src/desktop/cli.ts",
+    "demo:web": "npm run build && node scripts/serve.mjs",
+    "bosman:setup": "bash scripts/bosman-setup.sh",
+    "bosman:provision": "bash scripts/bosman-provision.sh"
   }
 }

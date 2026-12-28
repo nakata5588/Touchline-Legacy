@@ -5,3 +5,12 @@ dist/
 .env
 .env.*
 .DS_Store
+
+# Private game/runtime files are never committed.
+*.AppImage
+*.sav
+*.pls
+*.AppImage.part
+.bosman/
+squashfs-root/
+vnc.pass

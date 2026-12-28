@@ -44,7 +44,7 @@ The first competition uses six fictional clubs, an original match engine and a d
 - Single-career localStorage autosave, explicit save, JSON export/import, validated recovery from a previous snapshot.
 - Local tests: 10 engine/storage tests and 1 built-UI event/render test. The latter exercises club selection, XI changes, all 10 rounds and 30 results, menu/resume, import, standings/calendar and recovery with a lightweight DOM harness. It is not a real browser rendering test.
 - Local HTTP server responded successfully. A Chromium/Playwright smoke test was attempted, but the Chromium binary is absent in this execution environment. Therefore the graphical, reload, keyboard and visual acceptance boxes remain unchecked.
-- No release tag or hosted web version yet. Development uses Node.js 24 and `npm start`.
+- No release tag or hosted web version yet. Development uses Node.js 24 and `npm run demo:web`.
 
 ## Out of scope in this phase
 
