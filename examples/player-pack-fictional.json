@@ -1,0 +1,21 @@
+{
+  "format": "touchline-player-pack",
+  "version": 1,
+  "id": "ensaio-ficticio",
+  "title": "Pacote de ensaio com jogadores fictícios",
+  "authorisation": {"basis": "original", "note": "Jogadores inventados para testar a importação."},
+  "players": [
+    {
+      "id": "ensaio.medio", "firstName": "Ensaio", "secondName": "Touchline", "born": "1981-03-02",
+      "nation": "Portugal", "club": "Sport Lisboa e Benfica", "currentAbility": 120, "potentialAbility": 150, "reputation": 110,
+      "ratings": {"midfielder": 20, "attacking_midfielder": 16, "centre": 20, "passing": 17, "technique": 16, "determination": 18},
+      "source": "Fictício"
+    },
+    {
+      "id": "ensaio.guarda-redes", "firstName": "Baliza", "secondName": "Fictícia", "commonName": "Balizinha", "born": "1983-11-20",
+      "nation": "Portugal", "club": "Associação Académica de Coimbra", "currentAbility": 80, "potentialAbility": 130,
+      "ratings": {"goalkeeper": 20, "handling": 15, "reflexes": 16},
+      "source": "Fictício"
+    }
+  ]
+}

@@ -20,6 +20,8 @@
     "demo:web": "npm run build && node scripts/serve.mjs",
     "bosman:setup": "bash scripts/bosman-setup.sh",
     "bosman:provision": "bash scripts/bosman-provision.sh",
+    "bosman:editor": "bash scripts/bosman-editor-provision.sh",
+    "dados:importar": "node src/desktop/import-pack.ts",
     "historico:desktop": "node src/desktop/windows.ts launch",
     "historico:desktop:modernizar": "node src/desktop/windows.ts modernize",
     "historico:desktop:verificar": "node src/desktop/windows.ts check"
