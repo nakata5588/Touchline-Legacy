@@ -47,7 +47,7 @@ Notas:
 |---|---|---|---|
 | `settings.txt` | 110 opções nativas, incluindo mais de 40 regras | Só o que já existe; as regras fixam-se no início da carreira | Confirmado |
 | Pasta `Databases` | Base de dados própria no jogo (20 ficheiros `.dat`) | Só para carreiras novas; o jogo propõe 2026/27 e é preciso escolher a época | Confirmado |
-| `formats.tsv` na base de dados | Clubes por liga, subidas e descidas, suplentes, limites de estrangeiros por época | Épocas de 2001 a 2099. A liga mantém a estrutura que já tinha | Verificador `--check-formats` confirmado na 0.9.0; efeito numa carreira por testar |
+| `formats.tsv` na base de dados | Clubes por liga, subidas e descidas, suplentes, limites de estrangeiros por época | Épocas de 2001 a 2099. A liga mantém para sempre a estrutura da época de início e perde play-offs futuros | Confirmado numa carreira 0.9.0, ver [Corrigir competições](CORRIGIR-COMPETICOES.md) |
 | Competições criadas (`formats.tsv` v3) | Registo de uma liga ou taça nova | A documentação publicada diz que o jogo ainda não lhe cria calendário | Não prometer |
 | Bosman Editor | Editar, criar, apagar e verificar pessoas e clubes, por janela ou linha de comandos; escreve sempre uma cópia | Edita dados, não cria mecânicas | Criação de jogadores confirmada |
 | Língua portuguesa | Já existe em Game Settings | — | Confirmado na lista de línguas |

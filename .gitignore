@@ -9,6 +9,8 @@ dist/
 # Private game/runtime files are never committed.
 *.AppImage
 *.sav
+# Generated from the game's own rules table.
+formats.tsv
 *.pls
 *.AppImage.part
 .bosman/

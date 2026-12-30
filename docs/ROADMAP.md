@@ -1,6 +1,6 @@
 # Roadmap
 
-Revisto em 28 de dezembro de 2026, depois da [auditoria](AUDITORIA.md). Prioridades por função na [matriz](MATRIZ-FUNCIONALIDADES.md). O jogo instalado continua a ser o motor e a interface.
+Revisto em 30 de dezembro de 2026, depois da [auditoria](AUDITORIA.md). Prioridades por função na [matriz](MATRIZ-FUNCIONALIDADES.md). O jogo instalado continua a ser o motor e a interface.
 
 ## Feito
 
@@ -11,6 +11,7 @@ Revisto em 28 de dezembro de 2026, depois da [auditoria](AUDITORIA.md). Priorida
 | T3 | Passagem para 2002/03 com entrada de jogadores reais | Jogo 0.9.0, uma época |
 | T4 | Vistas modernas nativas no perfil | Jogo 0.9.0 e testes automáticos |
 | T5 | [Importação de jogadores](IMPORTAR-JOGADORES.md) para uma base de dados própria | Dois jogadores fictícios numa carreira nova 0.9.0 |
+| T6 | [Correções de competições](CORRIGIR-COMPETICOES.md) com `formats.tsv` | Regra fictícia em Portugal: verificador nativo sem falhas e uma época completa no jogo 0.9.0 |
 
 ## A seguir, sem alterar o motor
 
@@ -19,7 +20,7 @@ Revisto em 28 de dezembro de 2026, depois da [auditoria](AUDITORIA.md). Priorida
 | 1 | Aceitação no teu Codespace e no Windows | Ti | Abres a tua carreira com as vistas modernas |
 | 2 | Regras de carreira longa: inflação, regens, forma, lugares anuais | Escolha tua das regras | Comparação de várias épocas com e sem as regras |
 | 3 | Ligar o catálogo da outra frente ao pacote de importação | Posições, lados e país com o nome do jogo em cada registo | Um registo real autorizado passa a verificação sem ajustes à mão |
-| 4 | Correções de competições com `formats.tsv` | 3 | Verificador nativo sem falhas e uma época completa jogada |
+| 4 | Primeira correção real de uma competição | Um erro confirmado nas regras do jogo, com fonte | Mesma prova da T6, com a fonte no pacote |
 | 5 | Teste longo de 10 épocas | 2 | Sem erros; reformas, entradas e plantéis dentro do esperado |
 
 ## Depende do autor da Bosman

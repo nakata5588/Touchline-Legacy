@@ -4,6 +4,7 @@ import { homedir, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { personality, plain, validatePack, type PackPlayer, type PlayerPack } from '../data/player-pack.ts';
+import { withGameFolder } from './game-data.ts';
 import { gameFolder, profileHome } from './historical.ts';
 
 export type RunEditor=(args:string[])=>Promise<string>;
@@ -150,21 +151,13 @@ async function main() {
   const game=resolve(options.get('--jogo')??join(opt,'CM0102-Bosman-Edition-0.9.0-x86_64.AppImage'));
   if(!await exists(editor))throw Error('Falta o Bosman Editor. Corre npm run bosman:editor ou indica --editor.');
   if(!await exists(game))throw Error('Falta o jogo. Corre npm run bosman:provision ou indica --jogo.');
-  let folder=game, temp='';
-  try {
-    if((await lstat(game)).isFile()) {
-      // Private temporary copy of the starting data out of the player's own AppImage.
-      temp=await mkdtemp(join(tmpdir(),'touchline-jogo-'));
-      for(const part of [data+'/*','schema.json'])await new Promise<void>((done,fail)=>execFile(game,['--appimage-extract','usr/share/game/'+part],
-        {cwd:temp,maxBuffer:32*1024*1024},e=>e?fail(Error('Não foi possível ler os dados do jogo.')):done()));
-      folder=join(temp,'squashfs-root','usr','share','game');
-    }
+  await withGameFolder(game,[data+'/*','schema.json'],async folder=>{
     if(!(await readdir(join(folder,data)).catch(()=>[])).includes('index.dat'))throw Error('Dados do jogo não encontrados: '+data);
     const databases=resolve(options.get('--destino')??join(gameFolder(profileHome()),'Databases'));
     const result=await importPack({pack,run:editorRunner(editor),schema:folder,database:join(folder,data),databases,write});
     console.log(pack.title+'\n'+report(result,write));
     if(result.plan.problems.length)process.exitCode=1;
-  } finally {if(temp)await rm(temp,{recursive:true,force:true});}
+  });
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)
   main().catch(e=>{console.error(e instanceof Error?e.message:String(e));process.exitCode=1;});

@@ -90,7 +90,7 @@ Estado em 28 de dezembro de 2026, face à Bosman 0.9.0. A prova de cada via est�
 |---|---|---|---|---|---|---|---|---|
 | Jogadores reais nas épocas certas | Real Regens; 146 entradas na nossa passagem de época | Touchline | 5 | 5 | 5 | B | B | — |
 | Regras e formatos por época | Changing rules | Nativo | 5 | 5 | 5 | B | B | — |
-| Correções de competições | `formats.tsv` | Dados | 4 | 5 | 4 | M | B | P1 |
+| Correções de competições | `formats.tsv`, gerado por [`dados:competicoes`](CORRIGIR-COMPETICOES.md) | Dados | 4 | 5 | 4 | M | B | — |
 | Jogadores investigados pela outra frente | Podem entrar numa base de dados, sem data futura | Dados; com data: Autor | 5 | 5 | 5 | M | B | P1 |
 | Novos clubes, fusões, mudanças de nome | O jogo aplica movimentos entre divisões; o resto por confirmar | Dados / Autor | 4 | 5 | 4 | A | B | P2 |
 | Correções de carreiras longas | `regen_fixes`, `regen_fresh_skills`, `manager_style_fix`, `managers_retire_later` | Regra | 5 | 4 | 5 | B | B | P1 |
