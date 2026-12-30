@@ -2,6 +2,16 @@
 
 Mais recente primeiro. Cada entrada diz o que foi feito, a prova, o que falta e o próximo passo.
 
+## 2026-12-30 — Comparação das correções dos jogadores novos
+
+- **Feito:** `npm run bosman -- newcomers "<primeiro save>" "<save mais recente>"` mostra agora também o Posicionamento médio, quantos jogadores novos nasceram em cada ano e se a regra `regen_fixes` está ligada. Comparação em [REGRAS-DE-CARREIRA.md](REGRAS-DE-CARREIRA.md). A regra continua desligada no perfil.
+- **Prova no jogo 0.9.0 (Linux):** um par de carreiras de julho de 2001 a 24 de julho de 2003, com a mesma semente. Inventados nascidos até 1980: 151 sem a regra e nenhum com ela. Posicionamento dos guarda-redes inventados: 1,9 → -18,1 (jovens de 2001: -15,8). O perfil de Declan Geoghegan no jogo confirma um inventado de 26 anos sem a regra. Zero problemas nas tabelas; save reaberto e gravado com a regra mantida.
+- **Por confirmar:** o limite de 45 jogadores por clube e o travão ao crescimento do Posicionamento. Nos jogadores de campo não se viu ganho em dois anos.
+- **Notas:** uma época demorou cerca de 9 minutos, com duas carreiras ao mesmo tempo. Na pesquisa de jogadores é preciso clicar no campo antes de escrever, porque as letras são atalhos.
+- **Falta:** nada que se possa fazer sem o utilizador ou o autor da Bosman. As oito regras têm uma primeira comparação.
+- **Decisões do utilizador:** escolher as regras de carreira longa; indicar uma correção real de competição, com fonte; testar no Codespace e no Windows; dar posições, lados e país nos registos da outra frente.
+- **Próximo passo:** o utilizador escolhe as regras. Depois, teste longo de 10 épocas com elas. A tarefa agendada para aqui, como combinado.
+
 ## 2026-12-30 — Comparação das capacidades dos jogadores novos
 
 - **Feito:** `npm run bosman -- newcomers "<primeiro save>" "<save mais recente>"` mostra, só por leitura, a Antecipação, a Decisão, o Jogo de mãos e os Reflexos médios de quem entrou entre dois saves, e se a regra `regen_fresh_skills` está ligada. Comparação em [REGRAS-DE-CARREIRA.md](REGRAS-DE-CARREIRA.md). A regra continua desligada no perfil.

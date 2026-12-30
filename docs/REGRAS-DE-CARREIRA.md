@@ -196,6 +196,36 @@ Em dois anos entraram perto de 890 jogadores em cada carreira: cerca de 645 inve
 
 **Limites:** é um só par e dois anos, uma só geração de jogadores. São poucos guarda-redes; as médias deles podem variar 2 a 3 unidades por acaso. Os jogadores continuam a evoluir depois de entrarem, por isso parte dos valores já não é a de entrada. A separação entre reais e inventados foi feita só para esta análise, por apelido e data de nascimento, com a lista do jogo instalado; o total de reais bate certo com a contagem do save nas duas carreiras.
 
+## Correções dos jogadores novos (`regen_fixes`)
+
+**O que o jogo diz:** um jogador novo já não entra num clube com 45 jogadores ou mais. Os mais velhos, de um país não carregado, recebem idades jovens. O Posicionamento passa a vir da distribuição de 2001, para não crescer a cada geração.
+
+### Prova no jogo 0.9.0
+
+Um par de carreiras de férias, de 14 de julho de 2001 a 24 de julho de 2003, em Linux, com a mesma base, as mesmas ligas (Inglaterra e Portugal) e a mesma semente. No arranque, os saves só diferiam no dado da regra e em três bytes de um ficheiro geral.
+
+Em dois anos entraram 903 jogadores sem a regra e 934 com ela, dos quais 662 e 661 inventados pelo jogo. Os números abaixo são só dos **inventados**.
+
+| Medida | Sem a regra | Com a regra | Jovens de 2001 |
+|---|---|---|---|
+| Nascidos até 1980 (22 anos ou mais em julho de 2003) | 151 | 0 | — |
+| Posicionamento dos guarda-redes (44 e 45) | 1,9 | -18,1 | -15,8 |
+| Posicionamento dos defesas (245 e 241) | -7,4 | -3,0 | -24,1 |
+| Posicionamento dos médios (239 e 245) | -23,7 | -17,9 | -34,1 |
+| Posicionamento dos avançados (134 e 130) | -24,3 | -25,0 | -34,0 |
+
+O Posicionamento está em valores internos do save, de cerca de -128 a 127. "Jovens de 2001" são os jogadores nascidos a partir de 1981 no save de partida.
+
+- **O efeito mais claro é nas idades.** Sem a regra, quase um em cada quatro inventados já é adulto, nascido entre 1975 e 1980. Com ela, nenhum nasceu antes de 1981. Os 151 são todos de fora de Inglaterra e Portugal.
+- **Visto no ecrã:** sem a regra, o irlandês Declan Geoghegan, do Swansea, é um jogador inventado com 26 anos, nascido a 17.9.76.
+- **Nos guarda-redes, o Posicionamento volta ao nível de 2001.** Sem a regra, nascem claramente acima.
+- **Nos jogadores de campo não se vê ganho em dois anos.** Defesas e médios ficaram até mais longe dos jovens de 2001 com a regra. O texto fala do crescimento a cada geração, e aqui só há uma: **por confirmar**.
+- **Clubes com 45 jogadores ou mais:** passaram de 17 em 2001 para 11 sem a regra e 7 com ela. Pode ser acaso. Os saves não mostram o tamanho do plantel no dia de cada entrada, por isso o limite fica **por confirmar**.
+- **O que isto quer dizer para a escolha:** com a regra, os inventados chegam quase todos como jovens, o que é mais natural. Em troca, o jogo deixa de repor adultos nos países que não escolheste. É uma conclusão nossa.
+- As verificações de tabelas do próprio jogo deram zero problemas. O save com a regra foi reaberto com ela desligada nas opções; gravado outra vez, manteve-a ligada.
+
+**Limites:** é um só par e dois anos. Os valores são os de julho de 2003, não os do dia da entrada. São poucos guarda-redes. A separação entre reais e inventados foi feita só para esta análise, por nome e data de nascimento, com a lista do jogo instalado; o total de reais bate certo com a contagem do save nas duas carreiras (241 e 273).
+
 ## Medir na tua carreira
 
 Só leitura; o save não muda.
@@ -246,8 +276,8 @@ Para as capacidades dos jogadores que entraram entre dois saves da mesma carreir
 npm run bosman -- newcomers "<primeiro.sav>" "<mais recente.sav>"
 ```
 
-Mostra as médias dos guarda-redes e dos jogadores de campo novos, ao lado dos jovens do primeiro save, e diz se a regra `regen_fresh_skills` está ligada. Junta jogadores reais e inventados; diz só quantos reais entraram desde o início da carreira. As posições dos campos são as do registo de jogador conhecido do jogo original e batem certo com os perfis de Moritz Volz e David Seaman no jogo.
+Mostra as médias dos guarda-redes e dos jogadores de campo novos, ao lado dos jovens do primeiro save, quantos nasceram em cada ano, e diz se as regras `regen_fresh_skills` e `regen_fixes` estão ligadas. Junta jogadores reais e inventados; diz só quantos reais entraram desde o início da carreira. As posições dos campos são as do registo de jogador conhecido do jogo original e batem certo com os perfis de Moritz Volz e David Seaman no jogo.
 
 ## Por comparar
 
-Regens: falta `regen_fixes`.
+Nada da lista inicial. As oito regras têm uma primeira comparação; falta a tua escolha. Depois dela, o teste longo confirma o efeito em várias gerações.

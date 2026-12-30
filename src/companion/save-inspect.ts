@@ -10,7 +10,7 @@ type Member = { name: string; offset: number; size: number; storedSize: number }
 export type SaveInspection = {
   containerVersion: number; compression: 'stored' | 'compressed'; bytes: number;
   members: number; season: { startYear: number; changingRules: boolean } | null;
-  bosmanVersion: string | null; realRegens: boolean | null; inflation: boolean | null; firstSeasonTickets: boolean | null; noDividends: boolean | null; fitnessFix: boolean | null; managersRetireLater: boolean | null; managerStyleFix: boolean | null; regenFreshSkills: boolean | null; presentData: string[]; warnings: string[];
+  bosmanVersion: string | null; realRegens: boolean | null; inflation: boolean | null; firstSeasonTickets: boolean | null; noDividends: boolean | null; fitnessFix: boolean | null; managersRetireLater: boolean | null; managerStyleFix: boolean | null; regenFreshSkills: boolean | null; regenFixes: boolean | null; presentData: string[]; warnings: string[];
 };
 
 async function readExact(file: FileHandle, offset: number, length: number): Promise<Buffer> {
@@ -106,7 +106,7 @@ export async function inspectSave(path: string): Promise<SaveInspection> {
     const {version,compressed,rows}=directory(await readExact(file,0,DIRECTORY_BYTES),before.size);
     const lookup=new Map(rows.map(row=>[row.name.toLowerCase(),row]));
     const out:SaveInspection={containerVersion:version,compression:compressed?'compressed':'stored',bytes:before.size,
-      members:rows.length,season:null,bosmanVersion:null,realRegens:null,inflation:null,firstSeasonTickets:null,noDividends:null,fitnessFix:null,managersRetireLater:null,managerStyleFix:null,regenFreshSkills:null,presentData:[],warnings:[]};
+      members:rows.length,season:null,bosmanVersion:null,realRegens:null,inflation:null,firstSeasonTickets:null,noDividends:null,fitnessFix:null,managersRetireLater:null,managerStyleFix:null,regenFreshSkills:null,regenFixes:null,presentData:[],warnings:[]};
     for(const [name,label] of [['staff.dat','staff'],['player.dat','players'],['club.dat','clubs'],['club_comp.dat','competitions'],
       ['human_manager.dat','manager'],['fixtures_#.tmp.parts','fixtures (merged)'],['player stats history.tmp','player history']]) {
       if(lookup.has(name)) out.presentData.push(label);
@@ -145,6 +145,8 @@ export async function inspectSave(path: string): Promise<SaveInspection> {
           if(styleFix===0||styleFix===1)out.managerStyleFix=styleFix===1;
           const freshSkills=bytes[8+43];
           if(freshSkills===0||freshSkills===1)out.regenFreshSkills=freshSkills===1;
+          const regenFixes=bytes[8+31];
+          if(regenFixes===0||regenFixes===1)out.regenFixes=regenFixes===1;
         }
       } catch { /* Leave unrecognised data unknown. */ }
       if(out.realRegens===null)out.warnings.push('Unrecognised rule settings. Check Real Regens in the game.');
@@ -526,17 +528,19 @@ export async function readManagerStyles(path:string,name:string):Promise<Divisio
 }
 
 const PLAYER_WIDTH=70;
-const SKILL_FIELDS={anticipation:30,decisions:36,handling:42,reflexes:58} as const;
+const SKILL_FIELDS={anticipation:30,decisions:36,handling:42,positioning:57,reflexes:58} as const;
 export type SkillAverages = {players:number}&Record<keyof typeof SKILL_FIELDS,number|null>;
 export interface NewPlayers {
   /** The people of the later save who are not in the first one. */
   newPlayers:{goalkeepers:SkillAverages;outfield:SkillAverages};
+  /** How many of them were born in each year, oldest first. */
+  birthYears:{year:number;players:number}[];
   /** Players of the first save born from this year on, to compare with. Null when the start year is unknown. */
   youngsters:{bornFrom:number;goalkeepers:SkillAverages;outfield:SkillAverages}|null;
   realPlayers:number|null;
 }
 /**
- * Average Anticipation, Decisions, Handling and Reflexes of the players who came between two saves of one career.
+ * Average Anticipation, Decisions, Handling, Positioning and Reflexes, and years of birth, of the players who came between two saves of one career.
  * These are the numbers that the save holds, from about -128 to 127. The game works out the 1 to 20 of its screens from
  * them and the ability of the player, so they compare groups and are not the figures of the profile.
  * A newcomer takes the staff.dat record of somebody who left: another name and birth date in the same row.
@@ -578,17 +582,21 @@ export async function readNewPlayers(firstPath:string,laterPath:string):Promise<
       const chosen=rows.filter(row=>(save.players[row+15]>=15)===goalkeepers);
       const mean=(offset:number)=>chosen.length?Math.round(chosen.reduce((a,row)=>a+save.players.readInt8(row+offset),0)/chosen.length*10)/10:null;
       return {players:chosen.length,anticipation:mean(SKILL_FIELDS.anticipation),decisions:mean(SKILL_FIELDS.decisions),
-        handling:mean(SKILL_FIELDS.handling),reflexes:mean(SKILL_FIELDS.reflexes)};
+        handling:mean(SKILL_FIELDS.handling),positioning:mean(SKILL_FIELDS.positioning),reflexes:mean(SKILL_FIELDS.reflexes)};
     };
     return {goalkeepers:group(true),outfield:group(false)};
   };
-  const came:number[]=[];
+  const came:number[]=[], years=new Map<number,number>();
   let stayed=0;
   for(let person=0;person<later.staff.length;person+=STAFF_WIDTH) {
     const row=playerRow(later,person);
     // Three name references and the birth date.
     if(person<first.staff.length&&first.staff.subarray(person+4,person+24).equals(later.staff.subarray(person+4,person+24)))stayed++;
-    else if(row!==null)came.push(row);
+    else if(row!==null) {
+      came.push(row);
+      const year=later.staff.readUInt16LE(person+18);
+      years.set(year,(years.get(year)??0)+1);
+    }
   }
   if(!stayed)throw new Error('The two saves are not of the same career: they have nobody in common.');
   const young:number[]=[], bornFrom=first.season?first.season.startYear-20:null;
@@ -596,5 +604,6 @@ export async function readNewPlayers(firstPath:string,laterPath:string):Promise<
     const row=playerRow(first,person);
     if(row!==null&&first.staff.readUInt16LE(person+18)>=bornFrom)young.push(row);
   }
-  return {newPlayers:summary(later,came),youngsters:bornFrom===null?null:{bornFrom,...summary(first,young)},realPlayers:later.realPlayers};
+  return {newPlayers:summary(later,came),birthYears:[...years].sort((a,b)=>a[0]-b[0]).map(([year,players])=>({year,players})),
+    youngsters:bornFrom===null?null:{bornFrom,...summary(first,young)},realPlayers:later.realPlayers};
 }

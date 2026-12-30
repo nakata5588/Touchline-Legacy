@@ -89,12 +89,14 @@ async function main() {
   } else if (command === 'newcomers') {
     if(!argument || rest.length!==1) throw new Error('Specify the first and the later save of the same career, each in quotes.');
     const report=await readNewPlayers(argument,rest[0]);
-    const {regenFreshSkills}=await inspectSave(rest[0]);
-    console.log('Players who came between the two saves; fresh skills rule: '+(regenFreshSkills===null?'not confirmed':regenFreshSkills?'on':'off'));
+    const {regenFreshSkills,regenFixes}=await inspectSave(rest[0]);
+    const state=(rule:boolean|null)=>rule===null?'not confirmed':rule?'on':'off';
+    console.log('Players who came between the two saves; fresh skills rule: '+state(regenFreshSkills)+'; regen fixes rule: '+state(regenFixes));
     const {newPlayers,youngsters}=report;
     console.table([{group:'New goalkeepers',...newPlayers.goalkeepers},{group:'New outfield players',...newPlayers.outfield},
       ...(youngsters?[{group:'First save, goalkeepers born from '+youngsters.bornFrom,...youngsters.goalkeepers},
         {group:'First save, outfield born from '+youngsters.bornFrom,...youngsters.outfield}]:[])]);
+    if(report.birthYears.length)console.log('New players by year of birth: '+report.birthYears.map(b=>b.year+': '+b.players).join(', '));
     if(report.realPlayers!==null)console.log('Real players who came in since the career began, as the later save counts them: '+report.realPlayers);
     console.log('Read-only: averages of the numbers that the save holds, about -128 to 127. They are not the 1 to 20 of the profile screen, which also depends on ability.');
   } else if (command === 'timeline') {

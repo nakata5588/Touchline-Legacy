@@ -173,6 +173,14 @@ test('historical rules reader distinguishes enabled, disabled, missing and unkno
         assert.deepEqual([report.regenFreshSkills,report.managerStyleFix,report.realRegens],[flag===2?null:flag===1,false,true]);
       });
     }
+    rules[8+43]=0;
+    for(const flag of [0,1,2]) {
+      rules[8+31]=flag;
+      await withSave(fixture([['bosman_schema.dat',schema()],['bosman_rules.dat',rules]],version),async path=>{
+        const report=await inspectSave(path);
+        assert.deepEqual([report.regenFixes,report.regenFreshSkills],[flag===2?null:flag===1,false]);
+      });
+    }
     for(const entries of [
       [['bosman_schema.dat',schema()]],
       [['bosman_schema.dat',future],['bosman_rules.dat',rules]],
@@ -180,7 +188,7 @@ test('historical rules reader distinguishes enabled, disabled, missing and unkno
     ] as [string,Buffer][][]) {
       await withSave(fixture(entries,version),async path=>{
         const report=await inspectSave(path);
-        assert.deepEqual([report.realRegens,report.inflation,report.firstSeasonTickets,report.noDividends,report.fitnessFix,report.managersRetireLater,report.managerStyleFix,report.regenFreshSkills],[null,null,null,null,null,null,null,null]);
+        assert.deepEqual([report.realRegens,report.inflation,report.firstSeasonTickets,report.noDividends,report.fitnessFix,report.managersRetireLater,report.managerStyleFix,report.regenFreshSkills,report.regenFixes],[null,null,null,null,null,null,null,null,null]);
       });
     }
   }
@@ -400,6 +408,7 @@ function newcomerFixture(version:number,people:Person[],skills:number[][],real?:
   skills.forEach((values,i)=>{
     players.writeInt32LE(i,i*70);players[i*70+15]=values[0];
     [30,36,42,58].forEach((at,j)=>players.writeInt8(values[j+1],i*70+at));
+    players.writeInt8(i*4-9,i*70+57);
   });
   change?.(staff,players);
   [1,24,real??0].forEach((v,i)=>log.writeUInt32LE(v,i*4));
@@ -415,15 +424,17 @@ test('averages the skills of the players who came between two saves, without cha
     const before=newcomerFixture(version,firstPeople,firstSkills), after=newcomerFixture(version,laterPeople,laterSkills,1);
     await withSave(before,first=>withSave(after,async later=>{
       assert.deepEqual(await readNewPlayers(first,later),{realPlayers:1,
-        newPlayers:{goalkeepers:{players:1,anticipation:-3,decisions:-6,handling:9,reflexes:-5},
-          outfield:{players:2,anticipation:-35.5,decisions:-32.5,handling:-122.5,reflexes:-30.5}},
-        youngsters:{bornFrom:1981,goalkeepers:{players:1,anticipation:-10,decisions:-12,handling:5,reflexes:8},
-          outfield:{players:1,anticipation:-30,decisions:-40,handling:-120,reflexes:-20}}});
+        newPlayers:{goalkeepers:{players:1,anticipation:-3,decisions:-6,handling:9,positioning:3,reflexes:-5},
+          outfield:{players:2,anticipation:-35.5,decisions:-32.5,handling:-122.5,positioning:-1,reflexes:-30.5}},
+        birthYears:[{year:1985,players:1},{year:1986,players:2}],
+        youngsters:{bornFrom:1981,goalkeepers:{players:1,anticipation:-10,decisions:-12,handling:5,positioning:-1,reflexes:8},
+          outfield:{players:1,anticipation:-30,decisions:-40,handling:-120,positioning:-5,reflexes:-20}}});
       assert.deepEqual([await readFile(first),await readFile(later)],[before,after]);
       await assert.rejects(readNewPlayers(later,first),/same career/);
       // Nobody came: no averages are invented.
-      const none={players:0,anticipation:null,decisions:null,handling:null,reflexes:null};
-      assert.deepEqual((await readNewPlayers(first,first)).newPlayers,{goalkeepers:none,outfield:none});
+      const none={players:0,anticipation:null,decisions:null,handling:null,positioning:null,reflexes:null};
+      const nobody=await readNewPlayers(first,first);
+      assert.deepEqual([nobody.newPlayers,nobody.birthYears],[{goalkeepers:none,outfield:none},[]]);
     }));
   }
 });
