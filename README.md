@@ -33,6 +33,7 @@ npm run bosman -- inspect "<career.sav>"
 npm run bosman -- squad "<career.sav>" "<full club name>"
 npm run bosman -- divisions "<career.sav>" "<optional division name>"
 npm run bosman -- finances "<career.sav>" "<division name>" "<optional second career.sav>"
+npm run bosman -- condition "<career.sav>" "<division name>"
 npm run bosman -- timeline examples/timeline-fictional.json 2001-07-29 2003-07-01
 ```
 

@@ -1,12 +1,12 @@
 import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
-import { inspectSave, readClubSquad, readDivisions, readFinances, compareFinances } from '../companion/save-inspect.ts';
+import { inspectSave, readClubSquad, readDivisions, readFinances, compareFinances, readCondition } from '../companion/save-inspect.ts';
 import { validateHistoryPack, dueEvents } from '../companion/history.ts';
 import { inventorySaveFolder, launchExistingGame, saveFolder } from './bosman.ts';
 
 async function main() {
   const [command, argument, ...rest] = process.argv.slice(2);
-  if (!['timeline','squad','divisions','finances'].includes(command??'') && rest.length) throw new Error('Paths containing spaces must be quoted.');
+  if (!['timeline','squad','divisions','finances','condition'].includes(command??'') && rest.length) throw new Error('Paths containing spaces must be quoted.');
   if (command === 'launch') {
     if (!argument) throw new Error('Specify the executable path of your existing installation.');
     const game = await launchExistingGame(argument);
@@ -60,6 +60,15 @@ async function main() {
       console.log('Compare saves of the same in-game date: this command does not read the date.');
     }
     console.log('Read-only: pounds as the save holds them, before any currency chosen in the game.');
+  } else if (command === 'condition') {
+    if(!argument || rest.length!==1) throw new Error('Specify the save and the exact division name in quotes.');
+    const report=await readCondition(argument,rest[0]);
+    const {fitnessFix}=await inspectSave(argument);
+    console.log(report.division+' — '+report.players+' players, average condition '+report.average+'%; more real fitness rule: '
+      +(fitnessFix===null?'not confirmed':fitnessFix?'on':'off'));
+    console.table(report.clubs);
+    if(report.unresolvedReferences)console.warn(report.unresolvedReferences+' squad references could not be resolved; omitted, not guessed.');
+    console.log('Read-only: condition as the save holds it, with reserves and youths. This command does not read the in-game date.');
   } else if (command === 'timeline') {
     if(!argument || rest.length!==2) throw new Error('Pass the timeline JSON path, previous date and snapshot date (YYYY-MM-DD).');
     const pack=validateHistoryPack(JSON.parse(await readFile(argument,'utf8')));
@@ -73,6 +82,7 @@ async function main() {
       'npm run bosman -- squad "<career.sav>" "<full club name>"\n' +
       'npm run bosman -- divisions "<career.sav>" "<optional division name>"\n' +
       'npm run bosman -- finances "<career.sav>" "<division name>" "<optional second career.sav>"\n' +
+      'npm run bosman -- condition "<career.sav>" "<division name>"\n' +
       'npm run bosman -- timeline "<timeline.json>" YYYY-MM-DD YYYY-MM-DD');
   } else {
     throw new Error('Unknown command. Run npm run bosman -- help.');

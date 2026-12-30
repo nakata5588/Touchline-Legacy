@@ -10,7 +10,7 @@ type Member = { name: string; offset: number; size: number; storedSize: number }
 export type SaveInspection = {
   containerVersion: number; compression: 'stored' | 'compressed'; bytes: number;
   members: number; season: { startYear: number; changingRules: boolean } | null;
-  bosmanVersion: string | null; realRegens: boolean | null; inflation: boolean | null; firstSeasonTickets: boolean | null; noDividends: boolean | null; presentData: string[]; warnings: string[];
+  bosmanVersion: string | null; realRegens: boolean | null; inflation: boolean | null; firstSeasonTickets: boolean | null; noDividends: boolean | null; fitnessFix: boolean | null; presentData: string[]; warnings: string[];
 };
 
 async function readExact(file: FileHandle, offset: number, length: number): Promise<Buffer> {
@@ -106,7 +106,7 @@ export async function inspectSave(path: string): Promise<SaveInspection> {
     const {version,compressed,rows}=directory(await readExact(file,0,DIRECTORY_BYTES),before.size);
     const lookup=new Map(rows.map(row=>[row.name.toLowerCase(),row]));
     const out:SaveInspection={containerVersion:version,compression:compressed?'compressed':'stored',bytes:before.size,
-      members:rows.length,season:null,bosmanVersion:null,realRegens:null,inflation:null,firstSeasonTickets:null,noDividends:null,presentData:[],warnings:[]};
+      members:rows.length,season:null,bosmanVersion:null,realRegens:null,inflation:null,firstSeasonTickets:null,noDividends:null,fitnessFix:null,presentData:[],warnings:[]};
     for(const [name,label] of [['staff.dat','staff'],['player.dat','players'],['club.dat','clubs'],['club_comp.dat','competitions'],
       ['human_manager.dat','manager'],['fixtures_#.tmp.parts','fixtures (merged)'],['player stats history.tmp','player history']]) {
       if(lookup.has(name)) out.presentData.push(label);
@@ -132,11 +132,13 @@ export async function inspectSave(path: string): Promise<SaveInspection> {
           if(realPlayers===0||realPlayers===1)out.realRegens=realPlayers===1;
           const inflation=bytes[8+70];
           if(inflation===0||inflation===1)out.inflation=inflation===1;
-          // These two were located by comparing pairs of new 0.9.0 careers that differ only in one rule.
+          // These were located by comparing pairs of new 0.9.0 careers that differ only in one rule.
           const tickets=bytes[8+71];
           if(tickets===0||tickets===1)out.firstSeasonTickets=tickets===1;
           const dividends=bytes[8+72];
           if(dividends===0||dividends===1)out.noDividends=dividends===1;
+          const fitness=bytes[8+61];
+          if(fitness===0||fitness===1)out.fitnessFix=fitness===1;
         }
       } catch { /* Leave unrecognised data unknown. */ }
       if(out.realRegens===null)out.warnings.push('Unrecognised rule settings. Check Real Regens in the game.');
@@ -352,4 +354,51 @@ export function compareFinances(here:DivisionFinances,there:DivisionFinances):Fi
   const differences=clubs.map(c=>c.difference);
   return {division:here.division,clubs:clubs.sort((a,b)=>b.difference-a.difference),medianDifference:median(differences),
     totalDifference:differences.reduce((a,b)=>a+b,0),onlyHere,onlyThere:[...others.values()].map(c=>c.club)};
+}
+
+const FITNESS_WIDTH=31;
+export interface ClubCondition { club:string; players:number; average:number; lowest:number }
+export interface DivisionCondition { division:string; clubs:ClubCondition[]; players:number; average:number; unresolvedReferences:number }
+/**
+ * Average and lowest player condition, in per cent, of each club of one division; reserves and youths count too.
+ * injury.dat starts with a record per person in staff.dat, and holds condition in hundredths of a per cent.
+ * Located by observation: a pair of 0.9.0 careers against the Cond. column of the game's own squad screen.
+ * The game can show a lower figure for a player who carries a slight injury.
+ */
+export async function readCondition(path:string,name:string):Promise<DivisionCondition> {
+  const [division,...others]=await readDivisions(path,name);
+  if(others.length)throw new Error('Ambiguous division name.');
+  const file=await open(path,'r');
+  try {
+    const start=await file.stat();
+    const {compressed,rows}=directory(await readExact(file,0,DIRECTORY_BYTES),start.size);
+    const lookup=new Map(rows.map(r=>[r.name.toLowerCase(),r]));
+    const get=(table:string)=>selectedTable(file,lookup,table,compressed);
+    const clubs=await get('club.dat'), staff=await get('staff.dat'), fitness=await get('injury.dat');
+    const people=staff.length/STAFF_WIDTH;
+    if(!Number.isInteger(people)||fitness.length<people*FITNESS_WIDTH)throw new Error('Unsupported condition table layout.');
+    const found:ClubCondition[]=[], all:number[]=[];
+    let unresolvedReferences=0;
+    const mean=(values:number[])=>Math.round(values.reduce((a,b)=>a+b,0)/values.length/10)/10;
+    for(let i=0;i<clubs.length/CLUB_WIDTH;i++) {
+      const row=i*CLUB_WIDTH;
+      if(clubs.readInt32LE(row+87)!==division.divisionRow)continue;
+      const squad=new Set<number>();
+      for(let j=0;j<50;j++) {
+        const ref=clubs.readInt32LE(row+215+j*4);
+        if(ref<0)continue;
+        if(squad.has(ref)||ref>=people||staff.readInt32LE(ref*STAFF_WIDTH)!==ref)unresolvedReferences++;
+        else squad.add(ref);
+      }
+      if(!squad.size)continue;
+      const values=[...squad].map(ref=>fitness.readUInt16LE(ref*FITNESS_WIDTH+8));
+      if(values.some(v=>v>10000))throw new Error('Unsupported condition table layout.');
+      all.push(...values);
+      found.push({club:nameText(clubs.subarray(row+4,row+55)),players:values.length,average:mean(values),lowest:Math.min(...values)/100});
+    }
+    const end=await file.stat();
+    if(start.size!==end.size||start.mtimeMs!==end.mtimeMs)throw new Error('Save changed during inspection.');
+    if(!found.length)throw new Error('The division has no players in this save.');
+    return {division:division.division,clubs:found.sort((a,b)=>b.average-a.average),players:all.length,average:mean(all),unresolvedReferences};
+  } finally {await file.close();}
 }

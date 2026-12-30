@@ -2,6 +2,16 @@
 
 Mais recente primeiro. Cada entrada diz o que foi feito, a prova, o que falta e o próximo passo.
 
+## 2026-12-30 — Comparação da condição física
+
+- **Feito:** `npm run bosman -- condition "<save>" "<divisão>"` mostra, só por leitura, a condição média e mínima de cada clube e se a regra `fitness_fix` está ligada. Comparação em [REGRAS-DE-CARREIRA.md](REGRAS-DE-CARREIRA.md). A regra continua desligada no perfil.
+- **Prova no jogo 0.9.0 (Linux):** um par de carreiras de julho de 2001 a 13 de agosto de 2002, com a mesma semente. Em julho de 2002, a condição média da Primeira Liga era de 74,7% sem a regra e 100% com ela; a meio de agosto, 99,1% e 100%. O ecrã do Arsenal confirma a leitura em julho de 2001 e em julho de 2002. O save foi reaberto e gravado com a regra mantida.
+- **Descoberta:** a pré-época apaga quase toda a diferença antes dos jogos a sério. Pela condição medida, o efeito é curto.
+- **Notas:** a semente passa-se num só argumento, com aspas: `"-seed 4242"`. Passada em dois argumentos, o arranque saiu diferente. Duas carreiras com a mesma semente e opções dão saves iguais em todos os bytes: serve de controlo.
+- **Falta:** a primavera dos países não selecionados; lesões e resultados; as restantes regras.
+- **Decisões do utilizador:** ligar ou não cada regra; uma correção real de competição, com fonte.
+- **Próximo passo:** comparar `managers_retire_later` ou `regen_fresh_skills` em várias épocas, com saves em cada verão. Começar por medir num save quantos treinadores se reformam por época; se for preciso mais tempo do que uma sessão, guardar só os números no diário.
+
 ## 2026-12-30 — Comparação dos dividendos
 
 - **Feito:** o comando `finances` diz agora também se a regra `no_dividends` está ligada em cada save. Comparação em [REGRAS-DE-CARREIRA.md](REGRAS-DE-CARREIRA.md). A regra continua desligada no perfil.

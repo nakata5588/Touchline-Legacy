@@ -45,7 +45,7 @@ Estado em 28 de dezembro de 2026, face à Bosman 0.9.0. A prova de cada via est�
 |---|---|---|---|---|---|---|---|---|
 | Planos por grupo e área | General, Fitness, Shooting, Skill, Tactics, Gk e dois livres | Nativo | 4 | 3 | 5 | B | B | — |
 | Treino de nova posição | Existe; há regra para evitar queixas | Nativo + Regra | 4 | 4 | 5 | B | B | — |
-| Condição e recuperação | Condição visível; regra `fitness_fix` | Regra | 4 | 4 | 5 | B | B | P1 |
+| Condição e recuperação | Condição visível; regra `fitness_fix`, [comparada](REGRAS-DE-CARREIRA.md) numa época | Regra | 4 | 4 | 5 | B | B | P1 |
 | Calendário semanal, carga, prevenção de lesões, preparação de jogos | Não existem | Autor | 3 | 4 | 3 | A | B | P3 |
 
 ## Scouting e mercado

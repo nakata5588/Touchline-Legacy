@@ -84,6 +84,33 @@ Dividendos de junho de 2002 na carreira sem a regra, em milhões de libras:
 
 **Limites:** é um só par e uma só época. As duas carreiras já eram diferentes a 17 de maio. Um clube saudita já tinha então pago dividendos numa delas, o que pode explicar a separação: **por confirmar**. Por isso, a prova é o dividendo de cada clube, e não a diferença de saldos entre as duas. Não sabemos como o jogo calcula o valor. Os totais vêm de um campo do save localizado por observação: coincide com o ecrã do Leeds, o único clube comparado.
 
+## Condição física nas férias (`fitness_fix`)
+
+**O que o jogo diz:** os jogadores não perdem condição na pausa entre épocas. Nos países não selecionados, também não a perdem na sua própria primavera. Contratos, transferências e lesões seguem as épocas do original.
+
+### Prova no jogo 0.9.0
+
+Um par de carreiras de férias, de 14 de julho de 2001 a 13 de agosto de 2002, em Linux, com a mesma base, as mesmas ligas (Inglaterra e Portugal) e a mesma semente. Como controlo, duas carreiras novas com a regra desligada deram saves iguais em todos os bytes.
+
+O ecrã do plantel do Arsenal, coluna **Cond.**, mostrava a 14 de julho de 2001 entre 85% e 89% sem a regra e 99% com ela.
+
+Condição média dos jogadores de cada divisão, sem → com a regra:
+
+| Divisão | 14 jul. 2001 | 17 ago. 2001 | 30 mai. 2002 | 10 jul. 2002 | 13 ago. 2002 |
+|---|---|---|---|---|---|
+| Premier League | 85,9 → 99,3 | 98,5 → 99,8 | 97,3 → 100 | 89,7 → 100 | 99,8 → 100 |
+| First Division | 85,5 → 99,3 | 99,2 → 99,9 | 97,3 → 99,9 | 89,0 → 100 | 100 → 99,9 |
+| Primeira Liga | 78,9 → 99,3 | 99,8 → 100 | 99,9 → 100 | 74,7 → 100 | 99,1 → 100 |
+| Segunda Liga | 78,5 → 99,3 | 99,8 → 100 | 100 → 99,9 | 73,7 → 100 | 99,1 → 99,9 |
+
+- **A diferença é grande em julho.** A 10 de julho de 2002, a condição média era de 75% na Primeira Liga e de 90% na Premier League. Com a regra, 100%.
+- **Quase desaparece antes dos jogos a sério.** A meio de agosto, as médias destas quatro divisões estavam entre 98,5% e 100% nas duas carreiras. A pré-época recupera os jogadores.
+- **O que muda para ti:** sem a regra, a pré-época serve para recuperar o plantel. Com ela, os jogadores chegam prontos aos primeiros jogos de preparação. É uma conclusão nossa.
+- **Atua logo no arranque.** O jogo simula os dias antes de 14 de julho, por isso as duas carreiras já nascem com lesões e notícias diferentes.
+- As verificações de tabelas do próprio jogo deram zero problemas. O save com a regra foi reaberto com ela desligada nas opções; gravado outra vez, manteve-a ligada.
+
+**Limites:** é um só par e pouco mais de uma época. Não medimos lesões, resultados nem jogos de preparação. O efeito na primavera dos países não selecionados fica **por confirmar**. As médias incluem reservas e jovens.
+
 ## Medir na tua carreira
 
 Só leitura; o save não muda.
@@ -104,6 +131,14 @@ O comando não lê a data do jogo: confirma-a tu, dentro do jogo. O nome do fich
 
 O leitor foi comparado com a memória do próprio jogo: saldos iguais em 80 clubes em 2001 e em 52 clubes em 2006. O total de salários vem do campo que o código publicado descreve; é maior do que a soma dos contratos principais.
 
+Para a condição física, clube a clube, com a média e o jogador mais baixo:
+
+```bash
+npm run bosman -- condition "<carreira.sav>" "Primeira Liga"
+```
+
+Diz também se a regra `fitness_fix` está ligada. O campo foi localizado por observação e coincide com o ecrã do Arsenal em julho de 2001 e em julho de 2002. Um jogador com lesão ligeira pode aparecer no jogo com menos: 90% no ecrã e 100% no save.
+
 ## Por comparar
 
-Regens (`regen_fixes`, `regen_fresh_skills`), estilo e reforma dos treinadores (`manager_style_fix`, `managers_retire_later`) e condição física (`fitness_fix`).
+Regens (`regen_fixes`, `regen_fresh_skills`) e estilo e reforma dos treinadores (`manager_style_fix`, `managers_retire_later`).

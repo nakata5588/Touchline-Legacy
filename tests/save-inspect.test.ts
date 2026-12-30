@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { inspectSave, readClubSquad, clubLabels, readDivisions, readFinances, compareFinances } from '../src/companion/save-inspect.ts';
+import { inspectSave, readClubSquad, clubLabels, readDivisions, readFinances, compareFinances, readCondition } from '../src/companion/save-inspect.ts';
 
 const headerSize=268012, entrySize=268;
 function season(year=2001,rules=1) {
@@ -141,6 +141,14 @@ test('historical rules reader distinguishes enabled, disabled, missing and unkno
         assert.deepEqual([report.noDividends,report.firstSeasonTickets,report.inflation],[flag===2?null:flag===1,false,false]);
       });
     }
+    rules[8+72]=0;
+    for(const flag of [0,1,2]) {
+      rules[8+61]=flag;
+      await withSave(fixture([['bosman_schema.dat',schema()],['bosman_rules.dat',rules]],version),async path=>{
+        const report=await inspectSave(path);
+        assert.deepEqual([report.fitnessFix,report.noDividends,report.inflation],[flag===2?null:flag===1,false,false]);
+      });
+    }
     for(const entries of [
       [['bosman_schema.dat',schema()]],
       [['bosman_schema.dat',future],['bosman_rules.dat',rules]],
@@ -148,7 +156,7 @@ test('historical rules reader distinguishes enabled, disabled, missing and unkno
     ] as [string,Buffer][][]) {
       await withSave(fixture(entries,version),async path=>{
         const report=await inspectSave(path);
-        assert.deepEqual([report.realRegens,report.inflation,report.firstSeasonTickets,report.noDividends],[null,null,null,null]);
+        assert.deepEqual([report.realRegens,report.inflation,report.firstSeasonTickets,report.noDividends,report.fitnessFix],[null,null,null,null,null]);
       });
     }
   }
@@ -236,4 +244,36 @@ test('compares the same clubs in two saves and lists the ones that cannot be mat
     assert.throws(()=>compareFinances(top,{...other,clubs:[other.clubs[0],other.clubs[0]]}),/Repeated club name/);
     assert.throws(()=>compareFinances({...top,clubs:[top.clubs[1]]},{...other,clubs:[other.clubs[1]]}),/no club in common/);
   }));
+});
+
+// One record per person, then other data that the reader must leave alone.
+function conditionEntries(values:number[]):[string,Buffer][] {
+  const staff=Buffer.alloc(values.length*110), fitness=Buffer.alloc(values.length*31+7,0xff);
+  values.forEach((value,i)=>{staff.writeInt32LE(i,i*110);fitness.writeUInt16LE(value,i*31+8);});
+  return [['staff.dat',staff],['injury.dat',fitness]];
+}
+function squads(lists:number[][]) {
+  return (clubs:Buffer)=>{
+    for(let i=0;i<4;i++)for(let j=0;j<50;j++)clubs.writeInt32LE(lists[i]?.[j]??-1,i*581+215+j*4);
+  };
+}
+test('reads the condition of one division, without changing the save',async()=>{
+  for(const version of [3,4]) {
+    const blob=divisionFixture(version,squads([[0,2,900],[1],[3]]),conditionEntries([8800,9925,8725,7000]));
+    await withSave(blob,async file=>{
+      assert.deepEqual(await readCondition(file,'top flight'),{division:'Top Flight',players:3,average:91.5,unresolvedReferences:1,
+        clubs:[{club:'Eastwick',players:1,average:99.3,lowest:99.25},{club:'Northmoor',players:2,average:87.6,lowest:87.25}]});
+      assert.equal((await readCondition(file,'Lower Flight')).average,70);
+      await assert.rejects(readCondition(file,'Quiet Flight'),/no players/);
+      await assert.rejects(readCondition(file,'Unknown'),/Division not found/);
+      assert.deepEqual(await readFile(file),blob);
+    });
+  }
+});
+test('refuses unknown condition layouts',async()=>{
+  const [staff,fitness]=conditionEntries([8800,10001]);
+  for(const entries of [[staff,fitness],[staff,['injury.dat',fitness[1].subarray(0,61)]],[['staff.dat',staff[1].subarray(1)],fitness]] as [string,Buffer][][])
+    await withSave(divisionFixture(3,squads([[0,1]]),entries),async file=>
+      assert.rejects(readCondition(file,'Top Flight'),/Unsupported condition table/));
+  await withSave(divisionFixture(3,squads([[0]]),[staff]),async file=>assert.rejects(readCondition(file,'Top Flight'),/injury.dat/));
 });
