@@ -10,7 +10,7 @@ type Member = { name: string; offset: number; size: number; storedSize: number }
 export type SaveInspection = {
   containerVersion: number; compression: 'stored' | 'compressed'; bytes: number;
   members: number; season: { startYear: number; changingRules: boolean } | null;
-  bosmanVersion: string | null; realRegens: boolean | null; inflation: boolean | null; firstSeasonTickets: boolean | null; noDividends: boolean | null; fitnessFix: boolean | null; managersRetireLater: boolean | null; managerStyleFix: boolean | null; presentData: string[]; warnings: string[];
+  bosmanVersion: string | null; realRegens: boolean | null; inflation: boolean | null; firstSeasonTickets: boolean | null; noDividends: boolean | null; fitnessFix: boolean | null; managersRetireLater: boolean | null; managerStyleFix: boolean | null; regenFreshSkills: boolean | null; presentData: string[]; warnings: string[];
 };
 
 async function readExact(file: FileHandle, offset: number, length: number): Promise<Buffer> {
@@ -106,7 +106,7 @@ export async function inspectSave(path: string): Promise<SaveInspection> {
     const {version,compressed,rows}=directory(await readExact(file,0,DIRECTORY_BYTES),before.size);
     const lookup=new Map(rows.map(row=>[row.name.toLowerCase(),row]));
     const out:SaveInspection={containerVersion:version,compression:compressed?'compressed':'stored',bytes:before.size,
-      members:rows.length,season:null,bosmanVersion:null,realRegens:null,inflation:null,firstSeasonTickets:null,noDividends:null,fitnessFix:null,managersRetireLater:null,managerStyleFix:null,presentData:[],warnings:[]};
+      members:rows.length,season:null,bosmanVersion:null,realRegens:null,inflation:null,firstSeasonTickets:null,noDividends:null,fitnessFix:null,managersRetireLater:null,managerStyleFix:null,regenFreshSkills:null,presentData:[],warnings:[]};
     for(const [name,label] of [['staff.dat','staff'],['player.dat','players'],['club.dat','clubs'],['club_comp.dat','competitions'],
       ['human_manager.dat','manager'],['fixtures_#.tmp.parts','fixtures (merged)'],['player stats history.tmp','player history']]) {
       if(lookup.has(name)) out.presentData.push(label);
@@ -143,6 +143,8 @@ export async function inspectSave(path: string): Promise<SaveInspection> {
           if(retireLater===0||retireLater===1)out.managersRetireLater=retireLater===1;
           const styleFix=bytes[8+90];
           if(styleFix===0||styleFix===1)out.managerStyleFix=styleFix===1;
+          const freshSkills=bytes[8+43];
+          if(freshSkills===0||freshSkills===1)out.regenFreshSkills=freshSkills===1;
         }
       } catch { /* Leave unrecognised data unknown. */ }
       if(out.realRegens===null)out.warnings.push('Unrecognised rule settings. Check Real Regens in the game.');
@@ -521,4 +523,78 @@ export async function readManagerStyles(path:string,name:string):Promise<Divisio
     return {division:division.division,managers:found.sort((a,b)=>a.club.localeCompare(b.club)),withoutManager,
       averages:{attacking:mean('attacking'),directness:mean('directness'),pressing:mean('pressing')}};
   } finally {await file.close();}
+}
+
+const PLAYER_WIDTH=70;
+const SKILL_FIELDS={anticipation:30,decisions:36,handling:42,reflexes:58} as const;
+export type SkillAverages = {players:number}&Record<keyof typeof SKILL_FIELDS,number|null>;
+export interface NewPlayers {
+  /** The people of the later save who are not in the first one. */
+  newPlayers:{goalkeepers:SkillAverages;outfield:SkillAverages};
+  /** Players of the first save born from this year on, to compare with. Null when the start year is unknown. */
+  youngsters:{bornFrom:number;goalkeepers:SkillAverages;outfield:SkillAverages}|null;
+  realPlayers:number|null;
+}
+/**
+ * Average Anticipation, Decisions, Handling and Reflexes of the players who came between two saves of one career.
+ * These are the numbers that the save holds, from about -128 to 127. The game works out the 1 to 20 of its screens from
+ * them and the ability of the player, so they compare groups and are not the figures of the profile.
+ * A newcomer takes the staff.dat record of somebody who left: another name and birth date in the same row.
+ * Field positions follow the commonly known player record; checked in 0.9.0 careers and against two profile screens.
+ */
+export async function readNewPlayers(firstPath:string,laterPath:string):Promise<NewPlayers> {
+  const unsupported=()=>new Error('Unsupported player table layout.');
+  const load=async(path:string)=>{
+    const season=(await inspectSave(path)).season;
+    const file=await open(path,'r');
+    try {
+      const start=await file.stat();
+      const {compressed,rows}=directory(await readExact(file,0,DIRECTORY_BYTES),start.size);
+      const lookup=new Map(rows.map(r=>[r.name.toLowerCase(),r]));
+      const staff=await selectedTable(file,lookup,'staff.dat',compressed), players=await selectedTable(file,lookup,'player.dat',compressed);
+      const real=lookup.has('bosman_real_players.dat')?await selectedTable(file,lookup,'bosman_real_players.dat',compressed,MAX_METADATA):null;
+      if(!staff.length||staff.length%STAFF_WIDTH!==0||players.length%PLAYER_WIDTH!==0)throw unsupported();
+      const end=await file.stat();
+      if(start.size!==end.size||start.mtimeMs!==end.mtimeMs)throw new Error('Save changed during inspection.');
+      // Header seen in two careers: version, length and then how many real players came in.
+      const realPlayers=real&&real.length>=16&&real.readUInt32LE(0)===1&&real.readUInt32LE(4)===real.length?real.readUInt32LE(8):null;
+      return {season,staff,players,realPlayers};
+    } finally {await file.close();}
+  };
+  const first=await load(firstPath), later=await load(laterPath);
+  if(first.season&&later.season&&first.season.startYear!==later.season.startYear||first.staff.length>later.staff.length||
+    (first.realPlayers??0)>(later.realPlayers??Infinity))
+    throw new Error('The two saves are not of the same career, or are in the wrong order.');
+  const playerRow=(save:typeof first,person:number)=>{
+    if(save.staff.readInt32LE(person)!==person/STAFF_WIDTH)throw unsupported();
+    const ref=save.staff.readInt32LE(person+97);
+    if(ref===-1)return null;
+    const row=ref*PLAYER_WIDTH;
+    if(ref<0||row>=save.players.length||save.players.readInt32LE(row)!==ref)throw unsupported();
+    return row;
+  };
+  const summary=(save:typeof first,rows:number[])=>{
+    const group=(goalkeepers:boolean):SkillAverages=>{
+      const chosen=rows.filter(row=>(save.players[row+15]>=15)===goalkeepers);
+      const mean=(offset:number)=>chosen.length?Math.round(chosen.reduce((a,row)=>a+save.players.readInt8(row+offset),0)/chosen.length*10)/10:null;
+      return {players:chosen.length,anticipation:mean(SKILL_FIELDS.anticipation),decisions:mean(SKILL_FIELDS.decisions),
+        handling:mean(SKILL_FIELDS.handling),reflexes:mean(SKILL_FIELDS.reflexes)};
+    };
+    return {goalkeepers:group(true),outfield:group(false)};
+  };
+  const came:number[]=[];
+  let stayed=0;
+  for(let person=0;person<later.staff.length;person+=STAFF_WIDTH) {
+    const row=playerRow(later,person);
+    // Three name references and the birth date.
+    if(person<first.staff.length&&first.staff.subarray(person+4,person+24).equals(later.staff.subarray(person+4,person+24)))stayed++;
+    else if(row!==null)came.push(row);
+  }
+  if(!stayed)throw new Error('The two saves are not of the same career: they have nobody in common.');
+  const young:number[]=[], bornFrom=first.season?first.season.startYear-20:null;
+  if(bornFrom!==null)for(let person=0;person<first.staff.length;person+=STAFF_WIDTH) {
+    const row=playerRow(first,person);
+    if(row!==null&&first.staff.readUInt16LE(person+18)>=bornFrom)young.push(row);
+  }
+  return {newPlayers:summary(later,came),youngsters:bornFrom===null?null:{bornFrom,...summary(first,young)},realPlayers:later.realPlayers};
 }

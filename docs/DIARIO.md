@@ -2,6 +2,16 @@
 
 Mais recente primeiro. Cada entrada diz o que foi feito, a prova, o que falta e o próximo passo.
 
+## 2026-12-30 — Comparação das capacidades dos jogadores novos
+
+- **Feito:** `npm run bosman -- newcomers "<primeiro save>" "<save mais recente>"` mostra, só por leitura, a Antecipação, a Decisão, o Jogo de mãos e os Reflexos médios de quem entrou entre dois saves, e se a regra `regen_fresh_skills` está ligada. Comparação em [REGRAS-DE-CARREIRA.md](REGRAS-DE-CARREIRA.md). A regra continua desligada no perfil.
+- **Prova no jogo 0.9.0 (Linux):** um par de carreiras de julho de 2001 a 24 de julho de 2003, com a mesma semente. Nos guarda-redes inventados, sem → com a regra: Jogo de mãos 18,4 → 2,3 e Reflexos -11,6 → 3,8 (valores internos; os jovens de 2001 tinham -0,8 e 0,4). Nos jogadores de campo, a Antecipação passou de -38,0 para -27,8. Dois perfis do jogo confirmam os campos. Zero problemas nas tabelas; save reaberto e gravado com a regra mantida.
+- **Descoberta:** a regra só toca nos jogadores inventados. Os reais, dos Real Regens, ficam iguais. O save guarda quantos reais já entraram: 245 e 251 nesta prova.
+- **Notas:** uma época demorou cerca de 9 minutos, com ecrã e duas carreiras ao mesmo tempo. O treinador de teste perdeu o clube na carreira com a regra; o save foi gravado com um nome escrito à mão.
+- **Falta:** várias gerações, para ver se o afastamento cresce; um segundo par; `regen_fixes`.
+- **Decisões do utilizador:** ligar ou não cada regra; uma correção real de competição, com fonte.
+- **Próximo passo:** comparar `regen_fixes`, a última comparação que não depende do utilizador: medir o Posicionamento dos jogadores novos, os clubes com 45 jogadores ou mais e as idades. Depois disso só restam itens que dependem do utilizador ou do autor da Bosman, e a tarefa agendada deve parar.
+
 ## 2026-12-30 — Comparação do estilo dos treinadores
 
 - **Feito:** `npm run bosman -- styles "<save>" "<divisão>"` mostra, só por leitura, o ataque, o jogo direto e a pressão do treinador de cada clube e se a regra `manager_style_fix` está ligada. Comparação em [REGRAS-DE-CARREIRA.md](REGRAS-DE-CARREIRA.md). A regra continua desligada no perfil.

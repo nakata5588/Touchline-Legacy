@@ -165,6 +165,37 @@ Dois treinadores vistos no ecrã de perfil do jogo:
 
 **Limites:** é um só par e um só ano. As contratações diferem entre as duas carreiras, por isso não comparámos resultados nem táticas em jogo. Não medimos os antigos jogadores que se tornam treinadores.
 
+## Capacidades dos jogadores novos (`regen_fresh_skills`)
+
+**O que o jogo diz:** um jogador novo recebe a Antecipação e a Decisão que um jogo novo daria à sua idade; um guarda-redes recebe também os Reflexos e o Jogo de mãos (Handling). Sem a regra, estes valores vão-se afastando a cada geração.
+
+### Prova no jogo 0.9.0
+
+Um par de carreiras de férias, de 14 de julho de 2001 a 24 de julho de 2003, em Linux, com a mesma base, as mesmas ligas (Inglaterra e Portugal) e a mesma semente. No arranque, os saves só diferiam no dado da regra e em dois bytes de um ficheiro geral; jogadores e capacidades eram iguais.
+
+Em dois anos entraram perto de 890 jogadores em cada carreira: cerca de 645 inventados pelo jogo e 250 reais, dos Real Regens. A tabela mostra a média dos **inventados**, em valores internos do save. Vão de cerca de -128 a 127 e não são os números de 1 a 20 do ecrã.
+
+| Grupo | Capacidade | Sem a regra | Com a regra | Jovens de 2001 |
+|---|---|---|---|---|
+| Guarda-redes (41 e 40) | Antecipação | -0,3 | -10,5 | -18,3 |
+| Guarda-redes | Decisão | -6,7 | -18,1 | -16,4 |
+| Guarda-redes | Jogo de mãos | 18,4 | 2,3 | -0,8 |
+| Guarda-redes | Reflexos | -11,6 | 3,8 | 0,4 |
+| Jogadores de campo (606 e 604) | Antecipação | -38,0 | -27,8 | -31,2 |
+| Jogadores de campo | Decisão | -31,6 | -26,8 | -32,5 |
+
+"Jovens de 2001" são os jogadores nascidos a partir de 1981 no save de partida.
+
+- **O efeito maior é nos guarda-redes.** Sem a regra, os inventados nascem com melhores mãos e piores reflexos do que os jovens de 2001. Com ela, ficam perto deles.
+- **Nos jogadores de campo, sobe sobretudo a Antecipação.** Na Decisão a diferença é pequena, e a carreira sem a regra até ficou mais perto dos jovens de 2001.
+- **Os jogadores reais não mudam.** As médias deles são quase iguais nas duas carreiras. Com os Real Regens ligados, a regra só toca nos inventados.
+- **O resto não mudou.** A Marcação e o Posicionamento, que a regra não promete alterar, ficaram praticamente iguais.
+- **Quanto se nota no ecrã:** no perfil de Moritz Volz, -28 aparece como 10 e -8 como 12. Uma diferença de 10 vale perto de 1 ponto nesse jogador. É uma estimativa nossa, a partir de um só perfil.
+- **O que isto quer dizer para a escolha:** numa carreira muito longa, a regra deve manter os guarda-redes novos mais parecidos com os de 2001. É uma conclusão nossa. Em dois anos não se vê um afastamento a crescer: isso fica **por confirmar**.
+- As verificações de tabelas do próprio jogo deram zero problemas. O save com a regra foi reaberto com ela desligada nas opções; gravado outra vez, manteve-a ligada.
+
+**Limites:** é um só par e dois anos, uma só geração de jogadores. São poucos guarda-redes; as médias deles podem variar 2 a 3 unidades por acaso. Os jogadores continuam a evoluir depois de entrarem, por isso parte dos valores já não é a de entrada. A separação entre reais e inventados foi feita só para esta análise, por apelido e data de nascimento, com a lista do jogo instalado; o total de reais bate certo com a contagem do save nas duas carreiras.
+
 ## Medir na tua carreira
 
 Só leitura; o save não muda.
@@ -209,6 +240,14 @@ npm run bosman -- styles "<carreira.sav>" "Primeira Liga"
 
 Diz também se a regra `manager_style_fix` está ligada. O perfil no jogo só mostra uma frase, por isso os números **revelam informação escondida**. Os campos foram localizados por observação e batem certo com as frases dos dois treinadores acima, nas duas carreiras. Um clube sem treinador do computador, como o teu, aparece à parte.
 
+Para as capacidades dos jogadores que entraram entre dois saves da mesma carreira, do mais antigo para o mais recente:
+
+```bash
+npm run bosman -- newcomers "<primeiro.sav>" "<mais recente.sav>"
+```
+
+Mostra as médias dos guarda-redes e dos jogadores de campo novos, ao lado dos jovens do primeiro save, e diz se a regra `regen_fresh_skills` está ligada. Junta jogadores reais e inventados; diz só quantos reais entraram desde o início da carreira. As posições dos campos são as do registo de jogador conhecido do jogo original e batem certo com os perfis de Moritz Volz e David Seaman no jogo.
+
 ## Por comparar
 
-Regens (`regen_fixes`, `regen_fresh_skills`).
+Regens: falta `regen_fixes`.

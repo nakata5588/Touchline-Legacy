@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { inspectSave, readClubSquad, clubLabels, readDivisions, readFinances, compareFinances, readCondition, readRetirements, readManagerStyles } from '../src/companion/save-inspect.ts';
+import { inspectSave, readClubSquad, clubLabels, readDivisions, readFinances, compareFinances, readCondition, readRetirements, readManagerStyles, readNewPlayers } from '../src/companion/save-inspect.ts';
 
 const headerSize=268012, entrySize=268;
 function season(year=2001,rules=1) {
@@ -165,6 +165,14 @@ test('historical rules reader distinguishes enabled, disabled, missing and unkno
         assert.deepEqual([report.managerStyleFix,report.managersRetireLater],[flag===2?null:flag===1,false]);
       });
     }
+    rules[8+90]=0;
+    for(const flag of [0,1,2]) {
+      rules[8+43]=flag;
+      await withSave(fixture([['bosman_schema.dat',schema()],['bosman_rules.dat',rules]],version),async path=>{
+        const report=await inspectSave(path);
+        assert.deepEqual([report.regenFreshSkills,report.managerStyleFix,report.realRegens],[flag===2?null:flag===1,false,true]);
+      });
+    }
     for(const entries of [
       [['bosman_schema.dat',schema()]],
       [['bosman_schema.dat',future],['bosman_rules.dat',rules]],
@@ -172,7 +180,7 @@ test('historical rules reader distinguishes enabled, disabled, missing and unkno
     ] as [string,Buffer][][]) {
       await withSave(fixture(entries,version),async path=>{
         const report=await inspectSave(path);
-        assert.deepEqual([report.realRegens,report.inflation,report.firstSeasonTickets,report.noDividends,report.fitnessFix,report.managersRetireLater,report.managerStyleFix],[null,null,null,null,null,null,null]);
+        assert.deepEqual([report.realRegens,report.inflation,report.firstSeasonTickets,report.noDividends,report.fitnessFix,report.managersRetireLater,report.managerStyleFix,report.regenFreshSkills],[null,null,null,null,null,null,null,null]);
       });
     }
   }
@@ -380,4 +388,53 @@ test('refuses unknown manager layouts',async()=>{
     (s:Buffer)=>s.writeInt32LE(7,0),(_:Buffer,a:Buffer)=>a.writeInt32LE(1,2*68),(_:Buffer,a:Buffer)=>{a[2*68+31]=21;},(_:Buffer,a:Buffer)=>{a[2*68+14]=0;}])
     await withSave(styleFixture(3,change),async file=>assert.rejects(readManagerStyles(file,'Top Flight'),/Unsupported manager table/));
   await withSave(divisionFixture(3),async file=>assert.rejects(readManagerStyles(file,'Top Flight'),/staff.dat/));
+});
+
+// Each person: name reference, year of birth, player record or -1. Each player: goalkeeping, then the four skills.
+type Person=[number,number,number];
+function newcomerFixture(version:number,people:Person[],skills:number[][],real?:number,startYear=2001,change?:(staff:Buffer,players:Buffer)=>void) {
+  const staff=Buffer.alloc(people.length*110), players=Buffer.alloc(skills.length*70), log=Buffer.alloc(24);
+  people.forEach(([name,year,ref],i)=>{
+    staff.writeInt32LE(i,i*110);staff.writeInt32LE(name,i*110+4);staff.writeUInt16LE(year,i*110+18);staff.writeInt32LE(ref,i*110+97);
+  });
+  skills.forEach((values,i)=>{
+    players.writeInt32LE(i,i*70);players[i*70+15]=values[0];
+    [30,36,42,58].forEach((at,j)=>players.writeInt8(values[j+1],i*70+at));
+  });
+  change?.(staff,players);
+  [1,24,real??0].forEach((v,i)=>log.writeUInt32LE(v,i*4));
+  return fixture([['bosman_season.dat',season(startYear)],['staff.dat',staff],['player.dat',players],...(real===undefined?[]:[['bosman_real_players.dat',log] as [string,Buffer]])],version);
+}
+const firstPeople:Person[]=[[1,1980,0],[2,1984,1],[3,1985,2],[4,1950,-1]];
+const firstSkills=[[1,90,90,90,90],[1,-30,-40,-120,-20],[20,-10,-12,5,8]];
+// The first person gives way to an outfield player, the last one to a coach, and a goalkeeper takes a new row.
+const laterPeople:Person[]=[[9,1986,0],[2,1984,1],[3,1985,2],[8,1960,-1],[7,1986,3],[6,1985,4]];
+const laterSkills=[[2,-50,-45,-125,-31],[1,-28,-40,-120,-20],[20,-10,-12,5,8],[19,-3,-6,9,-5],[0,-21,-20,-120,-30]];
+test('averages the skills of the players who came between two saves, without changing them',async()=>{
+  for(const version of [3,4]) {
+    const before=newcomerFixture(version,firstPeople,firstSkills), after=newcomerFixture(version,laterPeople,laterSkills,1);
+    await withSave(before,first=>withSave(after,async later=>{
+      assert.deepEqual(await readNewPlayers(first,later),{realPlayers:1,
+        newPlayers:{goalkeepers:{players:1,anticipation:-3,decisions:-6,handling:9,reflexes:-5},
+          outfield:{players:2,anticipation:-35.5,decisions:-32.5,handling:-122.5,reflexes:-30.5}},
+        youngsters:{bornFrom:1981,goalkeepers:{players:1,anticipation:-10,decisions:-12,handling:5,reflexes:8},
+          outfield:{players:1,anticipation:-30,decisions:-40,handling:-120,reflexes:-20}}});
+      assert.deepEqual([await readFile(first),await readFile(later)],[before,after]);
+      await assert.rejects(readNewPlayers(later,first),/same career/);
+      // Nobody came: no averages are invented.
+      const none={players:0,anticipation:null,decisions:null,handling:null,reflexes:null};
+      assert.deepEqual((await readNewPlayers(first,first)).newPlayers,{goalkeepers:none,outfield:none});
+    }));
+  }
+});
+test('refuses saves of different careers and unknown player layouts',async()=>{
+  const strangers=firstPeople.map(([name,year,ref]):Person=>[name+50,year,ref]);
+  const first=newcomerFixture(3,firstPeople,firstSkills,2);
+  for(const [blob,message] of [[newcomerFixture(3,laterPeople,laterSkills,2,2002),/same career/],[newcomerFixture(3,strangers,firstSkills,2),/nobody in common/],
+    [newcomerFixture(3,laterPeople,laterSkills,1),/same career/],
+    [newcomerFixture(3,laterPeople,laterSkills,2,2001,s=>s.writeInt32LE(5,97)),/Unsupported player table/],
+    [newcomerFixture(3,laterPeople,laterSkills,2,2001,s=>s.writeInt32LE(7,110)),/Unsupported player table/],
+    [newcomerFixture(3,laterPeople,laterSkills,2,2001,(_,p)=>p.writeInt32LE(3,70)),/Unsupported player table/],
+    [fixture([['bosman_season.dat',season()]]),/staff.dat/]] as [Buffer,RegExp][])
+    await withSave(first,a=>withSave(blob,async b=>assert.rejects(readNewPlayers(a,b),message)));
 });

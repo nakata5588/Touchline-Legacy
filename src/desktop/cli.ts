@@ -1,12 +1,12 @@
 import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
-import { inspectSave, readClubSquad, readDivisions, readFinances, compareFinances, readCondition, readRetirements, readManagerStyles } from '../companion/save-inspect.ts';
+import { inspectSave, readClubSquad, readDivisions, readFinances, compareFinances, readCondition, readRetirements, readManagerStyles, readNewPlayers } from '../companion/save-inspect.ts';
 import { validateHistoryPack, dueEvents } from '../companion/history.ts';
 import { inventorySaveFolder, launchExistingGame, saveFolder } from './bosman.ts';
 
 async function main() {
   const [command, argument, ...rest] = process.argv.slice(2);
-  if (!['timeline','squad','divisions','finances','condition','styles'].includes(command??'') && rest.length) throw new Error('Paths containing spaces must be quoted.');
+  if (!['timeline','squad','divisions','finances','condition','styles','newcomers'].includes(command??'') && rest.length) throw new Error('Paths containing spaces must be quoted.');
   if (command === 'launch') {
     if (!argument) throw new Error('Specify the executable path of your existing installation.');
     const game = await launchExistingGame(argument);
@@ -86,6 +86,17 @@ async function main() {
     console.table([...report.managers.map(m=>({...m,manager:m.manager??'not resolved'})),{club:'Average',manager:'',...report.averages}]);
     if(report.withoutManager.length)console.log('No computer manager: '+report.withoutManager.join(', '));
     console.log('Read-only: styles from 1 to 20, as the save holds them. This command does not read the in-game date.');
+  } else if (command === 'newcomers') {
+    if(!argument || rest.length!==1) throw new Error('Specify the first and the later save of the same career, each in quotes.');
+    const report=await readNewPlayers(argument,rest[0]);
+    const {regenFreshSkills}=await inspectSave(rest[0]);
+    console.log('Players who came between the two saves; fresh skills rule: '+(regenFreshSkills===null?'not confirmed':regenFreshSkills?'on':'off'));
+    const {newPlayers,youngsters}=report;
+    console.table([{group:'New goalkeepers',...newPlayers.goalkeepers},{group:'New outfield players',...newPlayers.outfield},
+      ...(youngsters?[{group:'First save, goalkeepers born from '+youngsters.bornFrom,...youngsters.goalkeepers},
+        {group:'First save, outfield born from '+youngsters.bornFrom,...youngsters.outfield}]:[])]);
+    if(report.realPlayers!==null)console.log('Real players who came in since the career began, as the later save counts them: '+report.realPlayers);
+    console.log('Read-only: averages of the numbers that the save holds, about -128 to 127. They are not the 1 to 20 of the profile screen, which also depends on ability.');
   } else if (command === 'timeline') {
     if(!argument || rest.length!==2) throw new Error('Pass the timeline JSON path, previous date and snapshot date (YYYY-MM-DD).');
     const pack=validateHistoryPack(JSON.parse(await readFile(argument,'utf8')));
@@ -102,6 +113,7 @@ async function main() {
       'npm run bosman -- condition "<career.sav>" "<division name>"\n' +
       'npm run bosman -- retirements "<career.sav>"\n' +
       'npm run bosman -- styles "<career.sav>" "<division name>"\n' +
+      'npm run bosman -- newcomers "<first.sav>" "<later.sav>"\n' +
       'npm run bosman -- timeline "<timeline.json>" YYYY-MM-DD YYYY-MM-DD');
   } else {
     throw new Error('Unknown command. Run npm run bosman -- help.');
