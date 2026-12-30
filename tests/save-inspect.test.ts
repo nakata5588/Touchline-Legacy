@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { inspectSave, readClubSquad, clubLabels } from '../src/companion/save-inspect.ts';
+import { inspectSave, readClubSquad, clubLabels, readDivisions } from '../src/companion/save-inspect.ts';
 
 const headerSize=268012, entrySize=268;
 function season(year=2001,rules=1) {
@@ -126,4 +126,44 @@ test('historical rules reader distinguishes enabled, disabled, missing and unkno
       await withSave(fixture(entries,version),async path=>assert.equal((await inspectSave(path)).realRegens,null));
     }
   }
+});
+
+function divisionFixture(version:number,change?:(clubs:Buffer,comps:Buffer)=>void) {
+  const comps=Buffer.alloc(3*107), clubs=Buffer.alloc(4*581);
+  ['Top Flight','Lower Flight','Quiet Flight'].forEach((name,i)=>{comps.writeInt32LE(i,i*107);comps.write(name,i*107+4,'latin1');});
+  // name, division now, division the season before
+  ([['Northmoor',0,0],['Eastwick',0,1],['Southbay',1,0],['Westfold',2,2]] as const).forEach(([name,now,before],i)=>{
+    const row=i*581;
+    clubs.writeInt32LE(i,row);clubs.write(name,row+4,'latin1');clubs.writeInt32LE(now,row+87);clubs.writeInt32LE(before,row+91);
+  });
+  change?.(clubs,comps);
+  return fixture([['club.dat',clubs],['club_comp.dat',comps]],version);
+}
+test('reads divisions with the clubs that came and went, without changing the save',async()=>{
+  for(const version of [3,4]) {
+    const blob=divisionFixture(version);
+    await withSave(blob,async file=>{
+      const [top,lower,...others]=await readDivisions(file);
+      assert.deepEqual(others,[]);
+      assert.deepEqual(top,{division:'Top Flight',divisionRow:0,clubs:['Northmoor','Eastwick'],
+        joined:[{club:'Eastwick',from:'Lower Flight'}],left:[{club:'Southbay',to:'Lower Flight'}]});
+      assert.deepEqual(lower.clubs,['Southbay']);
+      const quiet=await readDivisions(file,'quiet flight');
+      assert.equal(quiet.length,1);
+      assert.deepEqual([quiet[0].clubs,quiet[0].joined,quiet[0].left],[['Westfold'],[],[]]);
+      await assert.rejects(readDivisions(file,'Unknown'),/Division not found/);
+      await assert.rejects(readDivisions(file,' '),/exact division name/);
+      assert.deepEqual(await readFile(file),blob);
+    });
+  }
+});
+test('reports clubs without a division and refuses unknown division layouts',async()=>{
+  await withSave(divisionFixture(3,clubs=>{clubs.writeInt32LE(-1,2*581+87);clubs.writeInt32LE(-1,581+91);}),async file=>{
+    const [top]=await readDivisions(file,'Top Flight');
+    assert.deepEqual([top.joined,top.left],[[{club:'Eastwick',from:null}],[{club:'Southbay',to:null}]]);
+    assert.deepEqual(await readDivisions(file),[]);
+  });
+  for(const change of [(c:Buffer)=>c.writeInt32LE(3,87),(c:Buffer)=>c.writeInt32LE(-2,91),(c:Buffer)=>c.writeInt32LE(9,581),
+    (_:Buffer,d:Buffer)=>d.writeInt32LE(9,107)])
+    await withSave(divisionFixture(3,change),async file=>assert.rejects(readDivisions(file),/Unsupported division table/));
 });

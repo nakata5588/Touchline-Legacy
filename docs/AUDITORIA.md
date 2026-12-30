@@ -39,7 +39,8 @@ Notas:
 
 - Os ecrãs Save Game e Restore mostram a pasta de instalação em **Directory**. É só a etiqueta: o ficheiro vai para a pasta do perfil. Confirma com **Open folder**.
 - O treinador de teste ficou sem clube durante as férias. Não é uma falha do perfil.
-- Ficam por testar: várias épocas seguidas, o teu Codespace e o Windows.
+- Várias épocas seguidas: testadas a 30 de dezembro, de 2001/02 a março de 2008. Ver [Corrigir competições](CORRIGIR-COMPETICOES.md#teste-longo-200102-a-março-de-2008).
+- Ficam por testar: o teu Codespace e o Windows.
 
 ## 3. Mecanismos de extensão suportados
 

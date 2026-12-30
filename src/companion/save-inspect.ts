@@ -237,3 +237,48 @@ export async function clubLabels(path:string):Promise<string[]> {
     return names;
   } finally {await file.close();}
 }
+
+const COMP_WIDTH=107;
+export interface DivisionMoves {
+  division:string;divisionRow:number;clubs:string[];
+  /** Compared with the division that the save itself holds for the season before. */
+  joined:{club:string;from:string|null}[];left:{club:string;to:string|null}[];
+}
+/**
+ * Each division's clubs now, and who came and went at the last change of season. The save keeps both the
+ * division and the one before it in the club record. Offsets checked against actual 0.9.0 careers.
+ * With a name, only divisions with that exact name; otherwise only those with
+ * a club that moved between two divisions. Clubs of leagues that are not running have none recorded for the season before.
+ */
+export async function readDivisions(path:string,name?:string):Promise<DivisionMoves[]> {
+  if(name!==undefined&&!name.trim())throw new Error('Specify an exact division name.');
+  const file=await open(path,'r');
+  try {
+    const start=await file.stat();
+    if(!start.isFile()||start.size<DIRECTORY_BYTES)throw new Error('Not a complete save container.');
+    const {compressed,rows}=directory(await readExact(file,0,DIRECTORY_BYTES),start.size);
+    const lookup=new Map(rows.map(r=>[r.name.toLowerCase(),r]));
+    const clubs=await selectedTable(file,lookup,'club.dat',compressed), comps=await selectedTable(file,lookup,'club_comp.dat',compressed);
+    if(clubs.length%CLUB_WIDTH!==0||comps.length%COMP_WIDTH!==0)throw new Error('Unsupported division table layout.');
+    const names:string[]=[];
+    for(let i=0;i<comps.length/COMP_WIDTH;i++) {
+      if(comps.readInt32LE(i*COMP_WIDTH)!==i)throw new Error('Unsupported division table layout.');
+      names.push(nameText(comps.subarray(i*COMP_WIDTH+4,i*COMP_WIDTH+55)));
+    }
+    const all=names.map((division,divisionRow):DivisionMoves=>({division,divisionRow,clubs:[],joined:[],left:[]}));
+    for(let i=0;i<clubs.length/CLUB_WIDTH;i++) {
+      const row=i*CLUB_WIDTH, now=clubs.readInt32LE(row+87), before=clubs.readInt32LE(row+91);
+      if(clubs.readInt32LE(row)!==i||[now,before].some(d=>d<-1||d>=names.length))throw new Error('Unsupported division table layout.');
+      const club=nameText(clubs.subarray(row+4,row+55));
+      if(now>=0)all[now].clubs.push(club);
+      if(now===before)continue;
+      if(now>=0)all[now].joined.push({club,from:names[before]??null});
+      if(before>=0)all[before].left.push({club,to:names[now]??null});
+    }
+    const end=await file.stat();
+    if(start.size!==end.size||start.mtimeMs!==end.mtimeMs)throw new Error('Save changed during inspection.');
+    const found=all.filter(d=>name===undefined?d.joined.some(c=>c.from!==null)||d.left.some(c=>c.to!==null):normalized(d.division)===normalized(name));
+    if(name!==undefined&&!found.length)throw new Error('Division not found; supply its full in-game name.');
+    return found;
+  } finally {await file.close();}
+}

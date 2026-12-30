@@ -12,6 +12,7 @@ Revisto em 30 de dezembro de 2026, depois da [auditoria](AUDITORIA.md). Priorida
 | T4 | Vistas modernas nativas no perfil | Jogo 0.9.0 e testes automáticos |
 | T5 | [Importação de jogadores](IMPORTAR-JOGADORES.md) para uma base de dados própria | Dois jogadores fictícios numa carreira nova 0.9.0 |
 | T6 | [Correções de competições](CORRIGIR-COMPETICOES.md) com `formats.tsv` | Regra fictícia em Portugal: verificador nativo sem falhas e uma época completa no jogo 0.9.0 |
+| T7 | [Teste longo](CORRIGIR-COMPETICOES.md#teste-longo-200102-a-março-de-2008) sem regras opcionais e leitura das subidas e descidas num save | Uma carreira 0.9.0 de 2001/02 a março de 2008, sem erros nas tabelas; fim da correção confirmado |
 
 ## A seguir, sem alterar o motor
 
@@ -21,7 +22,7 @@ Revisto em 30 de dezembro de 2026, depois da [auditoria](AUDITORIA.md). Priorida
 | 2 | Regras de carreira longa: inflação, regens, forma, lugares anuais | Escolha tua das regras | Comparação de várias épocas com e sem as regras |
 | 3 | Ligar o catálogo da outra frente ao pacote de importação | Posições, lados e país com o nome do jogo em cada registo | Um registo real autorizado passa a verificação sem ajustes à mão |
 | 4 | Primeira correção real de uma competição | Um erro confirmado nas regras do jogo, com fonte | Mesma prova da T6, com a fonte no pacote |
-| 5 | Teste longo de 10 épocas | 2 | Sem erros; reformas, entradas e plantéis dentro do esperado |
+| 5 | Teste longo de 10 épocas com as regras escolhidas | 2 | Sem erros; reformas, entradas e plantéis dentro do esperado |
 
 ## Depende do autor da Bosman
 

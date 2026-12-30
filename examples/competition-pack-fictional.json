@@ -8,6 +8,7 @@
   "authorisation": {"basis": "original", "note": "Regra inventada para testar a importação. Não descreve a realidade."},
   "corrections": [
     {"competition": "por_prm", "from": 2001, "to": 2003, "changes": {"down": 2, "bench": 5}, "source": "Fictício"},
+    {"competition": "por_prm", "from": 2004, "to": 2018, "changes": {"bench": 7}, "source": "Fictício: repõe o banco de sete"},
     {"competition": "por_second", "from": 2001, "to": 2003, "changes": {"up": 2}, "source": "Fictício"}
   ]
 }

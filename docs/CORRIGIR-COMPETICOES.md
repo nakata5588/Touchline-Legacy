@@ -32,6 +32,7 @@ Vê [o exemplo fictício](../examples/competition-pack-fictional.json).
 ## Limites
 
 - **Play-offs futuros.** Uma liga corrigida mantém para sempre a estrutura da época de início. Em Portugal, perde os play-offs que o jogo aplicaria a partir de 2013/14. O programa avisa e só continua com `"keepStructure": true`.
+- **Fim de uma correção.** Se a tabela do jogo não tem valor para a época seguinte, o jogo mantém o valor corrigido para sempre. Acontece com o banco da Primeira Liga até 2018/19. O programa recusa esse pacote e pede uma segunda correção com o valor a repor, como no exemplo.
 - **Divisões ligadas.** Se mudas as descidas de uma divisão, muda também as subidas da de baixo. O programa não verifica esse equilíbrio.
 - Cada liga tem um máximo de clubes; a Primeira Liga aceita 18.
 - Não cria competições nem muda calendários, sorteios ou regras de estrangeiros.
@@ -49,4 +50,19 @@ Pacote fictício, carreira nova 2001/02 no Benfica, em Linux:
 
 Depois de uma época completa, desceram dois clubes, subiram dois e as duas ligas começaram 2002/03 com 18 clubes. Gravada e reaberta sem o `formats.tsv` na pasta, a carreira manteve a correção.
 
-**Por confirmar:** o fim da correção em 2004/05, as épocas depois de 2013/14, mudar o número de clubes e as opções `--sobre` e Windows dentro do jogo.
+### Teste longo, 2001/02 a março de 2008
+
+A mesma carreira seguiu de férias por seis passagens de época, sem regras opcionais. As trocas foram lidas nos saves com `npm run bosman -- divisions`.
+
+| Fim da época | Descem / sobem | Clubes na época seguinte |
+|---|---|---|
+| 2002/03, com correção | 2 / 2 | 18 |
+| 2003/04, com correção | 2 / 2 | 18 |
+| 2004/05, correção acabada | 3 / 3 | 18 |
+| 2006/07, regra do jogo | 2 / 2 | 16 |
+
+- As verificações de tabelas do próprio jogo deram zero problemas em todas as épocas. O save de 2008 foi reaberto.
+- O banco ficou em 5 depois de 2003/04, porque a tabela não tinha valor para repor. Noutra carreira, com a segunda correção para 7 a partir de 2002/03, o registo do jogo deixou de mostrar a troca de 7 para 5 e as descidas voltaram a 3.
+- A passagem de 18 para 16 clubes em 2006 é a do jogo, não uma correção nossa.
+
+**Por confirmar:** as épocas depois de 2013/14, uma correção ao número de clubes e as opções `--sobre` e Windows dentro do jogo.

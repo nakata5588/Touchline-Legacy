@@ -1,12 +1,12 @@
 import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
-import { inspectSave, readClubSquad } from '../companion/save-inspect.ts';
+import { inspectSave, readClubSquad, readDivisions } from '../companion/save-inspect.ts';
 import { validateHistoryPack, dueEvents } from '../companion/history.ts';
 import { inventorySaveFolder, launchExistingGame, saveFolder } from './bosman.ts';
 
 async function main() {
   const [command, argument, ...rest] = process.argv.slice(2);
-  if (!['timeline','squad'].includes(command??'') && rest.length) throw new Error('Paths containing spaces must be quoted.');
+  if (!['timeline','squad','divisions'].includes(command??'') && rest.length) throw new Error('Paths containing spaces must be quoted.');
   if (command === 'launch') {
     if (!argument) throw new Error('Specify the executable path of your existing installation.');
     const game = await launchExistingGame(argument);
@@ -31,6 +31,14 @@ async function main() {
     console.log(result.club+' — '+result.players.length+' resolved roster names');
     console.table(result.players);
     for(const warning of result.warnings) console.warn(warning+' ('+result.unresolvedReferences+' references)');
+  } else if (command === 'divisions') {
+    if(!argument || rest.length>1) throw new Error('Specify the save and, if you want only one, its exact division name in quotes.');
+    for(const d of await readDivisions(argument,rest[0])) {
+      console.log(d.division+' — '+d.clubs.length+' clubs');
+      for(const c of d.joined)console.log('  + '+c.club+' (from '+(c.from??'not recorded')+')');
+      for(const c of d.left)console.log('  - '+c.club+' (to '+(c.to??'not recorded')+')');
+    }
+    console.log('Read-only: changes since the season before, as the save records them.');
   } else if (command === 'timeline') {
     if(!argument || rest.length!==2) throw new Error('Pass the timeline JSON path, previous date and snapshot date (YYYY-MM-DD).');
     const pack=validateHistoryPack(JSON.parse(await readFile(argument,'utf8')));
@@ -42,6 +50,7 @@ async function main() {
       'npm run bosman -- files "<optional save folder>"\n' +
       'npm run bosman -- inspect "<career.sav>"\n' +
       'npm run bosman -- squad "<career.sav>" "<full club name>"\n' +
+      'npm run bosman -- divisions "<career.sav>" "<optional division name>"\n' +
       'npm run bosman -- timeline "<timeline.json>" YYYY-MM-DD YYYY-MM-DD');
   } else {
     throw new Error('Unknown command. Run npm run bosman -- help.');

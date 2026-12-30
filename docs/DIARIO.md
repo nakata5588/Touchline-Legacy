@@ -2,6 +2,17 @@
 
 Mais recente primeiro. Cada entrada diz o que foi feito, a prova, o que falta e o próximo passo.
 
+## 2026-12-30 — Teste longo e fim das correções
+
+- **Feito:** `npm run bosman -- divisions "<save>" "<divisão>"` mostra, só por leitura, quem subiu e desceu na última passagem de época. O gerador de correções recusa agora um fim que o jogo não cumpriria.
+- **Prova no jogo 0.9.0 (Linux):** uma carreira de férias de 2001/02 a março de 2008, com a base corrigida e sem regras opcionais. Zero problemas nas verificações de tabelas do jogo; save final reaberto. Descidas da Primeira Liga: 2 em 2002/03 e 2003/04, 3 em 2004/05, já sem correção.
+- **Erro nosso encontrado e corrigido:** o banco de 5 suplentes não acabava em 2003/04. A tabela do jogo não tem valor para 2004/05 e o jogo mantém o último. O exemplo passa a ter uma segunda correção que repõe 7. Uma segunda carreira, com o fim antecipado para 2002/03, confirmou-o no registo do jogo.
+- **Real Regens com base própria:** o bloco de jogadores reais do save cresceu de 291 registos (agosto de 2003) para 1070 (março de 2008). Uma carreira de controlo com a base nativa tinha 178 em abril de 2003. A leitura do bloco é nossa, por observação: **por confirmar**. Com `RECOMP_TURBO` não apareceram entradas no registo do jogo, nem na base nativa.
+- **Notas:** em Game Settings, a opção Database estava em Minimum, por isso o teste usou uma base pequena. O treinador de teste perdeu o clube durante as férias. Uma época demorou cerca de 6 minutos.
+- **Falta:** épocas depois de 2013/14; uma correção ao número de clubes; `--sobre` e Windows dentro do jogo.
+- **Decisões do utilizador:** escolher as regras de carreira longa; indicar uma correção real, com fonte.
+- **Próximo passo:** comparar duas carreiras curtas, uma sem regras e outra com uma só regra de carreira longa ligada na pasta de teste, a começar pela inflação. Serve só para informar a escolha; nada fica ligado por omissão.
+
 ## 2026-12-30 — Correções de competições
 
 - **Feito:** pacote de competições v1 e `npm run dados:competicoes`, que gera o `formats.tsv` numa base de dados própria. O verificador do jogo tem de aprovar antes de a base ser criada. Ver [CORRIGIR-COMPETICOES.md](CORRIGIR-COMPETICOES.md).

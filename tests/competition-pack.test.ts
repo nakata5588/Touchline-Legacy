@@ -8,14 +8,14 @@ import { importFormats, reportFormats } from '../src/desktop/import-formats.ts';
 
 const columns=('id season nation comp_file comp tier name clubs up down subs_used bench playoffs split format clubs_text up_text down_text '+
   'subs_used_text bench_text playoffs_text split_text format_text real_season foreign work_permit registration windows notes sources').split(' ');
-/** Invented rules table: 2001 to 2006, with a play-off in both divisions from 2005. */
+/** Invented rules table: 2001 to 2019, with a play-off in both divisions from 2005 and a known bench only in 2019. */
 function rules() {
   const rows:string[][]=[];
   const add=(v:Record<string,string>)=>rows.push(columns.map(c=>v[c]??'na'));
-  for(let season=2001;season<=2006;season++) {
+  for(let season=2001;season<=2019;season++) {
     const late=season>=2005;
     for(const [file,up,down] of [['por_prm','na','3'],['por_second','3','2']])
-      add({id:file+season,season:String(season),comp_file:file,name:file==='por_prm'?'Liga A':'Liga B',clubs:'18',up,down,subs_used:'3',bench:'unknown',
+      add({id:file+season,season:String(season),comp_file:file,name:file==='por_prm'?'Liga A':'Liga B',clubs:'18',up,down,subs_used:'3',bench:season===2019?'7':'unknown',
         playoffs:late?'text':'na',playoffs_text:late?'16th plays off':'n/a',down_text:late&&file==='por_prm'?down+' and a play-off':down});
   }
   add({id:'outra',season:'2001',comp_file:'eng_prm',clubs:'20'});
@@ -41,7 +41,7 @@ async function place(t:import('node:test').TestContext) {
 }
 
 test('the fictional example is valid; bad competition packs are refused with a reason',async()=>{
-  assert.equal(validateCompetitionPack(await example()).corrections.length,2);
+  assert.equal(validateCompetitionPack(await example()).corrections.length,3);
   const bad=async(change:(p:any)=>void,reason:RegExp)=>{const p=await example();change(p);assert.throws(()=>validateCompetitionPack(p),reason);};
   await bad(p=>{p.version=2;},/não reconhecido/);
   await bad(p=>{p.id='../fora';},/id inválido/);
@@ -57,16 +57,17 @@ test('the fictional example is valid; bad competition packs are refused with a r
 
 test('a correction changes only its seasons, and every later season is kept in the file',async()=>{
   const pack=validateCompetitionPack(await example()), built=buildFormats(pack,parseRules(rules()));
-  assert.equal(built.rows.length,12);
+  assert.equal(built.rows.length,38);
   assert.equal(cell(built.rows,'por_prm2003','down'),'2');
   assert.equal(cell(built.rows,'por_prm2003','down_text'),'2');
   assert.equal(cell(built.rows,'por_prm2003','bench'),'5');
   assert.equal(cell(built.rows,'por_prm2004','down'),'3');
-  assert.equal(cell(built.rows,'por_prm2004','bench'),'unknown');
+  assert.equal(cell(built.rows,'por_prm2004','bench'),'7');
+  assert.equal(cell(built.rows,'por_second2004','bench'),'unknown');
   assert.equal(cell(built.rows,'por_second2003','up'),'2');
   assert.equal(cell(built.rows,'por_second2003','down'),'2');
   const lines=formatsText(built).split('\n');
-  assert.equal(lines[0],'#bosman-formats\t1\t12');
+  assert.equal(lines[0],'#bosman-formats\t1\t38');
   assert.ok(lines.slice(1,-1).every(l=>l.split('\t').length===30));
   assert.equal(lines.at(-1),'');
 });
@@ -75,12 +76,15 @@ test('corrections that the rules table cannot hold are refused',async()=>{
   const table=parseRules(rules());
   const bad=async(change:(p:any)=>void,reason:RegExp)=>{const p=await example();change(p);assert.throws(()=>buildFormats(validateCompetitionPack(p),table),reason);};
   await bad(p=>{p.corrections[0].competition='por_nada';},/não tem esta competição/);
-  await bad(p=>{p.corrections[0].from=2010;delete p.corrections[0].to;},/época 2010/);
-  await bad(p=>{p.corrections[0].to=2006;},/época 2007/);
+  await bad(p=>{p.corrections[0].from=2030;delete p.corrections[0].to;},/época 2030/);
+  await bad(p=>{p.corrections[0].to=2019;},/época 2020/);
   await bad(p=>{p.corrections[0].changes={up:2};},/não se aplica/);
-  await bad(p=>{p.corrections[1]=p.corrections[0];},/já foi corrigido/);
+  await bad(p=>{p.corrections[2]=p.corrections[0];},/já foi corrigido/);
   await bad(p=>{p.corrections=[{...p.corrections[0],changes:{down:3}}];},/não muda nada/);
-  assert.throws(()=>parseRules(rules().replace('\t13\n','\t14\n')),/inesperada/);
+  // The game holds the last known number, so an end that restores 'unknown' would not end.
+  await bad(p=>{p.corrections.splice(1,1);},/bench não acabaria em 2003[\s\S]*a partir de 2004/);
+  await bad(p=>{p.corrections[1].to=2010;},/bench não acabaria em 2010/);
+  assert.throws(()=>parseRules(rules().replace('\t39\n','\t40\n')),/inesperada/);
   assert.throws(()=>parseRules('outra coisa'),/inesperada/);
 });
 

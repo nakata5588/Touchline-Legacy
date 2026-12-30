@@ -102,6 +102,15 @@ export function buildFormats(pack:CompetitionPack,table:RulesTable) {
       }
     }
   }
+  // After an 'unknown' the game keeps the last number of the file, so the correction would never end.
+  for(const [i,c] of pack.corrections.entries()) {
+    if(c.to===undefined)continue;
+    for(const key of Object.keys(c.changes) as Count[]) {
+      if(chosen.get(c.competition)!.some(r=>Number(r[season])===c.to!+1&&r[at(counts[key])]==='unknown'))
+        throw Error('Correção '+(i+1)+' ('+c.competition+'): '+key+' não acabaria em '+c.to+'. A tabela do jogo não tem valor para '+(c.to+1)+
+          ' e o jogo manteria o corrigido. Junta uma correção a partir de '+(c.to+1)+' com o valor que queres repor.');
+    }
+  }
   if(!changes.length)throw Error('O pacote não muda nada: o jogo já tem estes valores.');
   return {changes,columns:table.columns,rows:[...chosen.values()].flat()};
 }
