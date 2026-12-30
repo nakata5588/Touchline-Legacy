@@ -61,6 +61,7 @@ Real Regens reading is experimental and must be corroborated inside the actual g
 
 To turn on the modern native views in an existing test profile, close the game and run
 `npm.cmd run historico:desktop:modernizar`. New profiles already include them.
+For the chosen long-career rules, run `npm.cmd run historico:desktop:regras`. They apply to new careers only.
 
 ## Future updates
 

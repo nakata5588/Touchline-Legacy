@@ -5,7 +5,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { applyModern, modernOptions, modernizeProfile } from '../src/desktop/modern.ts';
+import { applyModern, careerRules, modernOptions, modernizeProfile } from '../src/desktop/modern.ts';
 import { gameFolder, prepareProfile, profileHome } from '../src/desktop/historical.ts';
 
 const value=(text:string,key:string)=>text.match(new RegExp('^'+key+' = (.*?)\\r?$','m'))?.[1];
@@ -58,6 +58,25 @@ test('new profiles start modern; existing ones change only on request, with a ba
   assert.equal(await readFile(join(folder,'career.sav'),'utf8'),'career');
   assert.equal((await modernizeProfile(root,folder)).backup,null);
   assert.ok(!(await readdir(folder)).some(f=>f.startsWith('.settings-')));
+});
+
+test('only the rules that the user chose are set, for new profiles or on request',async t=>{
+  assert.deepEqual(careerRules.map(o=>o.key).sort(),['first_season_tickets','inflation','managers_retire_later','regen_fixes','regen_fresh_skills']);
+  const root=profileHome(await home(t)), folder=gameFolder(root), path=join(folder,'settings.txt');
+  await prepareProfile(root);
+  const fresh=await readFile(path,'utf8');
+  for(const {key} of careerRules)assert.equal(value(fresh,key),'on',key);
+  for(const key of ['no_dividends','fitness_fix','manager_style_fix'])assert.equal(value(fresh,key),undefined,key);
+  const old='skin = classic\ninflation = off\nregen_fixes = off\nno_dividends = off\n';
+  await writeFile(path,old);
+  await prepareProfile(root);
+  assert.equal(await readFile(path,'utf8'),old);
+  const result=await modernizeProfile(root,folder,'codespace',careerRules);
+  assert.equal(await readFile(result.backup!,'utf8'),old);
+  const now=await readFile(path,'utf8');
+  for(const {key} of careerRules)assert.equal(value(now,key),'on',key);
+  assert.deepEqual([value(now,'skin'),value(now,'no_dividends')],['classic','off']);
+  assert.deepEqual((await modernizeProfile(root,folder,'codespace',careerRules)).changed,[]);
 });
 
 test('an open session blocks the change',{skip:process.platform!=='linux'},async t=>{

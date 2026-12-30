@@ -1,6 +1,52 @@
 # Regras de carreira longa: comparações
 
-Serve para escolheres. Nenhuma destas regras está ligada no perfil Touchline. Uma regra fixa-se quando a carreira começa e não se muda depois.
+Uma regra fixa-se quando a carreira começa e não se muda depois. As comparações abaixo foram feitas antes da escolha.
+
+## Escolha do utilizador (30 de dezembro de 2026)
+
+| Regra | No perfil | Razão |
+|---|---|---|
+| `inflation` | Ligada | Crescimento histórico, sem valores absurdos |
+| `first_season_tickets` | Ligada | Lugares cativos |
+| `managers_retire_later` | Ligada | |
+| `regen_fresh_skills` | Ligada | |
+| `regen_fixes` | Ligada | |
+| `no_dividends` | Desligada | Não favorecer os clubes grandes |
+| `fitness_fix` | Desligada | Os jogadores devem perder forma no verão |
+| `manager_style_fix` | Desligada | Os treinadores mantêm a identidade |
+
+Perfis novos já trazem estas regras. Num perfil existente, com o jogo fechado:
+
+```bash
+npm run historico:regras
+```
+
+No Windows: `npm.cmd run historico:desktop:regras`. O comando guarda uma cópia do `settings.txt` e não toca em saves. As regras só valem para **carreiras novas**.
+
+**Pedido que o jogo não oferece:** um treinador adaptar a tática só depois de maus resultados. Precisa de código na Bosman.
+
+## Teste de 10 épocas com as regras escolhidas
+
+Duas carreiras de férias, de 14 de julho de 2001 a 13 de julho de 2011, em Linux, com Inglaterra e Portugal e a mesma semente. Uma tem as cinco regras escolhidas; a outra tem as mesmas menos a inflação.
+
+| Medida | Julho de 2001 | 2011 com inflação | 2011 sem inflação |
+|---|---|---|---|
+| Premier League, salários por semana, total | £7,8 M | £15,9 M | £9,2 M |
+| Premier League, saldo mediano por clube | £13,6 M e £13,8 M | £112,3 M | £60,0 M |
+| Primeira Liga, salários por semana, total | £1,1 M | £2,5 M | £1,4 M |
+| Primeira Liga, saldo mediano por clube | £1,7 M | £56,1 M | £18,7 M |
+| Jogador mais caro na pesquisa do jogo | não medido | £25,5 M (Defoe) | £22 M (Joe Cole) |
+
+- **Os salários crescem perto da realidade.** Com inflação, os da Premier League multiplicaram por 2,0 em dez épocas. Na realidade passaram de [£706 milhões em 2001/02](https://bbctodays.pages.dev/2/hi/business/3109835.stm) para [quase £1,6 mil milhões em 2010/11](https://www.deloitte.com/content/dam/assets-shared/legacy/docs/uk-sbg-annual-football-finance-review-2012-highlights.pdf), ou seja, 2,3 vezes. Sem inflação, só 1,2 vezes. O primeiro valor vem de uma cópia da notícia da BBC.
+- **O valor dos jogadores não dispara.** O mais caro da pesquisa vale £25,5 milhões em 2011.
+- **O dinheiro parado é o ponto fraco.** Os clubes acumulam muito, mesmo sem inflação, e a inflação aumenta-o: o Sunderland tinha £216 milhões. Nenhuma das oito regras o corrige.
+- **Os jogadores mantêm-se equilibrados.** Eram 10 569 em 2001 e 10 457 em 2011. Com capacidade de 150 ou mais, 495 e 488. A idade média subiu de 24,1 para 26,5 anos.
+- **O Posicionamento não cresceu depois de 2004.** Nos guarda-redes ficou entre -18,6 e -19,8; nos jogadores de campo, entre -18,8 e -17,6. Em 2001 eram -13,2 e -28,5.
+- **Entraram 1871 jogadores reais**, pela contagem do save.
+- **Plantéis:** entre 24 e 41 jogadores na Premier League e entre 25 e 34 na Primeira Liga, em 2011.
+- As verificações de tabelas do próprio jogo deram zero problemas nas duas carreiras. O save de 2011 foi reaberto com as regras desligadas nas opções e o jogo manteve-as ligadas.
+
+**Limites:** é um só par. Falta de 2011 a 2027 e o que acontece depois da tabela; o texto do jogo diz que o último nível se mantém. Os salários reais e os do jogo não medem exatamente o mesmo: serve o ritmo, não o valor. Não há uma carreira de dez épocas sem as regras dos jogadores novos para comparar.
 
 ## Inflação (`inflation`)
 
@@ -280,4 +326,4 @@ Mostra as médias dos guarda-redes e dos jogadores de campo novos, ao lado dos j
 
 ## Por comparar
 
-Nada da lista inicial. As oito regras têm uma primeira comparação; falta a tua escolha. Depois dela, o teste longo confirma o efeito em várias gerações.
+Nada da lista inicial. As oito regras têm uma primeira comparação e a escolha está feita.

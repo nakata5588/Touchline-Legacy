@@ -81,6 +81,8 @@ Usa o mesmo Codespace, a mesma instalação e a mesma porta privada 6080. Não �
 
 Para ligar as vistas modernas num perfil que já existe, fecha o jogo e corre `npm run historico:modernizar`. Perfis novos já as trazem. Ver [a lista](AUDITORIA.md#5-primeira-implementação-vistas-modernas-nativas).
 
+Para ligar também as regras de carreira escolhidas num perfil que já existe, corre `npm run historico:regras` com o jogo fechado. Só valem para carreiras novas. Ver [a escolha](REGRAS-DE-CARREIRA.md#escolha-do-utilizador-30-de-dezembro-de-2026).
+
 Os ecrãs de gravar e carregar mostram a pasta de instalação em **Directory**, mas o ficheiro fica na pasta do perfil. Confirma com **Open folder**.
 
 No primeiro arranque, o perfil cria `settings.txt` com as opções de 2001/02, Real Regens, regras dinâmicas, vistas de plantel e cópias de segurança. Nos arranques seguintes mantém as opções que alteraste no jogo. Nos perfis novos, o campo nativo `save_folder` é definido explicitamente; perfis existentes não são reescritos. A pasta prevista para os saves é `~/.local/share/touchline/history-2001/.local/share/cm0102`. Confirma a pasta em **Load Game → Open folder**. Se vires a pasta habitual (ou outra pasta), interrompe o teste antes de gravar, define **Game → Save folder** para a pasta histórica em Bosman Edition Options e reinicia o jogo. Não movas nem apagues gravações existentes. Guarda uma cópia privada das gravações antes de reconstruir ou apagar o Codespace.

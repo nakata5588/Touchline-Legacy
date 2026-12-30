@@ -2,6 +2,18 @@
 
 Mais recente primeiro. Cada entrada diz o que foi feito, a prova, o que falta e o próximo passo.
 
+## 2026-12-30 — Regras escolhidas e teste de 10 épocas
+
+- **Decisão do utilizador:** ligar `inflation`, `first_season_tickets`, `managers_retire_later`, `regen_fresh_skills` e `regen_fixes`. Deixar desligadas `no_dividends`, `fitness_fix` e `manager_style_fix`.
+- **Feito:** perfis novos já trazem as cinco regras. Num perfil existente, `npm run historico:regras` liga-as com cópia das opções. Só valem para carreiras novas.
+- **Prova no jogo 0.9.0 (Linux):** duas carreiras de julho de 2001 a 13 de julho de 2011, com e sem inflação. Salários da Premier League: 2,0 vezes com inflação e 1,2 sem ela; na realidade foram 2,3. Jogador mais caro: £25,5 milhões. Zero problemas nas tabelas; save final reaberto com as regras mantidas. Ver [os números](REGRAS-DE-CARREIRA.md#teste-de-10-épocas-com-as-regras-escolhidas).
+- **Descoberta:** os clubes acumulam dinheiro a mais e a inflação aumenta-o. Nenhuma opção comparada o corrige.
+- **Não é possível só com opções:** treinadores que mudem de tática depois de maus resultados. Depende de código na Bosman.
+- **Notas:** dez épocas demoraram cerca de 90 minutos, com duas carreiras ao mesmo tempo. A tabela de inflação publicada não foi lida nesta sessão, por falta de autorização de acesso à página.
+- **Falta:** as épocas de 2011 a 2027; o comando no Windows.
+- **Decisões do utilizador:** testar no Codespace e no Windows; uma correção real de competição, com fonte; registos da outra frente com posições, lados e país.
+- **Próximo passo:** o utilizador corre `npm run historico:regras` e começa uma carreira nova. A tarefa agendada continua parada.
+
 ## 2026-12-30 — Comparação das correções dos jogadores novos
 
 - **Feito:** `npm run bosman -- newcomers "<primeiro save>" "<save mais recente>"` mostra agora também o Posicionamento médio, quantos jogadores novos nasceram em cada ano e se a regra `regen_fixes` está ligada. Comparação em [REGRAS-DE-CARREIRA.md](REGRAS-DE-CARREIRA.md). A regra continua desligada no perfil.
