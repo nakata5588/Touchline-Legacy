@@ -10,7 +10,7 @@ type Member = { name: string; offset: number; size: number; storedSize: number }
 export type SaveInspection = {
   containerVersion: number; compression: 'stored' | 'compressed'; bytes: number;
   members: number; season: { startYear: number; changingRules: boolean } | null;
-  bosmanVersion: string | null; realRegens: boolean | null; presentData: string[]; warnings: string[];
+  bosmanVersion: string | null; realRegens: boolean | null; inflation: boolean | null; presentData: string[]; warnings: string[];
 };
 
 async function readExact(file: FileHandle, offset: number, length: number): Promise<Buffer> {
@@ -106,7 +106,7 @@ export async function inspectSave(path: string): Promise<SaveInspection> {
     const {version,compressed,rows}=directory(await readExact(file,0,DIRECTORY_BYTES),before.size);
     const lookup=new Map(rows.map(row=>[row.name.toLowerCase(),row]));
     const out:SaveInspection={containerVersion:version,compression:compressed?'compressed':'stored',bytes:before.size,
-      members:rows.length,season:null,bosmanVersion:null,realRegens:null,presentData:[],warnings:[]};
+      members:rows.length,season:null,bosmanVersion:null,realRegens:null,inflation:null,presentData:[],warnings:[]};
     for(const [name,label] of [['staff.dat','staff'],['player.dat','players'],['club.dat','clubs'],['club_comp.dat','competitions'],
       ['human_manager.dat','manager'],['fixtures_#.tmp.parts','fixtures (merged)'],['player stats history.tmp','player history']]) {
       if(lookup.has(name)) out.presentData.push(label);
@@ -130,6 +130,8 @@ export async function inspectSave(path: string): Promise<SaveInspection> {
         if(bytes.length===136 && bytes.readUInt32LE(0)===1 && bytes.readUInt32LE(4)===136) {
           const realPlayers=bytes[8+41];
           if(realPlayers===0||realPlayers===1)out.realRegens=realPlayers===1;
+          const inflation=bytes[8+70];
+          if(inflation===0||inflation===1)out.inflation=inflation===1;
         }
       } catch { /* Leave unrecognised data unknown. */ }
       if(out.realRegens===null)out.warnings.push('Unrecognised rule settings. Check Real Regens in the game.');
@@ -280,5 +282,46 @@ export async function readDivisions(path:string,name?:string):Promise<DivisionMo
     const found=all.filter(d=>name===undefined?d.joined.some(c=>c.from!==null)||d.left.some(c=>c.to!==null):normalized(d.division)===normalized(name));
     if(name!==undefined&&!found.length)throw new Error('Division not found; supply its full in-game name.');
     return found;
+  } finally {await file.close();}
+}
+
+const FINANCE_WIDTH=359;
+export interface ClubFinances { club:string; balance:number; weeklyWages:number }
+export interface DivisionFinances {
+  division:string; clubs:ClubFinances[]; inDebt:number;
+  totals:{balance:number;weeklyWages:number}; medians:{balance:number;weeklyWages:number};
+}
+function median(values:number[]):number {
+  const sorted=[...values].sort((a,b)=>a-b), middle=sorted.length>>1;
+  return sorted.length%2?sorted[middle]:Math.round((sorted[middle-1]+sorted[middle])/2);
+}
+/**
+ * Bank balance and weekly wage bill of each club of one division, in the pounds that the save itself holds.
+ * Layout facts from Bosman's published save utility (edit_money.py) and inflation notes; independent implementation.
+ * finance.dat holds a record per club and national side, so it can be longer than club.dat.
+ */
+export async function readFinances(path:string,name:string):Promise<DivisionFinances> {
+  const [division,...others]=await readDivisions(path,name);
+  if(others.length)throw new Error('Ambiguous division name.');
+  const file=await open(path,'r');
+  try {
+    const start=await file.stat();
+    const {compressed,rows}=directory(await readExact(file,0,DIRECTORY_BYTES),start.size);
+    const lookup=new Map(rows.map(r=>[r.name.toLowerCase(),r]));
+    const clubs=await selectedTable(file,lookup,'club.dat',compressed), money=await selectedTable(file,lookup,'finance.dat',compressed);
+    if(money.length%FINANCE_WIDTH!==0||money.length/FINANCE_WIDTH<clubs.length/CLUB_WIDTH)throw new Error('Unsupported finance table layout.');
+    const found:ClubFinances[]=[];
+    for(let i=0;i<clubs.length/CLUB_WIDTH;i++) {
+      if(clubs.readInt32LE(i*CLUB_WIDTH+87)!==division.divisionRow)continue;
+      const row=i*FINANCE_WIDTH, balance=Number(money.readBigInt64LE(row));
+      if(money.readInt32LE(row+8)!==i||!Number.isSafeInteger(balance))throw new Error('Unsupported finance table layout.');
+      found.push({club:nameText(clubs.subarray(i*CLUB_WIDTH+4,i*CLUB_WIDTH+55)),balance,weeklyWages:money.readInt32LE(row+12)});
+    }
+    const end=await file.stat();
+    if(start.size!==end.size||start.mtimeMs!==end.mtimeMs)throw new Error('Save changed during inspection.');
+    if(!found.length)throw new Error('The division has no clubs in this save.');
+    const balances=found.map(c=>c.balance), wages=found.map(c=>c.weeklyWages), sum=(v:number[])=>v.reduce((a,b)=>a+b,0);
+    return {division:division.division,clubs:found.sort((a,b)=>b.balance-a.balance),inDebt:balances.filter(b=>b<0).length,
+      totals:{balance:sum(balances),weeklyWages:sum(wages)},medians:{balance:median(balances),weeklyWages:median(wages)}};
   } finally {await file.close();}
 }

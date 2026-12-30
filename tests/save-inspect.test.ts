@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { inspectSave, readClubSquad, clubLabels, readDivisions } from '../src/companion/save-inspect.ts';
+import { inspectSave, readClubSquad, clubLabels, readDivisions, readFinances } from '../src/companion/save-inspect.ts';
 
 const headerSize=268012, entrySize=268;
 function season(year=2001,rules=1) {
@@ -118,6 +118,13 @@ test('historical rules reader distinguishes enabled, disabled, missing and unkno
     }
     rules[8+41]=1;
     const future=schema();future.write('1.0.0',12);
+    for(const flag of [0,1,2]) {
+      rules[8+70]=flag;
+      await withSave(fixture([['bosman_schema.dat',schema()],['bosman_rules.dat',rules]],version),async path=>{
+        const report=await inspectSave(path);
+        assert.deepEqual([report.inflation,report.realRegens],[flag===2?null:flag===1,true]);
+      });
+    }
     for(const entries of [
       [['bosman_schema.dat',schema()]],
       [['bosman_schema.dat',future],['bosman_rules.dat',rules]],
@@ -128,7 +135,7 @@ test('historical rules reader distinguishes enabled, disabled, missing and unkno
   }
 });
 
-function divisionFixture(version:number,change?:(clubs:Buffer,comps:Buffer)=>void) {
+function divisionFixture(version:number,change?:(clubs:Buffer,comps:Buffer)=>void,more:[string,Buffer][]=[]) {
   const comps=Buffer.alloc(3*107), clubs=Buffer.alloc(4*581);
   ['Top Flight','Lower Flight','Quiet Flight'].forEach((name,i)=>{comps.writeInt32LE(i,i*107);comps.write(name,i*107+4,'latin1');});
   // name, division now, division the season before
@@ -137,7 +144,7 @@ function divisionFixture(version:number,change?:(clubs:Buffer,comps:Buffer)=>voi
     clubs.writeInt32LE(i,row);clubs.write(name,row+4,'latin1');clubs.writeInt32LE(now,row+87);clubs.writeInt32LE(before,row+91);
   });
   change?.(clubs,comps);
-  return fixture([['club.dat',clubs],['club_comp.dat',comps]],version);
+  return fixture([['club.dat',clubs],['club_comp.dat',comps],...more],version);
 }
 test('reads divisions with the clubs that came and went, without changing the save',async()=>{
   for(const version of [3,4]) {
@@ -166,4 +173,33 @@ test('reports clubs without a division and refuses unknown division layouts',asy
   for(const change of [(c:Buffer)=>c.writeInt32LE(3,87),(c:Buffer)=>c.writeInt32LE(-2,91),(c:Buffer)=>c.writeInt32LE(9,581),
     (_:Buffer,d:Buffer)=>d.writeInt32LE(9,107)])
     await withSave(divisionFixture(3,change),async file=>assert.rejects(readDivisions(file),/Unsupported division table/));
+});
+
+// One record per club plus one for a national side, as in the game: balance, club number, weekly wages.
+function moneyTable(rows:[bigint,number][]) {
+  const table=Buffer.alloc(rows.length*359);
+  rows.forEach(([balance,wages],i)=>{table.writeBigInt64LE(balance,i*359);table.writeInt32LE(i,i*359+8);table.writeInt32LE(wages,i*359+12);});
+  return table;
+}
+test('reads the balances and wages of one division, without changing the save',async()=>{
+  const money=moneyTable([[5_000_000_000n,9000],[-250n,3001],[70n,40],[80n,50],[0n,0]]);
+  for(const version of [3,4]) {
+    const blob=divisionFixture(version,undefined,[['finance.dat',money]]);
+    await withSave(blob,async file=>{
+      assert.deepEqual(await readFinances(file,'top flight'),{division:'Top Flight',inDebt:1,
+        clubs:[{club:'Northmoor',balance:5_000_000_000,weeklyWages:9000},{club:'Eastwick',balance:-250,weeklyWages:3001}],
+        totals:{balance:4_999_999_750,weeklyWages:12001},medians:{balance:2_499_999_875,weeklyWages:6001}});
+      assert.equal((await readFinances(file,'Lower Flight')).medians.balance,70);
+      await assert.rejects(readFinances(file,'Unknown'),/Division not found/);
+      assert.deepEqual(await readFile(file),blob);
+    });
+  }
+});
+test('refuses unknown finance layouts',async()=>{
+  const good=moneyTable([[1n,1],[1n,1],[1n,1],[1n,1]]), swapped=Buffer.from(good), huge=Buffer.from(good);
+  swapped.writeInt32LE(3,8);huge.writeBigInt64LE(2n**62n,0);
+  for(const table of [good.subarray(1),good.subarray(359),swapped,huge])
+    await withSave(divisionFixture(3,undefined,[['finance.dat',table]]),async file=>
+      assert.rejects(readFinances(file,'Top Flight'),/Unsupported finance table/));
+  await withSave(divisionFixture(3),async file=>assert.rejects(readFinances(file,'Top Flight'),/finance.dat/));
 });

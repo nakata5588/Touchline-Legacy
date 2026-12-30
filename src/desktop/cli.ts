@@ -1,12 +1,12 @@
 import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
-import { inspectSave, readClubSquad, readDivisions } from '../companion/save-inspect.ts';
+import { inspectSave, readClubSquad, readDivisions, readFinances } from '../companion/save-inspect.ts';
 import { validateHistoryPack, dueEvents } from '../companion/history.ts';
 import { inventorySaveFolder, launchExistingGame, saveFolder } from './bosman.ts';
 
 async function main() {
   const [command, argument, ...rest] = process.argv.slice(2);
-  if (!['timeline','squad','divisions'].includes(command??'') && rest.length) throw new Error('Paths containing spaces must be quoted.');
+  if (!['timeline','squad','divisions','finances'].includes(command??'') && rest.length) throw new Error('Paths containing spaces must be quoted.');
   if (command === 'launch') {
     if (!argument) throw new Error('Specify the executable path of your existing installation.');
     const game = await launchExistingGame(argument);
@@ -39,6 +39,13 @@ async function main() {
       for(const c of d.left)console.log('  - '+c.club+' (to '+(c.to??'not recorded')+')');
     }
     console.log('Read-only: changes since the season before, as the save records them.');
+  } else if (command === 'finances') {
+    if(!argument || rest.length!==1) throw new Error('Specify the save and the exact division name in quotes.');
+    const report=await readFinances(argument,rest[0]), {inflation}=await inspectSave(argument);
+    console.log(report.division+' — '+report.clubs.length+' clubs, '+report.inDebt+' in debt; inflation rule: '+
+      (inflation===null?'not confirmed':inflation?'on':'off'));
+    console.table([...report.clubs,{club:'Median',...report.medians},{club:'Total',...report.totals}]);
+    console.log('Read-only: pounds as the save holds them, before any currency chosen in the game.');
   } else if (command === 'timeline') {
     if(!argument || rest.length!==2) throw new Error('Pass the timeline JSON path, previous date and snapshot date (YYYY-MM-DD).');
     const pack=validateHistoryPack(JSON.parse(await readFile(argument,'utf8')));
@@ -51,6 +58,7 @@ async function main() {
       'npm run bosman -- inspect "<career.sav>"\n' +
       'npm run bosman -- squad "<career.sav>" "<full club name>"\n' +
       'npm run bosman -- divisions "<career.sav>" "<optional division name>"\n' +
+      'npm run bosman -- finances "<career.sav>" "<division name>"\n' +
       'npm run bosman -- timeline "<timeline.json>" YYYY-MM-DD YYYY-MM-DD');
   } else {
     throw new Error('Unknown command. Run npm run bosman -- help.');

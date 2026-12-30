@@ -2,6 +2,16 @@
 
 Mais recente primeiro. Cada entrada diz o que foi feito, a prova, o que falta e o próximo passo.
 
+## 2026-12-30 — Comparação da inflação
+
+- **Feito:** `npm run bosman -- finances "<save>" "<divisão>"` mostra, só por leitura, saldos e salários por clube e se a inflação está ligada. Comparação em [REGRAS-DE-CARREIRA.md](REGRAS-DE-CARREIRA.md). A regra continua desligada no perfil.
+- **Prova no jogo 0.9.0 (Linux):** duas carreiras de 2001/02 a julho de 2006, com a mesma semente, uma sem inflação e outra com. Clubes e pessoas iguais em tudo até 1 de junho de 2002. Em julho de 2006, com inflação: salários semanais +22% na Premier League e +9% na Primeira Liga; saldo mediano da Primeira Liga de 17,2 para 23,2 milhões. Save com inflação reaberto. Saldos lidos iguais aos da memória do jogo em 80 e 52 clubes.
+- **Descoberta:** os clubes acumulam muito dinheiro mesmo sem inflação, e a regra não o corrige. O valor dos jogadores não mudou até 2006.
+- **Notas:** o jogo oficial corre sem ecrã com as suas opções de teste (`RECOMP_SCRIPT`, `RECOMP_STATE_DUMP`, `RECOMP_SAVE_AFTER_DAYS`, `-seed`). Sem `RECOMP_TURBO`, uma época com Inglaterra e Portugal demora cerca de 6 minutos, com duas carreiras ao mesmo tempo.
+- **Falta:** um segundo par com outra semente, em curso nesta sessão; épocas depois de 2008; as restantes regras.
+- **Decisões do utilizador:** ligar ou não a inflação; as outras regras; uma correção real de competição, com fonte.
+- **Próximo passo:** comparar da mesma forma `first_season_tickets`, a outra regra de dinheiro. As regras de regens só mudam jogadores e precisam de mais épocas.
+
 ## 2026-12-30 — Teste longo e fim das correções
 
 - **Feito:** `npm run bosman -- divisions "<save>" "<divisão>"` mostra, só por leitura, quem subiu e desceu na última passagem de época. O gerador de correções recusa agora um fim que o jogo não cumpriria.

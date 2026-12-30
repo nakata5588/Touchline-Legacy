@@ -32,6 +32,7 @@ npm run bosman -- files "<optional save folder>"
 npm run bosman -- inspect "<career.sav>"
 npm run bosman -- squad "<career.sav>" "<full club name>"
 npm run bosman -- divisions "<career.sav>" "<optional division name>"
+npm run bosman -- finances "<career.sav>" "<division name>"
 npm run bosman -- timeline examples/timeline-fictional.json 2001-07-29 2003-07-01
 ```
 
@@ -45,6 +46,7 @@ The launch command starts the executable explicitly selected by the user. The fi
 - [Matriz de funcionalidades](docs/MATRIZ-FUNCIONALIDADES.md)
 - [Importar jogadores](docs/IMPORTAR-JOGADORES.md)
 - [Corrigir competições](docs/CORRIGIR-COMPETICOES.md)
+- [Comparar regras de carreira](docs/REGRAS-DE-CARREIRA.md)
 - [Diário das sessões](docs/DIARIO.md)
 - [Current integration plan](docs/BOSMAN-INTEGRATION.md)
 - [Roadmap](docs/ROADMAP.md)
