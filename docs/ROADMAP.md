@@ -13,7 +13,7 @@ Revisto em 30 de dezembro de 2026, depois da [auditoria](AUDITORIA.md). Priorida
 | T5 | [Importação de jogadores](IMPORTAR-JOGADORES.md) para uma base de dados própria | Dois jogadores fictícios numa carreira nova 0.9.0 |
 | T6 | [Correções de competições](CORRIGIR-COMPETICOES.md) com `formats.tsv` | Regra fictícia em Portugal: verificador nativo sem falhas e uma época completa no jogo 0.9.0 |
 | T7 | [Teste longo](CORRIGIR-COMPETICOES.md#teste-longo-200102-a-março-de-2008) sem regras opcionais e leitura das subidas e descidas num save | Uma carreira 0.9.0 de 2001/02 a março de 2008, sem erros nas tabelas; fim da correção confirmado |
-| T8 | [Comparação da inflação](REGRAS-DE-CARREIRA.md) e leitura de saldos e salários num save | Duas carreiras 0.9.0 com a mesma semente, 2001/02 a julho de 2006; regra desligada por omissão |
+| T8 | [Comparação da inflação](REGRAS-DE-CARREIRA.md) e leitura de saldos e salários num save | Dois pares de carreiras 0.9.0 com a mesma semente, 2001/02 a julho de 2006; regra desligada por omissão |
 
 ## A seguir, sem alterar o motor
 

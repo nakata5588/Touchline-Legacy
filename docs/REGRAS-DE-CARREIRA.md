@@ -10,22 +10,24 @@ Serve para escolheres. Nenhuma destas regras está ligada no perfil Touchline. U
 
 ### Prova no jogo 0.9.0
 
-Duas carreiras de férias, de 14 de julho de 2001 a julho de 2006, em Linux. Base 3.9.60, Inglaterra e Portugal, Changing rules e Real Regens ligados, e a mesma semente de sorte. A única diferença é a inflação. Até 1 de junho de 2002, os dados de todos os clubes e pessoas são iguais nas duas; a diferença começa com a primeira subida.
+Quatro carreiras de férias, em dois pares, de 14 de julho de 2001 a julho de 2006, em Linux. Base 3.9.60, Inglaterra e Portugal, Changing rules e Real Regens ligados, e a mesma semente de sorte dentro de cada par. A única diferença é a inflação. Até 1 de junho de 2002, os dados de todos os clubes e pessoas são iguais dentro de cada par; a diferença começa com a primeira subida.
 
 Valores em milhões de libras, em julho de 2006:
 
-| Liga | Medida | Sem inflação | Com inflação |
+| Liga | Medida | Par 1: sem → com | Par 2: sem → com |
 |---|---|---|---|
-| Primeira Liga | Saldo mediano por clube | 17,2 | 23,2 |
-| Primeira Liga | Salários por semana, total | 1,38 | 1,51 |
-| Premier League | Saldo mediano por clube | 42,7 | 57,2 |
-| Premier League | Salários por semana, total | 9,32 | 11,32 |
+| Primeira Liga | Saldo mediano por clube | 17,2 → 23,2 | 18,5 → 22,6 |
+| Primeira Liga | Salários por semana, total | 1,38 → 1,51 | 1,34 → 1,46 |
+| Premier League | Saldo mediano por clube | 42,7 → 57,2 | 45,6 → 62,0 |
+| Premier League | Salários por semana, total | 9,32 → 11,32 | 9,40 → 11,06 |
 
+- **Os dois pares dizem o mesmo.** Com inflação, os salários totais sobem 9% na Primeira Liga e 18% a 22% na Premier League; o saldo mediano sobe entre 22% e 36%.
+- **Na Liga de Honra** os salários totais sobem cerca de um terço, mas o saldo mediano sobe num par e desce no outro: sem conclusão.
 - **Valor dos jogadores:** sem diferença clara em junho de 2006, como a tabela faz prever.
-- **O dinheiro acumula-se nas duas carreiras.** Sem inflação, o saldo mediano da Primeira Liga passou de 1,7 para 17,2 milhões em cinco épocas. A inflação não corrige isso.
-- As verificações de tabelas do próprio jogo deram zero problemas. O save com inflação foi reaberto e o jogo confirmou a regra, mesmo sem ela nas opções.
+- **O dinheiro acumula-se em todas as carreiras.** Sem inflação, o saldo mediano da Primeira Liga passou de 1,7 para 17 a 18 milhões em cinco épocas. A inflação não corrige isso.
+- As verificações de tabelas do próprio jogo deram zero problemas. Um save com inflação foi reaberto e o jogo confirmou a regra, mesmo sem ela nas opções.
 
-**Limites:** é um só par de carreiras. Depois da primeira diferença, os jogos e as transferências seguem caminhos próprios, por isso parte da distância é acaso. Faltam as épocas depois de 2008, quando as transferências sobem.
+**Limites:** são só dois pares de carreiras. Depois da primeira diferença, os jogos e as transferências seguem caminhos próprios, por isso parte da distância é acaso. Faltam as épocas depois de 2008, quando as transferências sobem.
 
 ## Medir na tua carreira
 
