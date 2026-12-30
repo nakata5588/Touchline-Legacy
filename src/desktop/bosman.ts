@@ -28,9 +28,9 @@ export async function resolveGameExecutable(path: string): Promise<string> {
 }
 
 /** Start the user-selected installed executable as a separate process, without a shell. */
-export async function launchExistingGame(path: string): Promise<ChildProcess> {
+export async function launchExistingGame(path: string, env:NodeJS.ProcessEnv=process.env): Promise<ChildProcess> {
   const executable = await resolveGameExecutable(path);
-  return spawn(executable, [], { cwd: dirname(executable), shell: false, stdio: 'inherit' });
+  return spawn(executable, [], { cwd: dirname(executable), shell: false, stdio: 'inherit', env });
 }
 
 export interface LocalFile {

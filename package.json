@@ -10,8 +10,23 @@
     "test": "node --test tests/*.test.ts",
     "demo": "node src/cli/demo.ts",
     "build": "node scripts/build.mjs",
-    "start": "npm run build && node scripts/serve.mjs",
+    "start": "bash scripts/bosman-codespace.sh",
     "test:ui": "npm run build && node --test tests/ui.test.mjs",
-    "bosman": "node src/desktop/cli.ts"
+    "historico": "bash scripts/bosman-codespace.sh historico",
+    "historico:modernizar": "node src/desktop/historical.ts modernize",
+    "historico:regras": "node src/desktop/historical.ts rules",
+    "historico:verificar": "node src/desktop/historical.ts check",
+    "painel": "node src/desktop/panel.ts",
+    "bosman": "node src/desktop/cli.ts",
+    "demo:web": "npm run build && node scripts/serve.mjs",
+    "bosman:setup": "bash scripts/bosman-setup.sh",
+    "bosman:provision": "bash scripts/bosman-provision.sh",
+    "bosman:editor": "bash scripts/bosman-editor-provision.sh",
+    "dados:importar": "node src/desktop/import-pack.ts",
+    "dados:competicoes": "node src/desktop/import-formats.ts",
+    "historico:desktop": "node src/desktop/windows.ts launch",
+    "historico:desktop:modernizar": "node src/desktop/windows.ts modernize",
+    "historico:desktop:regras": "node src/desktop/windows.ts rules",
+    "historico:desktop:verificar": "node src/desktop/windows.ts check"
   }
 }

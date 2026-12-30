@@ -29,7 +29,7 @@ Phase 01 uses a storage adapter backed by browser localStorage, with one active 
 
 ## Browser build
 
-`scripts/build.mjs` compiles the existing TypeScript modules using Node 24 type stripping, rewriting relative import extensions to JavaScript. The static shell and UI modules remain separate from the core. `npm start` builds and serves the result on loopback. Node's experimental type-stripping API is deliberately used to avoid build dependencies at this stage; future production tooling may replace it. The game is currently not a native Windows executable.
+`scripts/build.mjs` compiles the existing TypeScript modules using Node 24 type stripping, rewriting relative import extensions to JavaScript. The static shell and UI modules remain separate from the core. `npm run demo:web` builds and serves the result on loopback. Node's experimental type-stripping API is deliberately used to avoid build dependencies at this stage; future production tooling may replace it. The game is currently not a native Windows executable.
 
 ## Future architectural contracts
 

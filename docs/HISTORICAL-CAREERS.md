@@ -2,6 +2,10 @@
 
 User direction: begin in 2001/02 (CM 01/02), with a longer-term ambition to support starting in earlier seasons such as 1992/93, and retain a changing football world over a single career.
 
+## In-game priority, 2026-12-28
+
+The first step for H03 is a [separate native profile](CODESPACES.md#carreira-histórica) with Changing rules and Real regens selected for a new career. Check both settings before starting. The game uses retirements to make room for a real player, so exact debut dates are not guaranteed. The standalone planner is paused. It does not drive events in Bosman.
+
 ## Existing game vs companion
 
 The installed Bosman Edition remains the source of truth for simulation, results, promotions, transfers and career time. Its README documents starting seasons 2001/02–2026/27, changing competition rules and a Real Regens option. Investigate these supported options first rather than duplicating behavior. The current real 2001/02 save has changing rules enabled; Real Regens has not been validated in an actual long career. The 1992/93 starting point is a future research target, not a supported starting season in our current integration.
@@ -34,7 +38,7 @@ The current date comes from a user-confirmed snapshot interval: the save inspect
 |---|---|---|
 | H01 | Read real save season metadata and extract one named club roster | Implemented and checked on our 2001/02 career |
 | H02 | Versioned chronological event plan with validation and synthetic tests | Implemented; notices only |
-| H03 | Confirm actual Real Regens behavior across at least one season and compare against expected entry records | Pending |
+| H03 | Confirm actual Real Regens behavior across at least one season and compare against expected entry records | One transition checked in the 0.9.0 game log: 146 entries in 2002/03, see [audit](AUDITORIA.md). Comparison with expected records and longer runs pending |
 | H04 | Decode current date and match/competition data; snapshot and identity matching | Pending |
 | H05 | Establish provenance-backed historical player, staff, club and sponsorship datasets | First 29 independently researched player candidates in [newgens v0.1](../data/newgens/README.md); other categories pending |
 | H06 | Investigate earlier start (1992/93) via supported compatible custom database/calendar | Research target; not playable |
