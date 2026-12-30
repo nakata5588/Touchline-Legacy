@@ -10,7 +10,7 @@ type Member = { name: string; offset: number; size: number; storedSize: number }
 export type SaveInspection = {
   containerVersion: number; compression: 'stored' | 'compressed'; bytes: number;
   members: number; season: { startYear: number; changingRules: boolean } | null;
-  bosmanVersion: string | null; realRegens: boolean | null; inflation: boolean | null; firstSeasonTickets: boolean | null; presentData: string[]; warnings: string[];
+  bosmanVersion: string | null; realRegens: boolean | null; inflation: boolean | null; firstSeasonTickets: boolean | null; noDividends: boolean | null; presentData: string[]; warnings: string[];
 };
 
 async function readExact(file: FileHandle, offset: number, length: number): Promise<Buffer> {
@@ -106,7 +106,7 @@ export async function inspectSave(path: string): Promise<SaveInspection> {
     const {version,compressed,rows}=directory(await readExact(file,0,DIRECTORY_BYTES),before.size);
     const lookup=new Map(rows.map(row=>[row.name.toLowerCase(),row]));
     const out:SaveInspection={containerVersion:version,compression:compressed?'compressed':'stored',bytes:before.size,
-      members:rows.length,season:null,bosmanVersion:null,realRegens:null,inflation:null,firstSeasonTickets:null,presentData:[],warnings:[]};
+      members:rows.length,season:null,bosmanVersion:null,realRegens:null,inflation:null,firstSeasonTickets:null,noDividends:null,presentData:[],warnings:[]};
     for(const [name,label] of [['staff.dat','staff'],['player.dat','players'],['club.dat','clubs'],['club_comp.dat','competitions'],
       ['human_manager.dat','manager'],['fixtures_#.tmp.parts','fixtures (merged)'],['player stats history.tmp','player history']]) {
       if(lookup.has(name)) out.presentData.push(label);
@@ -132,9 +132,11 @@ export async function inspectSave(path: string): Promise<SaveInspection> {
           if(realPlayers===0||realPlayers===1)out.realRegens=realPlayers===1;
           const inflation=bytes[8+70];
           if(inflation===0||inflation===1)out.inflation=inflation===1;
-          // Located by comparing two new 0.9.0 careers that differ only in this rule.
+          // These two were located by comparing pairs of new 0.9.0 careers that differ only in one rule.
           const tickets=bytes[8+71];
           if(tickets===0||tickets===1)out.firstSeasonTickets=tickets===1;
+          const dividends=bytes[8+72];
+          if(dividends===0||dividends===1)out.noDividends=dividends===1;
         }
       } catch { /* Leave unrecognised data unknown. */ }
       if(out.realRegens===null)out.warnings.push('Unrecognised rule settings. Check Real Regens in the game.');

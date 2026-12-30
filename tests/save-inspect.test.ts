@@ -133,6 +133,14 @@ test('historical rules reader distinguishes enabled, disabled, missing and unkno
         assert.deepEqual([report.firstSeasonTickets,report.inflation],[flag===2?null:flag===1,false]);
       });
     }
+    rules[8+71]=0;
+    for(const flag of [0,1,2]) {
+      rules[8+72]=flag;
+      await withSave(fixture([['bosman_schema.dat',schema()],['bosman_rules.dat',rules]],version),async path=>{
+        const report=await inspectSave(path);
+        assert.deepEqual([report.noDividends,report.firstSeasonTickets,report.inflation],[flag===2?null:flag===1,false,false]);
+      });
+    }
     for(const entries of [
       [['bosman_schema.dat',schema()]],
       [['bosman_schema.dat',future],['bosman_rules.dat',rules]],
@@ -140,7 +148,7 @@ test('historical rules reader distinguishes enabled, disabled, missing and unkno
     ] as [string,Buffer][][]) {
       await withSave(fixture(entries,version),async path=>{
         const report=await inspectSave(path);
-        assert.deepEqual([report.realRegens,report.inflation,report.firstSeasonTickets],[null,null,null]);
+        assert.deepEqual([report.realRegens,report.inflation,report.firstSeasonTickets,report.noDividends],[null,null,null,null]);
       });
     }
   }

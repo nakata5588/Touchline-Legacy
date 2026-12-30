@@ -43,8 +43,8 @@ async function main() {
     if(!argument || rest.length<1 || rest.length>2) throw new Error('Specify the save, the exact division name and, to compare, a second save, each in quotes.');
     const state=(rule:boolean|null)=>rule===null?'not confirmed':rule?'on':'off';
     const rules=async(path:string)=>{
-      const {inflation,firstSeasonTickets}=await inspectSave(path);
-      return 'inflation rule: '+state(inflation)+'; first-season ticket money: '+state(firstSeasonTickets);
+      const {inflation,firstSeasonTickets,noDividends}=await inspectSave(path);
+      return 'inflation rule: '+state(inflation)+'; first-season ticket money: '+state(firstSeasonTickets)+'; no dividends: '+state(noDividends);
     };
     const report=await readFinances(argument,rest[0]);
     console.log(report.division+' — '+report.clubs.length+' clubs, '+report.inDebt+' in debt; '+await rules(argument));

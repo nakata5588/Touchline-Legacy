@@ -15,13 +15,14 @@ Revisto em 30 de dezembro de 2026, depois da [auditoria](AUDITORIA.md). Priorida
 | T7 | [Teste longo](CORRIGIR-COMPETICOES.md#teste-longo-200102-a-março-de-2008) sem regras opcionais e leitura das subidas e descidas num save | Uma carreira 0.9.0 de 2001/02 a março de 2008, sem erros nas tabelas; fim da correção confirmado |
 | T8 | [Comparação da inflação](REGRAS-DE-CARREIRA.md) e leitura de saldos e salários num save | Dois pares de carreiras 0.9.0 com a mesma semente, 2001/02 a julho de 2006; regra desligada por omissão |
 | T9 | [Comparação dos lugares anuais da primeira época](REGRAS-DE-CARREIRA.md) e comparação de dois saves, clube a clube | Um par de carreiras 0.9.0 com a mesma semente, 2001/02 a junho de 2003; regra desligada por omissão |
+| T10 | [Comparação dos dividendos](REGRAS-DE-CARREIRA.md) e leitura dessa regra num save | Um par de carreiras 0.9.0 com a mesma semente, 2001/02 até 22 de junho de 2002; regra desligada por omissão |
 
 ## A seguir, sem alterar o motor
 
 | Ordem | Entrega | Depende de | Pronto quando |
 |---|---|---|---|
 | 1 | Aceitação no teu Codespace e no Windows | Ti | Abres a tua carreira com as vistas modernas |
-| 2 | Regras de carreira longa: inflação, regens, forma, lugares anuais | Escolha tua das regras; as [comparações da inflação e dos lugares anuais](REGRAS-DE-CARREIRA.md) já estão feitas | Comparação de várias épocas com e sem as regras |
+| 2 | Regras de carreira longa: inflação, dividendos, regens, forma, lugares anuais | Escolha tua das regras; as [comparações das três regras de dinheiro](REGRAS-DE-CARREIRA.md) já estão feitas | Comparação de várias épocas com e sem as regras |
 | 3 | Ligar o catálogo da outra frente ao pacote de importação | Posições, lados e país com o nome do jogo em cada registo | Um registo real autorizado passa a verificação sem ajustes à mão |
 | 4 | Primeira correção real de uma competição | Um erro confirmado nas regras do jogo, com fonte | Mesma prova da T6, com a fonte no pacote |
 | 5 | Teste longo de 10 épocas com as regras escolhidas | 2 | Sem erros; reformas, entradas e plantéis dentro do esperado |

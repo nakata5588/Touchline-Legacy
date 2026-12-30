@@ -2,6 +2,16 @@
 
 Mais recente primeiro. Cada entrada diz o que foi feito, a prova, o que falta e o próximo passo.
 
+## 2026-12-30 — Comparação dos dividendos
+
+- **Feito:** o comando `finances` diz agora também se a regra `no_dividends` está ligada em cada save. Comparação em [REGRAS-DE-CARREIRA.md](REGRAS-DE-CARREIRA.md). A regra continua desligada no perfil.
+- **Prova no jogo 0.9.0 (Linux):** um par de carreiras de julho de 2001 a 22 de junho de 2002, com a mesma semente. Sem a regra, 38 clubes pagaram 290 milhões de libras em junho; em Inglaterra e Portugal, só 7. O ecrã Expenditure do Leeds mostra £14.111.440 sem a regra e £0 com ela. O save foi reaberto com a regra mantida.
+- **Descoberta:** no original, os dividendos travam só os clubes ricos. Tirá-los dá mais dinheiro aos grandes.
+- **Notas:** o `settings.txt` criado pelo jogo descreve cada opção em inglês. O ecrã de férias soma dias com +7 e volta na véspera à noite. Depois de o treinador perder o clube, o jogo propõe o nome do último save e pergunta se o substitui: o ficheiro `2002-06-16` tinha afinal a data de 22 de junho, confirmada no jogo nas duas carreiras.
+- **Falta:** várias épocas com esta regra; saber como o jogo calcula o valor; as restantes regras.
+- **Decisões do utilizador:** ligar ou não cada regra; uma correção real de competição, com fonte.
+- **Próximo passo:** comparar `fitness_fix` (condição física) numa época, com saves no fim da pausa de verão, que é quando a regra atua. As regras de regens e de treinadores precisam de mais épocas.
+
 ## 2026-12-30 — Comparação dos lugares anuais da primeira época
 
 - **Feito:** `npm run bosman -- finances "<save>" "<divisão>" "<segundo save>"` compara dois saves clube a clube e diz se a regra `first_season_tickets` está ligada em cada um. Comparação em [REGRAS-DE-CARREIRA.md](REGRAS-DE-CARREIRA.md). A regra continua desligada no perfil.

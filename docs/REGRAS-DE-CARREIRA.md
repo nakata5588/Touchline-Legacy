@@ -55,6 +55,35 @@ Saldo total em milhões de libras, sem → com a regra. São sempre os clubes qu
 
 **Limites:** é um só par. O efeito de setembro é geral; os valores de 2002 e 2003 misturam-se com jogos e transferências diferentes e podem ser acaso. Não foi medido para onde foi o dinheiro. Em 2003, um save é da tarde e o outro da noite do mesmo dia.
 
+## Sem dividendos aos acionistas (`no_dividends`)
+
+**O que o jogo diz:** nenhum clube paga dividendos aos acionistas no fim da época. O dinheiro fica no clube.
+
+### Prova no jogo 0.9.0
+
+Um par de carreiras de férias, de 14 de julho de 2001 a 22 de junho de 2002, em Linux, com a mesma base, as mesmas ligas e a mesma semente. No arranque, o único dado de regras diferente era o desta regra.
+
+O ecrã **Expenditure** do jogo tem uma linha **Dividends**. No Leeds, em junho de 2002, mostrava £14.111.440 sem a regra e £0 com ela.
+
+Dividendos de junho de 2002 na carreira sem a regra, em milhões de libras:
+
+| Clube | Saldo a 10 de junho | Dividendo |
+|---|---|---|
+| Leeds United | 48,8 | 14,1 |
+| Porto | 38,7 | 9,7 |
+| Manchester United | 37,3 | 7,5 |
+| Arsenal | 31,4 | 6,8 |
+| Liverpool | 41,9 | 6,5 |
+| Benfica | 16,4 | 3,6 |
+| Sporting | 20,8 | 2,8 |
+
+- **Só os clubes ricos pagam.** Foram 4 em 20 na Premier League, 3 em 18 na Primeira Liga e nenhum nas outras três divisões inglesas nem na Segunda Liga. Em todo o mundo pagaram 38 clubes, 290 milhões no total. Com a regra, nenhum pagou.
+- **O original trava os grandes.** Entre 10 e 22 de junho, Porto, Benfica e Sporting desceram entre 2,6 e 10,2 milhões. Com a regra subiram cerca de 1 milhão cada, como quase toda a liga.
+- **O que isto quer dizer para a escolha:** ligar a regra dá mais dinheiro a quem já tem mais. Os clubes já acumulam dinheiro a mais no jogo original, por isso pode agravar o problema. É uma conclusão nossa; várias épocas ficam **por confirmar**.
+- O save com a regra foi reaberto com ela desligada nas opções. O jogo manteve-a ligada, e continuou ligada depois de gravar outra vez.
+
+**Limites:** é um só par e uma só época. As duas carreiras já eram diferentes a 17 de maio. Um clube saudita já tinha então pago dividendos numa delas, o que pode explicar a separação: **por confirmar**. Por isso, a prova é o dividendo de cada clube, e não a diferença de saldos entre as duas. Não sabemos como o jogo calcula o valor. Os totais vêm de um campo do save localizado por observação: coincide com o ecrã do Leeds, o único clube comparado.
+
 ## Medir na tua carreira
 
 Só leitura; o save não muda.
@@ -63,7 +92,7 @@ Só leitura; o save não muda.
 npm run bosman -- finances "<carreira.sav>" "Primeira Liga"
 ```
 
-Mostra o saldo e os salários semanais de cada clube, a mediana, o total e se as duas regras de dinheiro acima estão ligadas. Usa o nome da divisão que o jogo mostra nessa época: a Segunda Liga passa a **Liga de Honra** em 2005/06. Os valores estão em libras, antes da moeda escolhida no jogo.
+Mostra o saldo e os salários semanais de cada clube, a mediana, o total e se as três regras de dinheiro acima estão ligadas. Usa o nome da divisão que o jogo mostra nessa época: a Segunda Liga passa a **Liga de Honra** em 2005/06. Os valores estão em libras, antes da moeda escolhida no jogo.
 
 Para comparar dois saves da mesma data, clube a clube, junta o segundo no fim. Os clubes que só estão numa das divisões são listados à parte:
 
@@ -71,10 +100,10 @@ Para comparar dois saves da mesma data, clube a clube, junta o segundo no fim. O
 npm run bosman -- finances "<carreira.sav>" "Primeira Liga" "<outra.sav>"
 ```
 
-O comando não lê a data do jogo: confirma-a tu.
+O comando não lê a data do jogo: confirma-a tu, dentro do jogo. O nome do ficheiro pode enganar se gravares por cima.
 
 O leitor foi comparado com a memória do próprio jogo: saldos iguais em 80 clubes em 2001 e em 52 clubes em 2006. O total de salários vem do campo que o código publicado descreve; é maior do que a soma dos contratos principais.
 
 ## Por comparar
 
-Regens (`regen_fixes`, `regen_fresh_skills`), estilo e reforma dos treinadores (`manager_style_fix`, `managers_retire_later`), condição física (`fitness_fix`) e a terceira regra de dinheiro, que elimina os dividendos aos acionistas no fim da época (`no_dividends`).
+Regens (`regen_fixes`, `regen_fresh_skills`), estilo e reforma dos treinadores (`manager_style_fix`, `managers_retire_later`) e condição física (`fitness_fix`).
