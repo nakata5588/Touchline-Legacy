@@ -10,7 +10,7 @@ type Member = { name: string; offset: number; size: number; storedSize: number }
 export type SaveInspection = {
   containerVersion: number; compression: 'stored' | 'compressed'; bytes: number;
   members: number; season: { startYear: number; changingRules: boolean } | null;
-  bosmanVersion: string | null; realRegens: boolean | null; inflation: boolean | null; firstSeasonTickets: boolean | null; noDividends: boolean | null; fitnessFix: boolean | null; presentData: string[]; warnings: string[];
+  bosmanVersion: string | null; realRegens: boolean | null; inflation: boolean | null; firstSeasonTickets: boolean | null; noDividends: boolean | null; fitnessFix: boolean | null; managersRetireLater: boolean | null; presentData: string[]; warnings: string[];
 };
 
 async function readExact(file: FileHandle, offset: number, length: number): Promise<Buffer> {
@@ -106,7 +106,7 @@ export async function inspectSave(path: string): Promise<SaveInspection> {
     const {version,compressed,rows}=directory(await readExact(file,0,DIRECTORY_BYTES),before.size);
     const lookup=new Map(rows.map(row=>[row.name.toLowerCase(),row]));
     const out:SaveInspection={containerVersion:version,compression:compressed?'compressed':'stored',bytes:before.size,
-      members:rows.length,season:null,bosmanVersion:null,realRegens:null,inflation:null,firstSeasonTickets:null,noDividends:null,fitnessFix:null,presentData:[],warnings:[]};
+      members:rows.length,season:null,bosmanVersion:null,realRegens:null,inflation:null,firstSeasonTickets:null,noDividends:null,fitnessFix:null,managersRetireLater:null,presentData:[],warnings:[]};
     for(const [name,label] of [['staff.dat','staff'],['player.dat','players'],['club.dat','clubs'],['club_comp.dat','competitions'],
       ['human_manager.dat','manager'],['fixtures_#.tmp.parts','fixtures (merged)'],['player stats history.tmp','player history']]) {
       if(lookup.has(name)) out.presentData.push(label);
@@ -139,6 +139,8 @@ export async function inspectSave(path: string): Promise<SaveInspection> {
           if(dividends===0||dividends===1)out.noDividends=dividends===1;
           const fitness=bytes[8+61];
           if(fitness===0||fitness===1)out.fitnessFix=fitness===1;
+          const retireLater=bytes[8+35];
+          if(retireLater===0||retireLater===1)out.managersRetireLater=retireLater===1;
         }
       } catch { /* Leave unrecognised data unknown. */ }
       if(out.realRegens===null)out.warnings.push('Unrecognised rule settings. Check Real Regens in the game.');
@@ -165,6 +167,38 @@ async function selectedTable(file:FileHandle, lookup:Map<string,Member>, name:st
   const bytes=await readExact(file,part.offset,compressed?part.storedSize:part.size);
   return compressed?decodeRuns(bytes,part.size):bytes;
 }
+type TableReader=(name:string,limit?:number)=>Promise<Buffer>;
+/** First, second and common names, checked against the counts in the save's own index. */
+async function nameTables(get:TableReader,index:Buffer):Promise<Buffer[]> {
+  const tables:Buffer[]=[];
+  for(const [name,id] of [['first_names.dat',13],['second_names.dat',14],['common_names.dat',15]] as const) {
+    let count:number|null=null;
+    for(let i=0;i<22;i++) {
+      const row=8+i*67;
+      if(index[row]&&index.readInt32LE(row+51)===id) {
+        if(count!==null||index.readInt32LE(row+63)!==1)throw new Error('Unsupported name index.');
+        count=index.readInt32LE(row+55);
+      }
+    }
+    const data=await get(name);
+    if(count===null||count<0||count*NAME_WIDTH!==data.length)throw new Error('Name index length mismatch.');
+    tables.push(data);
+  }
+  return tables;
+}
+/** Null when any part of the name cannot be resolved; never a guess. */
+function personName(staff:Buffer,tables:Buffer[],ref:number):{fullName:string;commonName:string|null}|null {
+  const parts=tables.map((table,j)=>{
+    const id=staff.readInt32LE(ref*STAFF_WIDTH+4+j*4);
+    if(id===-1)return '';
+    if(id<0||id>=table.length/NAME_WIDTH)return null;
+    const pos=id*NAME_WIDTH;
+    if(table.readInt32LE(pos+51)!==id)return null;
+    return nameText(table.subarray(pos,pos+51));
+  });
+  if(parts.includes(null)||!parts.some(Boolean))return null;
+  return {fullName:[parts[0],parts[1]].filter(Boolean).join(' '),commonName:parts[2]||null};
+}
 /** Read a single club roster from a supplied save. Format facts from Bosman's documented
  * save-name utility; original API and validation. No game files or records are written. */
 export async function readClubSquad(path:string,clubName:string):Promise<SquadSnapshot> {
@@ -179,20 +213,7 @@ export async function readClubSquad(path:string,clubName:string):Promise<SquadSn
     const clubs=await get('club.dat'), staff=await get('staff.dat'), index=await get('index.dat',MAX_METADATA);
     if(clubs.length%CLUB_WIDTH!==0||staff.length%STAFF_WIDTH!==0||index.length<8+22*67)
       throw new Error('Unsupported roster table layout.');
-    const tables:Buffer[]=[];
-    for(const [name,id] of [['first_names.dat',13],['second_names.dat',14],['common_names.dat',15]] as const) {
-      let count:number|null=null;
-      for(let i=0;i<22;i++) {
-        const row=8+i*67;
-        if(index[row]&&index.readInt32LE(row+51)===id) {
-          if(count!==null||index.readInt32LE(row+63)!==1)throw new Error('Unsupported name index.');
-          count=index.readInt32LE(row+55);
-        }
-      }
-      const data=await get(name);
-      if(count===null||count<0||count*NAME_WIDTH!==data.length)throw new Error('Name index length mismatch.');
-      tables.push(data);
-    }
+    const tables=await nameTables(get,index);
     const matches:number[]=[];
     for(let i=0;i<clubs.length/CLUB_WIDTH;i++) {
       const row=i*CLUB_WIDTH;
@@ -209,16 +230,9 @@ export async function readClubSquad(path:string,clubName:string):Promise<SquadSn
         result.unresolvedReferences++;continue;
       }
       seen.add(ref);
-      const parts=tables.map((table,j)=>{
-        const id=staff.readInt32LE(ref*STAFF_WIDTH+4+j*4);
-        if(id===-1)return '';
-        if(id<0||id>=table.length/NAME_WIDTH)return null;
-        const pos=id*NAME_WIDTH;
-        if(table.readInt32LE(pos+51)!==id)return null;
-        return nameText(table.subarray(pos,pos+51));
-      });
-      if(parts.includes(null)||!parts.some(Boolean)) {result.unresolvedReferences++;continue;}
-      result.players.push({staffRow:ref,fullName:[parts[0],parts[1]].filter(Boolean).join(' '),commonName:parts[2]||null});
+      const person=personName(staff,tables,ref);
+      if(!person) {result.unresolvedReferences++;continue;}
+      result.players.push({staffRow:ref,...person});
     }
     if(result.unresolvedReferences) result.warnings.push('Some squad references could not be resolved in the save staff table; omitted, not guessed.');
     const end=await file.stat();
@@ -400,5 +414,53 @@ export async function readCondition(path:string,name:string):Promise<DivisionCon
     if(start.size!==end.size||start.mtimeMs!==end.mtimeMs)throw new Error('Save changed during inspection.');
     if(!found.length)throw new Error('The division has no players in this save.');
     return {division:division.division,clubs:found.sort((a,b)=>b.average-a.average),players:all.length,average:mean(all),unresolvedReferences};
+  } finally {await file.close();}
+}
+
+const RETIREMENT_WIDTH=26;
+export interface PlannedRetirement { name:string|null; club:string|null; born:string; manager:boolean; due:string }
+export interface PlannedRetirements { players:number; staff:PlannedRetirement[] }
+/**
+ * Day of the year from zero, the year, then whether the day was counted with a 29 February.
+ * The game can hold a leap year without that mark, and then shows the date of a common year.
+ */
+function saveDate(day:number,year:number,leap:number):string {
+  if((leap!==0&&leap!==1)||day>364+leap||year<1850||year>2200)throw new Error('Unsupported date in this save.');
+  return year+new Date(Date.UTC(leap?2000:2001,0,1+day)).toISOString().slice(4,10);
+}
+/**
+ * People that the game has already put down to retire, and when. Players are only counted; other staff are listed, oldest first.
+ * retire.dat holds a count, then a record per person with the club, the date it was decided and the date it is due.
+ * Located by observation in 0.9.0 careers. Data of unknown meaning follows the list and is left alone.
+ */
+export async function readRetirements(path:string):Promise<PlannedRetirements> {
+  const file=await open(path,'r');
+  try {
+    const start=await file.stat();
+    if(!start.isFile()||start.size<DIRECTORY_BYTES)throw new Error('Not a complete save container.');
+    const {compressed,rows}=directory(await readExact(file,0,DIRECTORY_BYTES),start.size);
+    const lookup=new Map(rows.map(r=>[r.name.toLowerCase(),r]));
+    const get=(table:string,limit?:number)=>selectedTable(file,lookup,table,compressed,limit);
+    const list=await get('retire.dat',MAX_METADATA), staff=await get('staff.dat'), clubs=await get('club.dat');
+    const index=await get('index.dat',MAX_METADATA);
+    if(clubs.length%CLUB_WIDTH!==0||staff.length%STAFF_WIDTH!==0||index.length<8+22*67||
+      list.length<4||4+list.readUInt32LE(0)*RETIREMENT_WIDTH>list.length)throw new Error('Unsupported retirement table layout.');
+    const tables=await nameTables(get,index), found:PlannedRetirements={players:0,staff:[]}, seen=new Set<number>();
+    for(let i=0;i<list.readUInt32LE(0);i++) {
+      const row=4+i*RETIREMENT_WIDTH, ref=list.readInt32LE(row), club=list.readInt32LE(row+4);
+      if(ref<0||ref>=staff.length/STAFF_WIDTH||staff.readInt32LE(ref*STAFF_WIDTH)!==ref||seen.has(ref)||
+        club<-1||club>=clubs.length/CLUB_WIDTH)throw new Error('Unsupported retirement table layout.');
+      seen.add(ref);
+      const dueYear=list.readUInt16LE(row+18), person=ref*STAFF_WIDTH;
+      // Here the mark is not filled in, so the year itself decides. No due date in a leap year has been checked in the game.
+      const due=saveDate(list.readUInt16LE(row+16),dueYear,dueYear%4===0?1:0);
+      if(staff.readInt32LE(person+97)!==-1){found.players++;continue;}
+      found.staff.push({name:personName(staff,tables,ref)?.fullName||null,due,born:saveDate(staff.readUInt16LE(person+16),staff.readUInt16LE(person+18),staff.readInt32LE(person+20)),
+        club:club<0?null:nameText(clubs.subarray(club*CLUB_WIDTH+4,club*CLUB_WIDTH+55)),manager:staff[person+61]===5});
+    }
+    const end=await file.stat();
+    if(start.size!==end.size||start.mtimeMs!==end.mtimeMs)throw new Error('Save changed during inspection.');
+    found.staff.sort((a,b)=>a.born.localeCompare(b.born));
+    return found;
   } finally {await file.close();}
 }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { inspectSave, readClubSquad, clubLabels, readDivisions, readFinances, compareFinances, readCondition } from '../src/companion/save-inspect.ts';
+import { inspectSave, readClubSquad, clubLabels, readDivisions, readFinances, compareFinances, readCondition, readRetirements } from '../src/companion/save-inspect.ts';
 
 const headerSize=268012, entrySize=268;
 function season(year=2001,rules=1) {
@@ -149,6 +149,14 @@ test('historical rules reader distinguishes enabled, disabled, missing and unkno
         assert.deepEqual([report.fitnessFix,report.noDividends,report.inflation],[flag===2?null:flag===1,false,false]);
       });
     }
+    rules[8+61]=0;
+    for(const flag of [0,1,2]) {
+      rules[8+35]=flag;
+      await withSave(fixture([['bosman_schema.dat',schema()],['bosman_rules.dat',rules]],version),async path=>{
+        const report=await inspectSave(path);
+        assert.deepEqual([report.managersRetireLater,report.fitnessFix,report.realRegens],[flag===2?null:flag===1,false,true]);
+      });
+    }
     for(const entries of [
       [['bosman_schema.dat',schema()]],
       [['bosman_schema.dat',future],['bosman_rules.dat',rules]],
@@ -156,7 +164,7 @@ test('historical rules reader distinguishes enabled, disabled, missing and unkno
     ] as [string,Buffer][][]) {
       await withSave(fixture(entries,version),async path=>{
         const report=await inspectSave(path);
-        assert.deepEqual([report.realRegens,report.inflation,report.firstSeasonTickets,report.noDividends,report.fitnessFix],[null,null,null,null,null]);
+        assert.deepEqual([report.realRegens,report.inflation,report.firstSeasonTickets,report.noDividends,report.fitnessFix,report.managersRetireLater],[null,null,null,null,null,null]);
       });
     }
   }
@@ -276,4 +284,51 @@ test('refuses unknown condition layouts',async()=>{
     await withSave(divisionFixture(3,squads([[0,1]]),entries),async file=>
       assert.rejects(readCondition(file,'Top Flight'),/Unsupported condition table/));
   await withSave(divisionFixture(3,squads([[0]]),[staff]),async file=>assert.rejects(readCondition(file,'Top Flight'),/injury.dat/));
+});
+
+// One record per person put down to retire, then other data that the reader must leave alone.
+function retirementFixture(version:number,change?:(list:Buffer,staff:Buffer)=>void) {
+  const staff=Buffer.alloc(4*110), list=Buffer.alloc(4+3*26+20,0xff), index=Buffer.alloc(8+22*67);
+  const date=(b:Buffer,at:number,day:number,year:number)=>{b.writeUInt16LE(day,at);b.writeUInt16LE(year,at+2);b.writeInt32LE(0,at+4);};
+  // player record or none, job, day and year of birth
+  ([[7,11,0,1967],[-1,5,48,1933],[-1,9,31,1930],[-1,5,0,1950]] as const).forEach(([player,job,day,year],i)=>{
+    const row=i*110;
+    staff.writeInt32LE(i,row);for(let j=0;j<3;j++)staff.writeInt32LE(0,row+4+j*4);
+    date(staff,row+16,day,year);staff[row+61]=job;staff.writeInt32LE(player,row+97);
+  });
+  list.writeUInt32LE(3,0);
+  [[0,0],[1,1],[2,-1]].forEach(([ref,club],i)=>{
+    const row=4+i*26;
+    list.writeInt32LE(ref,row);list.writeInt32LE(club,row+4);date(list,row+8,1,2001);date(list,row+16,170+i,2002);
+    list.writeInt32LE(-7,row+20); // The game leaves this part of the due date unfilled.
+  });
+  for(let i=0;i<3;i++){const row=8+i*67;index[row]=1;index.writeInt32LE(13+i,row+51);index.writeInt32LE(1,row+55);index.writeInt32LE(1,row+63);}
+  change?.(list,staff);
+  return divisionFixture(version,undefined,[['staff.dat',staff],['retire.dat',list],['index.dat',index],
+    ['first_names.dat',nameTable('Nilo')],['second_names.dat',nameTable('Serrin')],['common_names.dat',nameTable('')]]);
+}
+test('lists the staff put down to retire, without changing the save',async()=>{
+  for(const version of [3,4]) {
+    const blob=retirementFixture(version);
+    await withSave(blob,async file=>{
+      assert.deepEqual(await readRetirements(file),{players:1,staff:[
+        {name:'Nilo Serrin',club:null,born:'1930-02-01',manager:false,due:'2002-06-22'},
+        {name:'Nilo Serrin',club:'Eastwick',born:'1933-02-18',manager:true,due:'2002-06-21'}]});
+      assert.deepEqual(await readFile(file),blob);
+    });
+  }
+  await withSave(retirementFixture(3,list=>list.writeUInt32LE(0,0)),async file=>
+    assert.deepEqual(await readRetirements(file),{players:0,staff:[]}));
+  // The same day of a leap year, without and with the mark that counts 29 February.
+  for(const [leap,born] of [[0,'1940-05-18'],[1,'1940-05-17']] as const)
+    await withSave(retirementFixture(3,(_,staff)=>{staff.writeUInt16LE(137,110+16);staff.writeUInt16LE(1940,110+18);staff.writeInt32LE(leap,110+20);}),
+      async file=>assert.equal((await readRetirements(file)).staff[1].born,born));
+  await withSave(retirementFixture(3,(_,staff)=>staff.writeInt32LE(9,110+4)),async file=>
+    assert.equal((await readRetirements(file)).staff[1].name,null));
+});
+test('refuses unknown retirement layouts',async()=>{
+  for(const change of [(l:Buffer)=>l.writeUInt32LE(5,0),(l:Buffer)=>l.writeInt32LE(4,4),(l:Buffer)=>l.writeInt32LE(0,4+26),
+    (l:Buffer)=>l.writeInt32LE(4,8),(l:Buffer)=>l.writeUInt16LE(365,4+16),(_:Buffer,s:Buffer)=>s.writeInt32LE(2,110+20),(_:Buffer,s:Buffer)=>s.writeInt32LE(9,110)])
+    await withSave(retirementFixture(3,change),async file=>assert.rejects(readRetirements(file),/Unsupported/));
+  await withSave(divisionFixture(3),async file=>assert.rejects(readRetirements(file),/retire.dat/));
 });

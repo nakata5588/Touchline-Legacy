@@ -1,6 +1,6 @@
 import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
-import { inspectSave, readClubSquad, readDivisions, readFinances, compareFinances, readCondition } from '../companion/save-inspect.ts';
+import { inspectSave, readClubSquad, readDivisions, readFinances, compareFinances, readCondition, readRetirements } from '../companion/save-inspect.ts';
 import { validateHistoryPack, dueEvents } from '../companion/history.ts';
 import { inventorySaveFolder, launchExistingGame, saveFolder } from './bosman.ts';
 
@@ -69,6 +69,14 @@ async function main() {
     console.table(report.clubs);
     if(report.unresolvedReferences)console.warn(report.unresolvedReferences+' squad references could not be resolved; omitted, not guessed.');
     console.log('Read-only: condition as the save holds it, with reserves and youths. This command does not read the in-game date.');
+  } else if (command === 'retirements') {
+    if(!argument) throw new Error('Specify a .sav file.');
+    const report=await readRetirements(argument);
+    const {managersRetireLater}=await inspectSave(argument);
+    console.log('Put down to retire: '+report.players+' players and '+report.staff.length+' other staff; managers retire later rule: '
+      +(managersRetireLater===null?'not confirmed':managersRetireLater?'on':'off'));
+    console.table(report.staff.map(p=>({...p,name:p.name??'not resolved',club:p.club??'none'})));
+    console.log('Read-only: the list as the save holds it. The game adds people during the season. It is hidden information: the profile screen does not show it. This command does not read the in-game date.');
   } else if (command === 'timeline') {
     if(!argument || rest.length!==2) throw new Error('Pass the timeline JSON path, previous date and snapshot date (YYYY-MM-DD).');
     const pack=validateHistoryPack(JSON.parse(await readFile(argument,'utf8')));
@@ -83,6 +91,7 @@ async function main() {
       'npm run bosman -- divisions "<career.sav>" "<optional division name>"\n' +
       'npm run bosman -- finances "<career.sav>" "<division name>" "<optional second career.sav>"\n' +
       'npm run bosman -- condition "<career.sav>" "<division name>"\n' +
+      'npm run bosman -- retirements "<career.sav>"\n' +
       'npm run bosman -- timeline "<timeline.json>" YYYY-MM-DD YYYY-MM-DD');
   } else {
     throw new Error('Unknown command. Run npm run bosman -- help.');

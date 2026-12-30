@@ -111,6 +111,31 @@ Condição média dos jogadores de cada divisão, sem → com a regra:
 
 **Limites:** é um só par e pouco mais de uma época. Não medimos lesões, resultados nem jogos de preparação. O efeito na primavera dos países não selecionados fica **por confirmar**. As médias incluem reservas e jovens.
 
+## Reforma dos treinadores (`managers_retire_later`)
+
+**O que o jogo diz:** quem não joga, incluindo treinadores, reforma-se aos 65 anos mais 0 a 9 se estiver sem clube, e aos 70 mais 0 a 4 se tiver clube.
+
+### Prova no jogo 0.9.0
+
+Um par de carreiras de férias, de 14 de julho de 2001 a 24 de julho de 2003, em Linux, com a mesma base, as mesmas ligas (Inglaterra e Portugal) e a mesma semente. No arranque, os saves só diferiam no dado da regra e na lista de reformas.
+
+O caso mais visível é **Bobby Robson**, treinador do Newcastle, de 68 anos no arranque. Sem a regra, a reforma já estava marcada para junho de 2002. A 19 de julho de 2002, a pesquisa do jogo já não o encontrava. Com a regra, continuava no Newcastle.
+
+Pessoas que saíram do jogo, sem → com a regra:
+
+| Grupo | Até 19 jul. 2002 | De 2002 a 24 jul. 2003 | Total |
+|---|---|---|---|
+| Treinadores principais com clube | 1 → 0 | 2 → 0 | 3 → 0 |
+| Treinadores principais sem clube, incluindo selecionadores | 4 → 3 | 4 → 0 | 8 → 3 |
+| Restante pessoal (adjuntos, olheiros, dirigentes e outros) | 43 → 31 | 59 → 62 | 102 → 93 |
+
+- **Os treinadores principais ficam mais tempo.** No verão de 2003, com a regra, nenhum tinha a reforma marcada. Sem ela eram 7, entre eles os do Derby e do Parma.
+- **No restante pessoal quase nada muda.** Em 2003 saíram 34 pessoas de 63 anos ou a caminho deles sem a regra e 38 com ela, embora o texto da opção fale em 70 anos para quem tem clube. Não sabemos porquê: **por confirmar**.
+- **Há entre 481 e 504 treinadores principais em cada save.** Três reformas em duas épocas são poucas. O efeito maior deve aparecer em carreiras longas. É uma conclusão nossa.
+- As verificações de tabelas do próprio jogo deram zero problemas. O save com a regra foi reaberto com ela desligada nas opções; gravado outra vez, manteve-a ligada.
+
+**Limites:** é um só par e duas épocas. As duas carreiras seguem caminhos diferentes, por isso parte da distância é acaso. Contámos como saída uma pessoa cujo registo passou a ser de outra; não distinguimos a reforma de outra causa. Três treinadores sem clube saíram com a regra ligada, com 57 anos ou menos.
+
 ## Medir na tua carreira
 
 Só leitura; o save não muda.
@@ -139,6 +164,14 @@ npm run bosman -- condition "<carreira.sav>" "Primeira Liga"
 
 Diz também se a regra `fitness_fix` está ligada. O campo foi localizado por observação e coincide com o ecrã do Arsenal em julho de 2001 e em julho de 2002. Um jogador com lesão ligeira pode aparecer no jogo com menos: 90% no ecrã e 100% no save.
 
+Para as reformas já marcadas, com a data prevista:
+
+```bash
+npm run bosman -- retirements "<carreira.sav>"
+```
+
+Conta os jogadores e lista o restante pessoal, com clube e data de nascimento. Diz também se a regra `managers_retire_later` está ligada. Atenção: **revela informação escondida**. O perfil de Colin Addison, do Swansea, não mostrava a reforma já marcada. A lista foi localizada por observação; os 15 nomes de 2001 saíram todos do clube até julho de 2002. Duas datas de nascimento coincidem com o ecrã do jogo. Uma data prevista num ano bissexto pode falhar por um dia: **por confirmar**.
+
 ## Por comparar
 
-Regens (`regen_fixes`, `regen_fresh_skills`) e estilo e reforma dos treinadores (`manager_style_fix`, `managers_retire_later`).
+Regens (`regen_fixes`, `regen_fresh_skills`) e estilo dos treinadores (`manager_style_fix`).

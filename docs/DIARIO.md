@@ -2,6 +2,17 @@
 
 Mais recente primeiro. Cada entrada diz o que foi feito, a prova, o que falta e o próximo passo.
 
+## 2026-12-30 — Comparação da reforma dos treinadores
+
+- **Feito:** `npm run bosman -- retirements "<save>"` mostra, só por leitura, as reformas já marcadas e se a regra `managers_retire_later` está ligada. Comparação em [REGRAS-DE-CARREIRA.md](REGRAS-DE-CARREIRA.md). A regra continua desligada no perfil.
+- **Prova no jogo 0.9.0 (Linux):** um par de carreiras de julho de 2001 a 24 de julho de 2003, com a mesma semente. Saíram 3 treinadores principais com clube sem a regra e nenhum com ela. A pesquisa do jogo confirma: Bobby Robson desapareceu sem a regra e continua no Newcastle com ela. Zero problemas nas tabelas; save reaberto e gravado com a regra mantida.
+- **Descoberta:** adjuntos, olheiros e dirigentes saem quase ao mesmo ritmo com a regra, por volta dos 63 anos, ao contrário do que o texto da opção sugere. Causa **por confirmar**.
+- **Erro nosso encontrado e corrigido:** a primeira leitura dava um dia a menos em algumas datas de nascimento de anos bissextos. O ecrã do jogo mostrou-o antes do commit.
+- **Notas:** o save já traz no arranque a lista de quem se vai reformar no verão seguinte (`retire.dat`). Uma época demorou cerca de 14 minutos, com ecrã e duas carreiras ao mesmo tempo. O `xdotool` teve de ser instalado. A sessão começou 12 minutos depois do commit anterior: até passarem 20 minutos, só correram os testes no jogo, fora do repositório.
+- **Falta:** mais épocas e um segundo par; perceber o caso do restante pessoal; regens e estilo dos treinadores.
+- **Decisões do utilizador:** ligar ou não cada regra; uma correção real de competição, com fonte.
+- **Próximo passo:** comparar `manager_style_fix`: medir num save o estilo dos treinadores novos, no arranque e um ano depois. As regras de regens ficam para o fim, porque precisam de mais épocas e tocam na outra frente.
+
 ## 2026-12-30 — Comparação da condição física
 
 - **Feito:** `npm run bosman -- condition "<save>" "<divisão>"` mostra, só por leitura, a condição média e mínima de cada clube e se a regra `fitness_fix` está ligada. Comparação em [REGRAS-DE-CARREIRA.md](REGRAS-DE-CARREIRA.md). A regra continua desligada no perfil.

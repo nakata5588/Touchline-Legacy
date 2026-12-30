@@ -94,7 +94,7 @@ Estado em 28 de dezembro de 2026, face à Bosman 0.9.0. A prova de cada via est�
 | Correções de competições | `formats.tsv`, gerado por [`dados:competicoes`](CORRIGIR-COMPETICOES.md) | Dados | 4 | 5 | 4 | M | B | — |
 | Jogadores investigados pela outra frente | Podem entrar numa base de dados, sem data futura | Dados; com data: Autor | 5 | 5 | 5 | M | B | P1 |
 | Novos clubes, fusões, mudanças de nome | O jogo aplica movimentos entre divisões; o resto por confirmar | Dados / Autor | 4 | 5 | 4 | A | B | P2 |
-| Correções de carreiras longas | `regen_fixes`, `regen_fresh_skills`, `manager_style_fix`, `managers_retire_later` | Regra | 5 | 4 | 5 | B | B | P1 |
+| Correções de carreiras longas | `regen_fixes`, `regen_fresh_skills`, `manager_style_fix`; `managers_retire_later`, [comparada](REGRAS-DE-CARREIRA.md) em duas épocas | Regra | 5 | 4 | 5 | B | B | P1 |
 | Começar antes de 2001/02 | Não suportado | Autor | 4 | 5 | 4 | A | B | P3 |
 
 ## O que cada geração trouxe e o que nos interessa
