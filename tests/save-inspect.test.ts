@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { inspectSave, readClubSquad, clubLabels, readDivisions, readFinances, compareFinances, readCondition, readRetirements } from '../src/companion/save-inspect.ts';
+import { inspectSave, readClubSquad, clubLabels, readDivisions, readFinances, compareFinances, readCondition, readRetirements, readManagerStyles } from '../src/companion/save-inspect.ts';
 
 const headerSize=268012, entrySize=268;
 function season(year=2001,rules=1) {
@@ -157,6 +157,14 @@ test('historical rules reader distinguishes enabled, disabled, missing and unkno
         assert.deepEqual([report.managersRetireLater,report.fitnessFix,report.realRegens],[flag===2?null:flag===1,false,true]);
       });
     }
+    rules[8+35]=0;
+    for(const flag of [0,1,2]) {
+      rules[8+90]=flag;
+      await withSave(fixture([['bosman_schema.dat',schema()],['bosman_rules.dat',rules]],version),async path=>{
+        const report=await inspectSave(path);
+        assert.deepEqual([report.managerStyleFix,report.managersRetireLater],[flag===2?null:flag===1,false]);
+      });
+    }
     for(const entries of [
       [['bosman_schema.dat',schema()]],
       [['bosman_schema.dat',future],['bosman_rules.dat',rules]],
@@ -164,7 +172,7 @@ test('historical rules reader distinguishes enabled, disabled, missing and unkno
     ] as [string,Buffer][][]) {
       await withSave(fixture(entries,version),async path=>{
         const report=await inspectSave(path);
-        assert.deepEqual([report.realRegens,report.inflation,report.firstSeasonTickets,report.noDividends,report.fitnessFix,report.managersRetireLater],[null,null,null,null,null,null]);
+        assert.deepEqual([report.realRegens,report.inflation,report.firstSeasonTickets,report.noDividends,report.fitnessFix,report.managersRetireLater,report.managerStyleFix],[null,null,null,null,null,null,null]);
       });
     }
   }
@@ -331,4 +339,45 @@ test('refuses unknown retirement layouts',async()=>{
     (l:Buffer)=>l.writeInt32LE(4,8),(l:Buffer)=>l.writeUInt16LE(365,4+16),(_:Buffer,s:Buffer)=>s.writeInt32LE(2,110+20),(_:Buffer,s:Buffer)=>s.writeInt32LE(9,110)])
     await withSave(retirementFixture(3,change),async file=>assert.rejects(readRetirements(file),/Unsupported/));
   await withSave(divisionFixture(3),async file=>assert.rejects(readRetirements(file),/retire.dat/));
+});
+
+// Three managers, of whom one has no club and one also plays, and an assistant. The third club has no manager.
+function styleFixture(version:number,change?:(staff:Buffer,abilities:Buffer)=>void) {
+  const staff=Buffer.alloc(4*110), abilities=Buffer.alloc(4*68), index=Buffer.alloc(8+22*67);
+  // job, club, reference, then attacking, directness and pressing
+  ([[5,1,2,[15,4,16]],[5,-1,1,[1,1,1]],[9,2,0,[2,2,2]],[12,0,3,[8,11,20]]] as const).forEach(([job,club,ref,style],i)=>{
+    const row=i*110, person=ref*68;
+    staff.writeInt32LE(i,row);for(let j=0;j<3;j++)staff.writeInt32LE(0,row+4+j*4);
+    staff.writeInt32LE(club,row+57);staff[row+61]=job;staff.writeInt32LE(-1,row+97);staff.writeInt32LE(ref,row+105);
+    abilities.writeInt32LE(ref,person);[14,19,31].forEach((at,j)=>{abilities[person+at]=style[j];});
+  });
+  for(let i=0;i<3;i++){const row=8+i*67;index[row]=1;index.writeInt32LE(13+i,row+51);index.writeInt32LE(1,row+55);index.writeInt32LE(1,row+63);}
+  change?.(staff,abilities);
+  return divisionFixture(version,undefined,[['staff.dat',staff],['nonplayer.dat',abilities],['index.dat',index],
+    ['first_names.dat',nameTable('Nilo')],['second_names.dat',nameTable('Serrin')],['common_names.dat',nameTable('')]]);
+}
+test('reads the styles of the managers of one division, without changing the save',async()=>{
+  for(const version of [3,4]) {
+    const blob=styleFixture(version);
+    await withSave(blob,async file=>{
+      assert.deepEqual(await readManagerStyles(file,'top flight'),{division:'Top Flight',withoutManager:[],managers:[
+        {club:'Eastwick',manager:'Nilo Serrin',attacking:15,directness:4,pressing:16},
+        {club:'Northmoor',manager:'Nilo Serrin',attacking:8,directness:11,pressing:20}],
+        averages:{attacking:11.5,directness:7.5,pressing:18}});
+      await assert.rejects(readManagerStyles(file,'Lower Flight'),/no managers/);
+      await assert.rejects(readManagerStyles(file,'Unknown'),/Division not found/);
+      assert.deepEqual(await readFile(file),blob);
+    });
+  }
+  // Nothing is guessed for a manager without a record of abilities or with an unknown name.
+  await withSave(styleFixture(3,staff=>{staff.writeInt32LE(-1,105);staff.writeInt32LE(9,330+4);}),async file=>{
+    const report=await readManagerStyles(file,'Top Flight');
+    assert.deepEqual([report.withoutManager,report.managers.length,report.managers[0].manager],[['Eastwick'],1,null]);
+  });
+});
+test('refuses unknown manager layouts',async()=>{
+  for(const change of [(s:Buffer)=>s.writeInt32LE(9,57),(s:Buffer)=>s.writeInt32LE(1,330+57),(s:Buffer)=>s.writeInt32LE(4,105),
+    (s:Buffer)=>s.writeInt32LE(7,0),(_:Buffer,a:Buffer)=>a.writeInt32LE(1,2*68),(_:Buffer,a:Buffer)=>{a[2*68+31]=21;},(_:Buffer,a:Buffer)=>{a[2*68+14]=0;}])
+    await withSave(styleFixture(3,change),async file=>assert.rejects(readManagerStyles(file,'Top Flight'),/Unsupported manager table/));
+  await withSave(divisionFixture(3),async file=>assert.rejects(readManagerStyles(file,'Top Flight'),/staff.dat/));
 });

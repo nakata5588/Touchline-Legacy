@@ -2,6 +2,16 @@
 
 Mais recente primeiro. Cada entrada diz o que foi feito, a prova, o que falta e o próximo passo.
 
+## 2026-12-30 — Comparação do estilo dos treinadores
+
+- **Feito:** `npm run bosman -- styles "<save>" "<divisão>"` mostra, só por leitura, o ataque, o jogo direto e a pressão do treinador de cada clube e se a regra `manager_style_fix` está ligada. Comparação em [REGRAS-DE-CARREIRA.md](REGRAS-DE-CARREIRA.md). A regra continua desligada no perfil.
+- **Prova no jogo 0.9.0 (Linux):** um par de carreiras de julho de 2001 a 12 de julho de 2002, com a mesma semente. Sem a regra, nenhum dos 42 treinadores que chegaram a um clube mudou de estilo; com ela, mudaram 21 de 41. O perfil de Steve Cotterill e o de Steve Spooner no jogo confirmam-no nas duas carreiras. Zero problemas nas tabelas; save reaberto e gravado com a regra mantida.
+- **Erro nosso encontrado e corrigido:** a primeira leitura não contava os jogadores-treinadores, que têm outro código de função. O Scunthorpe aparecia sem treinador.
+- **Notas:** a sessão começou 11 minutos depois do commit anterior; o teste no jogo correu fora do repositório. Se o treinador perder o clube, o jogo propõe o nome do save antigo: guarda uma cópia antes de aceitar.
+- **Falta:** mais épocas e um segundo par; o efeito em táticas e resultados; as duas regras de regens.
+- **Decisões do utilizador:** ligar ou não cada regra; uma correção real de competição, com fonte.
+- **Próximo passo:** comparar `regen_fresh_skills`, só para informar a escolha: medir num save a Antecipação e a Decisão dos jogadores novos ao fim de um ano. É a última comparação que não depende do utilizador, com `regen_fixes`; não tocar no trabalho da outra frente.
+
 ## 2026-12-30 — Comparação da reforma dos treinadores
 
 - **Feito:** `npm run bosman -- retirements "<save>"` mostra, só por leitura, as reformas já marcadas e se a regra `managers_retire_later` está ligada. Comparação em [REGRAS-DE-CARREIRA.md](REGRAS-DE-CARREIRA.md). A regra continua desligada no perfil.

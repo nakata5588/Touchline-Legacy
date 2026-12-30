@@ -1,12 +1,12 @@
 import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
-import { inspectSave, readClubSquad, readDivisions, readFinances, compareFinances, readCondition, readRetirements } from '../companion/save-inspect.ts';
+import { inspectSave, readClubSquad, readDivisions, readFinances, compareFinances, readCondition, readRetirements, readManagerStyles } from '../companion/save-inspect.ts';
 import { validateHistoryPack, dueEvents } from '../companion/history.ts';
 import { inventorySaveFolder, launchExistingGame, saveFolder } from './bosman.ts';
 
 async function main() {
   const [command, argument, ...rest] = process.argv.slice(2);
-  if (!['timeline','squad','divisions','finances','condition'].includes(command??'') && rest.length) throw new Error('Paths containing spaces must be quoted.');
+  if (!['timeline','squad','divisions','finances','condition','styles'].includes(command??'') && rest.length) throw new Error('Paths containing spaces must be quoted.');
   if (command === 'launch') {
     if (!argument) throw new Error('Specify the executable path of your existing installation.');
     const game = await launchExistingGame(argument);
@@ -77,6 +77,15 @@ async function main() {
       +(managersRetireLater===null?'not confirmed':managersRetireLater?'on':'off'));
     console.table(report.staff.map(p=>({...p,name:p.name??'not resolved',club:p.club??'none'})));
     console.log('Read-only: the list as the save holds it. The game adds people during the season. It is hidden information: the profile screen does not show it. This command does not read the in-game date.');
+  } else if (command === 'styles') {
+    if(!argument || rest.length!==1) throw new Error('Specify the save and the exact division name, each in quotes.');
+    const report=await readManagerStyles(argument,rest[0]);
+    const {managerStyleFix}=await inspectSave(argument);
+    console.log(report.division+' — '+report.managers.length+' managers; manager style rule: '
+      +(managerStyleFix===null?'not confirmed':managerStyleFix?'on':'off'));
+    console.table([...report.managers.map(m=>({...m,manager:m.manager??'not resolved'})),{club:'Average',manager:'',...report.averages}]);
+    if(report.withoutManager.length)console.log('No computer manager: '+report.withoutManager.join(', '));
+    console.log('Read-only: styles from 1 to 20, as the save holds them. This command does not read the in-game date.');
   } else if (command === 'timeline') {
     if(!argument || rest.length!==2) throw new Error('Pass the timeline JSON path, previous date and snapshot date (YYYY-MM-DD).');
     const pack=validateHistoryPack(JSON.parse(await readFile(argument,'utf8')));
@@ -92,6 +101,7 @@ async function main() {
       'npm run bosman -- finances "<career.sav>" "<division name>" "<optional second career.sav>"\n' +
       'npm run bosman -- condition "<career.sav>" "<division name>"\n' +
       'npm run bosman -- retirements "<career.sav>"\n' +
+      'npm run bosman -- styles "<career.sav>" "<division name>"\n' +
       'npm run bosman -- timeline "<timeline.json>" YYYY-MM-DD YYYY-MM-DD');
   } else {
     throw new Error('Unknown command. Run npm run bosman -- help.');

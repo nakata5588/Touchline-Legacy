@@ -136,6 +136,35 @@ Pessoas que saíram do jogo, sem → com a regra:
 
 **Limites:** é um só par e duas épocas. As duas carreiras seguem caminhos diferentes, por isso parte da distância é acaso. Contámos como saída uma pessoa cujo registo passou a ser de outra; não distinguimos a reforma de outra causa. Três treinadores sem clube saíram com a regra ligada, com 57 anos ou menos.
 
+## Estilo dos treinadores (`manager_style_fix`)
+
+**O que o jogo diz:** quando um clube do computador contrata um treinador, ele recebe o Ataque, o Jogo direto e a Pressão de um treinador do primeiro dia, de um clube do mesmo nível. Os valores que a base de dados já dá mantêm-se. Não se aplica ao teu clube nem às seleções.
+
+### Prova no jogo 0.9.0
+
+Um par de carreiras de férias, de 14 de julho de 2001 a 12 de julho de 2002, em Linux, com a mesma base, as mesmas ligas (Inglaterra e Portugal) e a mesma semente. No arranque, os saves só diferiam no dado da regra e em três bytes de um ficheiro geral; clubes, pessoas e estilos eram iguais.
+
+| Medida, num ano | Sem a regra | Com a regra |
+|---|---|---|
+| Treinadores que chegaram a um clube | 42 | 41 |
+| Destes, os que mudaram de estilo | 0 | 21 |
+
+Dois treinadores vistos no ecrã de perfil do jogo:
+
+| Treinador | Sem a regra | Com a regra |
+|---|---|---|
+| Steve Cotterill | Cardiff: "cautious but direct style" | Blackpool: "no preferred style" |
+| Steve Spooner | Cheltenham: "no preferred style" | Leyton Orient: "direct attacking style" e "close down the opposition" |
+
+- **Sem a regra, o treinador leva o seu estilo para o clube novo.** Com ela, cerca de metade muda ao ser contratada.
+- **Os outros 20 não mudaram** porque a base de dados já dá os três valores deles. É a nossa leitura de um dado do save que bate certo nos 41 casos.
+- **Os valores novos vêm de treinadores do primeiro dia**, como o texto promete. Não confirmámos que o clube de origem seja do mesmo nível: **por confirmar**.
+- **Num ano, as médias por divisão pouco mudam** nas duas carreiras. O efeito pensado para carreiras longas não foi medido.
+- **O que isto quer dizer para a escolha:** a regra protege o estilo dos clubes, mas tira identidade a treinadores conhecidos sem estilo na base. Jim Jefferies, por exemplo, ficou com outros valores no Wimbledon. É uma conclusão nossa.
+- As verificações de tabelas do próprio jogo deram zero problemas. O save com a regra foi reaberto com ela desligada nas opções; gravado outra vez, manteve-a ligada.
+
+**Limites:** é um só par e um só ano. As contratações diferem entre as duas carreiras, por isso não comparámos resultados nem táticas em jogo. Não medimos os antigos jogadores que se tornam treinadores.
+
 ## Medir na tua carreira
 
 Só leitura; o save não muda.
@@ -172,6 +201,14 @@ npm run bosman -- retirements "<carreira.sav>"
 
 Conta os jogadores e lista o restante pessoal, com clube e data de nascimento. Diz também se a regra `managers_retire_later` está ligada. Atenção: **revela informação escondida**. O perfil de Colin Addison, do Swansea, não mostrava a reforma já marcada. A lista foi localizada por observação; os 15 nomes de 2001 saíram todos do clube até julho de 2002. Duas datas de nascimento coincidem com o ecrã do jogo. Uma data prevista num ano bissexto pode falhar por um dia: **por confirmar**.
 
+Para o estilo dos treinadores de uma divisão, de 1 a 20, com a média:
+
+```bash
+npm run bosman -- styles "<carreira.sav>" "Primeira Liga"
+```
+
+Diz também se a regra `manager_style_fix` está ligada. O perfil no jogo só mostra uma frase, por isso os números **revelam informação escondida**. Os campos foram localizados por observação e batem certo com as frases dos dois treinadores acima, nas duas carreiras. Um clube sem treinador do computador, como o teu, aparece à parte.
+
 ## Por comparar
 
-Regens (`regen_fixes`, `regen_fresh_skills`) e estilo dos treinadores (`manager_style_fix`).
+Regens (`regen_fixes`, `regen_fresh_skills`).

@@ -10,7 +10,7 @@ type Member = { name: string; offset: number; size: number; storedSize: number }
 export type SaveInspection = {
   containerVersion: number; compression: 'stored' | 'compressed'; bytes: number;
   members: number; season: { startYear: number; changingRules: boolean } | null;
-  bosmanVersion: string | null; realRegens: boolean | null; inflation: boolean | null; firstSeasonTickets: boolean | null; noDividends: boolean | null; fitnessFix: boolean | null; managersRetireLater: boolean | null; presentData: string[]; warnings: string[];
+  bosmanVersion: string | null; realRegens: boolean | null; inflation: boolean | null; firstSeasonTickets: boolean | null; noDividends: boolean | null; fitnessFix: boolean | null; managersRetireLater: boolean | null; managerStyleFix: boolean | null; presentData: string[]; warnings: string[];
 };
 
 async function readExact(file: FileHandle, offset: number, length: number): Promise<Buffer> {
@@ -106,7 +106,7 @@ export async function inspectSave(path: string): Promise<SaveInspection> {
     const {version,compressed,rows}=directory(await readExact(file,0,DIRECTORY_BYTES),before.size);
     const lookup=new Map(rows.map(row=>[row.name.toLowerCase(),row]));
     const out:SaveInspection={containerVersion:version,compression:compressed?'compressed':'stored',bytes:before.size,
-      members:rows.length,season:null,bosmanVersion:null,realRegens:null,inflation:null,firstSeasonTickets:null,noDividends:null,fitnessFix:null,managersRetireLater:null,presentData:[],warnings:[]};
+      members:rows.length,season:null,bosmanVersion:null,realRegens:null,inflation:null,firstSeasonTickets:null,noDividends:null,fitnessFix:null,managersRetireLater:null,managerStyleFix:null,presentData:[],warnings:[]};
     for(const [name,label] of [['staff.dat','staff'],['player.dat','players'],['club.dat','clubs'],['club_comp.dat','competitions'],
       ['human_manager.dat','manager'],['fixtures_#.tmp.parts','fixtures (merged)'],['player stats history.tmp','player history']]) {
       if(lookup.has(name)) out.presentData.push(label);
@@ -141,6 +141,8 @@ export async function inspectSave(path: string): Promise<SaveInspection> {
           if(fitness===0||fitness===1)out.fitnessFix=fitness===1;
           const retireLater=bytes[8+35];
           if(retireLater===0||retireLater===1)out.managersRetireLater=retireLater===1;
+          const styleFix=bytes[8+90];
+          if(styleFix===0||styleFix===1)out.managerStyleFix=styleFix===1;
         }
       } catch { /* Leave unrecognised data unknown. */ }
       if(out.realRegens===null)out.warnings.push('Unrecognised rule settings. Check Real Regens in the game.');
@@ -462,5 +464,61 @@ export async function readRetirements(path:string):Promise<PlannedRetirements> {
     if(start.size!==end.size||start.mtimeMs!==end.mtimeMs)throw new Error('Save changed during inspection.');
     found.staff.sort((a,b)=>a.born.localeCompare(b.born));
     return found;
+  } finally {await file.close();}
+}
+
+const NONPLAYER_WIDTH=68;
+// Job codes seen in 0.9.0 careers: manager, then player and manager.
+const MANAGER_JOBS=[5,12];
+const STYLE_FIELDS={attacking:14,directness:19,pressing:31} as const;
+export interface ManagerStyle { club:string; manager:string|null; attacking:number; directness:number; pressing:number }
+export interface DivisionStyles {
+  division:string; managers:ManagerStyle[]; withoutManager:string[]; averages:{attacking:number;directness:number;pressing:number};
+}
+/**
+ * Attacking, Directness and Pressing, from 1 to 20, of the manager of each club of one division.
+ * staff.dat holds the job, the club and a reference to nonplayer.dat, where the three are single bytes.
+ * Located by observation in 0.9.0 careers. A club with no computer manager is listed apart: that includes the club of the player.
+ */
+export async function readManagerStyles(path:string,name:string):Promise<DivisionStyles> {
+  const [division,...others]=await readDivisions(path,name);
+  if(others.length)throw new Error('Ambiguous division name.');
+  const file=await open(path,'r');
+  try {
+    const start=await file.stat();
+    const {compressed,rows}=directory(await readExact(file,0,DIRECTORY_BYTES),start.size);
+    const lookup=new Map(rows.map(r=>[r.name.toLowerCase(),r]));
+    const get=(table:string,limit?:number)=>selectedTable(file,lookup,table,compressed,limit);
+    const clubs=await get('club.dat'), staff=await get('staff.dat'), abilities=await get('nonplayer.dat'), index=await get('index.dat',MAX_METADATA);
+    const unsupported=()=>new Error('Unsupported manager table layout.');
+    if(staff.length%STAFF_WIDTH!==0||abilities.length%NONPLAYER_WIDTH!==0||index.length<8+22*67)throw unsupported();
+    const tables=await nameTables(get,index), managers=new Map<number,number>();
+    for(let i=0;i<staff.length/STAFF_WIDTH;i++) {
+      const row=i*STAFF_WIDTH, club=staff.readInt32LE(row+57);
+      if(!MANAGER_JOBS.includes(staff[row+61])||club<0)continue;
+      if(staff.readInt32LE(row)!==i||club>=clubs.length/CLUB_WIDTH||managers.has(club))throw unsupported();
+      managers.set(club,i);
+    }
+    const found:ManagerStyle[]=[], withoutManager:string[]=[];
+    for(let i=0;i<clubs.length/CLUB_WIDTH;i++) {
+      if(clubs.readInt32LE(i*CLUB_WIDTH+87)!==division.divisionRow)continue;
+      const club=nameText(clubs.subarray(i*CLUB_WIDTH+4,i*CLUB_WIDTH+55)), person=managers.get(i);
+      const ref=person===undefined?-1:staff.readInt32LE(person*STAFF_WIDTH+105);
+      if(person===undefined||ref===-1){withoutManager.push(club);continue;}
+      if(ref<0||ref>=abilities.length/NONPLAYER_WIDTH||abilities.readInt32LE(ref*NONPLAYER_WIDTH)!==ref)throw unsupported();
+      const value=(offset:number)=>{
+        const v=abilities.readInt8(ref*NONPLAYER_WIDTH+offset);
+        if(v<1||v>20)throw unsupported();
+        return v;
+      };
+      found.push({club,manager:personName(staff,tables,person)?.fullName||null,
+        attacking:value(STYLE_FIELDS.attacking),directness:value(STYLE_FIELDS.directness),pressing:value(STYLE_FIELDS.pressing)});
+    }
+    const end=await file.stat();
+    if(start.size!==end.size||start.mtimeMs!==end.mtimeMs)throw new Error('Save changed during inspection.');
+    if(!found.length)throw new Error('The division has no managers in this save.');
+    const mean=(key:keyof typeof STYLE_FIELDS)=>Math.round(found.reduce((a,m)=>a+m[key],0)/found.length*10)/10;
+    return {division:division.division,managers:found.sort((a,b)=>a.club.localeCompare(b.club)),withoutManager,
+      averages:{attacking:mean('attacking'),directness:mean('directness'),pressing:mean('pressing')}};
   } finally {await file.close();}
 }
