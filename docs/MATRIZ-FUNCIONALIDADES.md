@@ -77,7 +77,7 @@ Estado em 28 de dezembro de 2026, face à Bosman 0.9.0. A prova de cada via est�
 |---|---|---|---|---|---|---|---|---|
 | Receitas e despesas | O jogo separa bilheteira, lugares anuais, televisão, merchandising, prémios, salários, juros e manutenção | Nativo | 4 | 4 | 5 | B | B | — |
 | Inflação histórica | Regra `inflation`, [comparada](REGRAS-DE-CARREIRA.md) em cinco épocas | Regra | 5 | 5 | 5 | B | B | P1 |
-| Receita de lugares anuais na 1.ª época | Regra `first_season_tickets` | Regra | 3 | 4 | 5 | B | B | P1 |
+| Receita de lugares anuais na 1.ª época | Regra `first_season_tickets`, [comparada](REGRAS-DE-CARREIRA.md) em duas épocas | Regra | 3 | 4 | 5 | B | B | P1 |
 | Preços de bilhetes e categorias | O jogador não decide | Autor | 4 | 4 | 3 | A | B | P2 |
 | Patrocínios e naming rights | Sem linha própria nem negociação | Autor | 4 | 4 | 3 | A | B | P2 |
 | Estádio e instalações | Capacidade, limite de expansão e nível de treino existem como dados | Dados; decisão: Autor | 4 | 4 | 3 | A | B | P2 |

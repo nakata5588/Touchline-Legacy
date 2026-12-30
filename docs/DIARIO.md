@@ -2,6 +2,16 @@
 
 Mais recente primeiro. Cada entrada diz o que foi feito, a prova, o que falta e o próximo passo.
 
+## 2026-12-30 — Comparação dos lugares anuais da primeira época
+
+- **Feito:** `npm run bosman -- finances "<save>" "<divisão>" "<segundo save>"` compara dois saves clube a clube e diz se a regra `first_season_tickets` está ligada em cada um. Comparação em [REGRAS-DE-CARREIRA.md](REGRAS-DE-CARREIRA.md). A regra continua desligada no perfil.
+- **Prova no jogo 0.9.0 (Linux):** um par de carreiras de julho de 2001 a junho de 2003, com a mesma semente. Em setembro de 2001, 110 de 128 clubes tinham mais dinheiro com a regra, e os clubes ingleses com dívidas eram 8 em vez de 19. Em junho de 2002 a Premier League já estava quase igual; em 2003 não há padrão comum. Zero problemas nas tabelas; save reaberto com a regra mantida.
+- **Descoberta:** há uma terceira regra de dinheiro, `no_dividends` (sem dividendos aos acionistas), que não estava na nossa lista.
+- **Notas:** a opção nativa `holiday_return_date` permite parar duas carreiras no mesmo dia. Não cliques antes de as férias acabarem: o clique interrompe-as. As sessões agendadas só têm acesso GitHub ao Touchline-Legacy; o código publicado da Bosman não foi consultado nesta sessão.
+- **Falta:** um segundo par com outra semente; saber para onde vai o dinheiro; as restantes regras.
+- **Decisões do utilizador:** ligar ou não cada regra; uma correção real de competição, com fonte.
+- **Próximo passo:** comparar `no_dividends` da mesma forma, com paragem antes e depois do fim da época, porque os clubes acumulam dinheiro a mais e esta regra pode agravá-lo.
+
 ## 2026-12-30 — Comparação da inflação
 
 - **Feito:** `npm run bosman -- finances "<save>" "<divisão>"` mostra, só por leitura, saldos e salários por clube e se a inflação está ligada. Comparação em [REGRAS-DE-CARREIRA.md](REGRAS-DE-CARREIRA.md). A regra continua desligada no perfil.

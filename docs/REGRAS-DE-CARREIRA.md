@@ -29,6 +29,32 @@ Valores em milhões de libras, em julho de 2006:
 
 **Limites:** são só dois pares de carreiras. Depois da primeira diferença, os jogos e as transferências seguem caminhos próprios, por isso parte da distância é acaso. Faltam as épocas depois de 2008, quando as transferências sobem.
 
+## Dinheiro dos lugares anuais na primeira época (`first_season_tickets`)
+
+**O que o jogo diz:** os clubes recebem o dinheiro dos lugares anuais também na primeira época, semana a semana, como nas seguintes. No original, o da primeira época não chega.
+
+### Prova no jogo 0.9.0
+
+Um par de carreiras de férias, de 14 de julho de 2001 a 25 de junho de 2003, em Linux, com a mesma base, as mesmas ligas e a mesma semente. Os dois saves de partida só diferiam em 2 bytes, um deles o da regra. As duas usaram também a opção nativa de voltar de férias numa data marcada, para parar no mesmo dia.
+
+Saldo total em milhões de libras, sem → com a regra. São sempre os clubes que começaram em cada divisão:
+
+| Clubes que começaram em | 28 set. 2001 | 27 jun. 2002 | 25 jun. 2003 |
+|---|---|---|---|
+| Premier League (20) | 272,8 → 409,6 | 457,4 → 461,5 | 616,7 → 593,3 |
+| First Division (24) | 5,8 → 89,6 | 117,6 → 191,6 | 159,5 → 280,9 |
+| Second Division (24) | 12,5 → 33,0 | 83,5 → 84,4 | 128,4 → 100,8 |
+| Third Division (24) | 15,5 → 20,9 | 35,6 → 40,5 | 39,3 → 48,3 |
+| Primeira Liga (18) | 90,6 → 139,8 | 152,9 → 179,3 | 226,3 → 254,9 |
+| Segunda Liga (18) | 16,7 → 22,8 | 18,5 → 22,5 | 17,0 → 43,0 |
+
+- **O arranque fica mais folgado.** Em setembro, 110 dos 128 clubes tinham mais dinheiro com a regra. Nas quatro divisões inglesas, os clubes com dívidas eram 8 em vez de 19.
+- **Os grandes ganham mais em dinheiro.** Até setembro, a diferença foi de 11 a 15 milhões em Benfica, Sporting e Porto. A mediana da Primeira Liga foi de 0,9 milhões.
+- **O efeito esbate-se.** Em junho de 2002 a Premier League já estava quase igual. Em junho de 2003 não há um padrão comum: umas divisões têm mais, outras menos.
+- As verificações de tabelas do próprio jogo deram zero problemas. O save com a regra foi reaberto com ela desligada nas opções e o jogo manteve-a ligada.
+
+**Limites:** é um só par. O efeito de setembro é geral; os valores de 2002 e 2003 misturam-se com jogos e transferências diferentes e podem ser acaso. Não foi medido para onde foi o dinheiro. Em 2003, um save é da tarde e o outro da noite do mesmo dia.
+
 ## Medir na tua carreira
 
 Só leitura; o save não muda.
@@ -37,10 +63,18 @@ Só leitura; o save não muda.
 npm run bosman -- finances "<carreira.sav>" "Primeira Liga"
 ```
 
-Mostra o saldo e os salários semanais de cada clube, a mediana, o total e se a inflação está ligada. Usa o nome da divisão que o jogo mostra nessa época: a Segunda Liga passa a **Liga de Honra** em 2005/06. Os valores estão em libras, antes da moeda escolhida no jogo.
+Mostra o saldo e os salários semanais de cada clube, a mediana, o total e se as duas regras de dinheiro acima estão ligadas. Usa o nome da divisão que o jogo mostra nessa época: a Segunda Liga passa a **Liga de Honra** em 2005/06. Os valores estão em libras, antes da moeda escolhida no jogo.
+
+Para comparar dois saves da mesma data, clube a clube, junta o segundo no fim. Os clubes que só estão numa das divisões são listados à parte:
+
+```bash
+npm run bosman -- finances "<carreira.sav>" "Primeira Liga" "<outra.sav>"
+```
+
+O comando não lê a data do jogo: confirma-a tu.
 
 O leitor foi comparado com a memória do próprio jogo: saldos iguais em 80 clubes em 2001 e em 52 clubes em 2006. O total de salários vem do campo que o código publicado descreve; é maior do que a soma dos contratos principais.
 
 ## Por comparar
 
-Regens (`regen_fixes`, `regen_fresh_skills`), estilo e reforma dos treinadores (`manager_style_fix`, `managers_retire_later`), condição física (`fitness_fix`) e lugares anuais na primeira época (`first_season_tickets`).
+Regens (`regen_fixes`, `regen_fresh_skills`), estilo e reforma dos treinadores (`manager_style_fix`, `managers_retire_later`), condição física (`fitness_fix`) e a terceira regra de dinheiro, que elimina os dividendos aos acionistas no fim da época (`no_dividends`).

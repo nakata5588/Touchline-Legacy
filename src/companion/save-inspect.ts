@@ -10,7 +10,7 @@ type Member = { name: string; offset: number; size: number; storedSize: number }
 export type SaveInspection = {
   containerVersion: number; compression: 'stored' | 'compressed'; bytes: number;
   members: number; season: { startYear: number; changingRules: boolean } | null;
-  bosmanVersion: string | null; realRegens: boolean | null; inflation: boolean | null; presentData: string[]; warnings: string[];
+  bosmanVersion: string | null; realRegens: boolean | null; inflation: boolean | null; firstSeasonTickets: boolean | null; presentData: string[]; warnings: string[];
 };
 
 async function readExact(file: FileHandle, offset: number, length: number): Promise<Buffer> {
@@ -106,7 +106,7 @@ export async function inspectSave(path: string): Promise<SaveInspection> {
     const {version,compressed,rows}=directory(await readExact(file,0,DIRECTORY_BYTES),before.size);
     const lookup=new Map(rows.map(row=>[row.name.toLowerCase(),row]));
     const out:SaveInspection={containerVersion:version,compression:compressed?'compressed':'stored',bytes:before.size,
-      members:rows.length,season:null,bosmanVersion:null,realRegens:null,inflation:null,presentData:[],warnings:[]};
+      members:rows.length,season:null,bosmanVersion:null,realRegens:null,inflation:null,firstSeasonTickets:null,presentData:[],warnings:[]};
     for(const [name,label] of [['staff.dat','staff'],['player.dat','players'],['club.dat','clubs'],['club_comp.dat','competitions'],
       ['human_manager.dat','manager'],['fixtures_#.tmp.parts','fixtures (merged)'],['player stats history.tmp','player history']]) {
       if(lookup.has(name)) out.presentData.push(label);
@@ -132,6 +132,9 @@ export async function inspectSave(path: string): Promise<SaveInspection> {
           if(realPlayers===0||realPlayers===1)out.realRegens=realPlayers===1;
           const inflation=bytes[8+70];
           if(inflation===0||inflation===1)out.inflation=inflation===1;
+          // Located by comparing two new 0.9.0 careers that differ only in this rule.
+          const tickets=bytes[8+71];
+          if(tickets===0||tickets===1)out.firstSeasonTickets=tickets===1;
         }
       } catch { /* Leave unrecognised data unknown. */ }
       if(out.realRegens===null)out.warnings.push('Unrecognised rule settings. Check Real Regens in the game.');
@@ -324,4 +327,27 @@ export async function readFinances(path:string,name:string):Promise<DivisionFina
     return {division:division.division,clubs:found.sort((a,b)=>b.balance-a.balance),inDebt:balances.filter(b=>b<0).length,
       totals:{balance:sum(balances),weeklyWages:sum(wages)},medians:{balance:median(balances),weeklyWages:median(wages)}};
   } finally {await file.close();}
+}
+
+export interface FinanceComparison {
+  division:string; clubs:{club:string;balance:number;otherBalance:number;difference:number}[];
+  medianDifference:number; totalDifference:number; onlyHere:string[]; onlyThere:string[];
+}
+/** Club by club, the other balance minus this one. Clubs that are in only one of the two divisions are listed, not compared. */
+export function compareFinances(here:DivisionFinances,there:DivisionFinances):FinanceComparison {
+  if(normalized(here.division)!==normalized(there.division))throw new Error('The two reports are of different divisions.');
+  const others=new Map(there.clubs.map(c=>[normalized(c.club),c]));
+  if(others.size!==there.clubs.length||new Set(here.clubs.map(c=>normalized(c.club))).size!==here.clubs.length)
+    throw new Error('Repeated club name; the clubs cannot be matched.');
+  const clubs:FinanceComparison['clubs']=[], onlyHere:string[]=[];
+  for(const {club,balance} of here.clubs) {
+    const other=others.get(normalized(club));
+    if(!other){onlyHere.push(club);continue;}
+    others.delete(normalized(club));
+    clubs.push({club,balance,otherBalance:other.balance,difference:other.balance-balance});
+  }
+  if(!clubs.length)throw new Error('The two saves have no club in common in this division.');
+  const differences=clubs.map(c=>c.difference);
+  return {division:here.division,clubs:clubs.sort((a,b)=>b.difference-a.difference),medianDifference:median(differences),
+    totalDifference:differences.reduce((a,b)=>a+b,0),onlyHere,onlyThere:[...others.values()].map(c=>c.club)};
 }

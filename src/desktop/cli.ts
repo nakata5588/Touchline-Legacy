@@ -1,6 +1,6 @@
 import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
-import { inspectSave, readClubSquad, readDivisions, readFinances } from '../companion/save-inspect.ts';
+import { inspectSave, readClubSquad, readDivisions, readFinances, compareFinances } from '../companion/save-inspect.ts';
 import { validateHistoryPack, dueEvents } from '../companion/history.ts';
 import { inventorySaveFolder, launchExistingGame, saveFolder } from './bosman.ts';
 
@@ -40,11 +40,25 @@ async function main() {
     }
     console.log('Read-only: changes since the season before, as the save records them.');
   } else if (command === 'finances') {
-    if(!argument || rest.length!==1) throw new Error('Specify the save and the exact division name in quotes.');
-    const report=await readFinances(argument,rest[0]), {inflation}=await inspectSave(argument);
-    console.log(report.division+' — '+report.clubs.length+' clubs, '+report.inDebt+' in debt; inflation rule: '+
-      (inflation===null?'not confirmed':inflation?'on':'off'));
-    console.table([...report.clubs,{club:'Median',...report.medians},{club:'Total',...report.totals}]);
+    if(!argument || rest.length<1 || rest.length>2) throw new Error('Specify the save, the exact division name and, to compare, a second save, each in quotes.');
+    const state=(rule:boolean|null)=>rule===null?'not confirmed':rule?'on':'off';
+    const rules=async(path:string)=>{
+      const {inflation,firstSeasonTickets}=await inspectSave(path);
+      return 'inflation rule: '+state(inflation)+'; first-season ticket money: '+state(firstSeasonTickets);
+    };
+    const report=await readFinances(argument,rest[0]);
+    console.log(report.division+' — '+report.clubs.length+' clubs, '+report.inDebt+' in debt; '+await rules(argument));
+    if(rest[1]===undefined)
+      console.table([...report.clubs,{club:'Median',...report.medians},{club:'Total',...report.totals}]);
+    else {
+      const compared=compareFinances(report,await readFinances(rest[1],rest[0]));
+      console.log('Second save — '+await rules(rest[1]));
+      console.table(compared.clubs);
+      console.log('Second minus first: median '+compared.medianDifference+', total '+compared.totalDifference);
+      if(compared.onlyHere.length)console.log('Only in the first save: '+compared.onlyHere.join(', '));
+      if(compared.onlyThere.length)console.log('Only in the second save: '+compared.onlyThere.join(', '));
+      console.log('Compare saves of the same in-game date: this command does not read the date.');
+    }
     console.log('Read-only: pounds as the save holds them, before any currency chosen in the game.');
   } else if (command === 'timeline') {
     if(!argument || rest.length!==2) throw new Error('Pass the timeline JSON path, previous date and snapshot date (YYYY-MM-DD).');
@@ -58,7 +72,7 @@ async function main() {
       'npm run bosman -- inspect "<career.sav>"\n' +
       'npm run bosman -- squad "<career.sav>" "<full club name>"\n' +
       'npm run bosman -- divisions "<career.sav>" "<optional division name>"\n' +
-      'npm run bosman -- finances "<career.sav>" "<division name>"\n' +
+      'npm run bosman -- finances "<career.sav>" "<division name>" "<optional second career.sav>"\n' +
       'npm run bosman -- timeline "<timeline.json>" YYYY-MM-DD YYYY-MM-DD');
   } else {
     throw new Error('Unknown command. Run npm run bosman -- help.');

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { inspectSave, readClubSquad, clubLabels, readDivisions, readFinances } from '../src/companion/save-inspect.ts';
+import { inspectSave, readClubSquad, clubLabels, readDivisions, readFinances, compareFinances } from '../src/companion/save-inspect.ts';
 
 const headerSize=268012, entrySize=268;
 function season(year=2001,rules=1) {
@@ -122,7 +122,15 @@ test('historical rules reader distinguishes enabled, disabled, missing and unkno
       rules[8+70]=flag;
       await withSave(fixture([['bosman_schema.dat',schema()],['bosman_rules.dat',rules]],version),async path=>{
         const report=await inspectSave(path);
-        assert.deepEqual([report.inflation,report.realRegens],[flag===2?null:flag===1,true]);
+        assert.deepEqual([report.inflation,report.firstSeasonTickets,report.realRegens],[flag===2?null:flag===1,false,true]);
+      });
+    }
+    rules[8+70]=0;
+    for(const flag of [0,1,2]) {
+      rules[8+71]=flag;
+      await withSave(fixture([['bosman_schema.dat',schema()],['bosman_rules.dat',rules]],version),async path=>{
+        const report=await inspectSave(path);
+        assert.deepEqual([report.firstSeasonTickets,report.inflation],[flag===2?null:flag===1,false]);
       });
     }
     for(const entries of [
@@ -130,7 +138,10 @@ test('historical rules reader distinguishes enabled, disabled, missing and unkno
       [['bosman_schema.dat',future],['bosman_rules.dat',rules]],
       [['bosman_schema.dat',schema()],['bosman_rules.dat',rules.subarray(0,120)]],
     ] as [string,Buffer][][]) {
-      await withSave(fixture(entries,version),async path=>assert.equal((await inspectSave(path)).realRegens,null));
+      await withSave(fixture(entries,version),async path=>{
+        const report=await inspectSave(path);
+        assert.deepEqual([report.realRegens,report.inflation,report.firstSeasonTickets],[null,null,null]);
+      });
     }
   }
 });
@@ -202,4 +213,19 @@ test('refuses unknown finance layouts',async()=>{
     await withSave(divisionFixture(3,undefined,[['finance.dat',table]]),async file=>
       assert.rejects(readFinances(file,'Top Flight'),/Unsupported finance table/));
   await withSave(divisionFixture(3),async file=>assert.rejects(readFinances(file,'Top Flight'),/finance.dat/));
+});
+test('compares the same clubs in two saves and lists the ones that cannot be matched',async()=>{
+  const first=divisionFixture(3,undefined,[['finance.dat',moneyTable([[100n,1],[-50n,1],[70n,1],[80n,1]])]]);
+  const second=divisionFixture(4,clubs=>{clubs.writeInt32LE(1,581+87);clubs.writeInt32LE(0,2*581+87);},
+    [['finance.dat',moneyTable([[350n,1],[10n,1],[40n,1],[80n,1]])]]);
+  await withSave(first,async a=>withSave(second,async b=>{
+    const top=await readFinances(a,'Top Flight'), other=await readFinances(b,'Top Flight');
+    assert.deepEqual(compareFinances(top,other),{division:'Top Flight',
+      clubs:[{club:'Northmoor',balance:100,otherBalance:350,difference:250}],
+      medianDifference:250,totalDifference:250,onlyHere:['Eastwick'],onlyThere:['Southbay']});
+    assert.deepEqual(compareFinances(top,top).clubs.map(c=>c.difference),[0,0]);
+    assert.throws(()=>compareFinances(top,{...other,division:'Lower Flight'}),/different divisions/);
+    assert.throws(()=>compareFinances(top,{...other,clubs:[other.clubs[0],other.clubs[0]]}),/Repeated club name/);
+    assert.throws(()=>compareFinances({...top,clubs:[top.clubs[1]]},{...other,clubs:[other.clubs[1]]}),/no club in common/);
+  }));
 });
